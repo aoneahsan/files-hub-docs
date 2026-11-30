@@ -1,0 +1,73 @@
+{
+  "$schema": "seo-pending-tracker",
+  "description": "Resumable tracker of pending SEO/AEO work for this repo, filled from the daily Google Search Console, Bing Webmaster Tools and Yandex Webmaster audit. The first sub-task with status 'pending' or 'in_progress' is the next thing to work on.",
+  "module": "seo-pending",
+  "repo": "aoneahsan/files-hub-docs",
+  "createdAt": "2026-11-30",
+  "lastUpdated": "2026-11-30",
+  "priority": "urgent",
+  "sourceIssues": [
+    "aoneahsan/files-hub-docs#2"
+  ],
+  "masterTracker": "aoneahsan/projects-finalization-record#1",
+  "userDecisions": {
+    "scope": "Production pages only. Owner wants every end-user page crawlable, in the sitemap and indexed, with JSON-LD and llms.txt kept current.",
+    "aiCrawlers": "Keep GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended and Bingbot allowed in robots.txt."
+  },
+  "knownRisks": [
+    "Some items may already be fixed by a deploy after the report date: check the live page first, and if it is fixed just mark the sub-task complete with the evidence."
+  ],
+  "phases": [
+    {
+      "id": "phase01",
+      "title": "fileshub-docs.zaions.com (aoneahsan/files-hub-docs#2)",
+      "status": "pending",
+      "subTasks": [
+        {
+          "id": "phase01.1",
+          "title": "`/llms.txt` has only 2 links. Follow the llms.txt format: a `# Title`, a one-line `>` summary, then `## Docs` / `## Product` lists of `- [Page](https://...): one line` covering the key pages (pricing, download, features, FAQ, docs).",
+          "status": "pending",
+          "note": "Validate each change with Google's Rich Results Test and validator.schema.org. JSON-LD must be in the **initial HTML** (rendered on the server or at build time), not injected after load. <sub>Filed by the daily SEO audit (Claude).</sub> Source: aoneahsan/files-hub-docs#2, reported 2026-11-27.",
+          "awaitingUser": false
+        }
+      ]
+    },
+    {
+      "id": "phase02",
+      "title": "Daily SEO run 2026-11-27 (PM): no RSS/Atom feed on fileshub-docs.zaions.com (aoneahsan/files-hub-docs#2)",
+      "status": "pending",
+      "subTasks": [
+        {
+          "id": "phase02.1",
+          "title": "FEED-1. Generate `https://fileshub-docs.zaions.com/feed.xml` (RSS 2.0) at build time: one `<item>` per guide/changelog/release page with `title`, absolute `link`, `guid`, `pubDate` (last real content change, not build time) and a one-sentence `description`. Newest first, up to 50 items. Serve it as ",
+          "status": "pending",
+          "note": "Source: aoneahsan/files-hub-docs#2, reported 2026-11-27.",
+          "awaitingUser": false
+        },
+        {
+          "id": "phase02.2",
+          "title": "FEED-2. Add `<link rel=\"alternate\" type=\"application/rss+xml\" title=\"...\" href=\"https://fileshub-docs.zaions.com/feed.xml\">` to every page head.",
+          "status": "pending",
+          "note": "Source: aoneahsan/files-hub-docs#2, reported 2026-11-27.",
+          "awaitingUser": false
+        },
+        {
+          "id": "phase02.3",
+          "title": "FEED-3. Optional: add `Sitemap: https://fileshub-docs.zaions.com/feed.xml` to robots.txt next to the sitemap line.",
+          "status": "pending",
+          "note": "Source: aoneahsan/files-hub-docs#2, reported 2026-11-27.",
+          "awaitingUser": false
+        },
+        {
+          "id": "phase02.4",
+          "title": "FEED-4. Verify: `curl -sI https://fileshub-docs.zaions.com/feed.xml` returns 200 and the file validates (W3C feed validator).",
+          "status": "pending",
+          "note": "Once it is live, the daily run submits it to Google Search Console, Bing and Yandex. Comment here with the deploy commit. Source: aoneahsan/files-hub-docs#2, reported 2026-11-27.",
+          "awaitingUser": false
+        }
+      ]
+    }
+  ],
+  "runHistory": [],
+  "resumeInstructions": "1) git pull. 2) Find the first pending sub-task here. 3) Check the live URL; fix it if still broken. 4) Run the project's typecheck/lint/build, deploy, and re-check the live HTML (view-source, not the rendered DOM). 5) Mark the sub-task complete with a one-line note of what changed, tick the matching checkbox in the source issue and comment there with the evidence. 6) When every sub-task is complete, close the source issue(s). One commit per session."
+}
