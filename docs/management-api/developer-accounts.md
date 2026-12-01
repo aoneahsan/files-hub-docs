@@ -1,10 +1,10 @@
 ---
 sidebar_position: 7
 title: Developer accounts
-description: Store the tokens that publish under your name — npm, Hugging Face, Docker Hub, PyPI, crates.io, the extension stores, Vercel, Netlify, Sentry — on one account-level record, and read them back over the FilesHub Management API with a ready-to-write .npmrc line.
-keywords: [sentry auth token for all projects, sentry organization token storage, npm token storage, store npm publish token, huggingface token api, docker hub pat storage, pypi token vault, ci publishing credentials, npmrc from api, can_read_developer_accounts, package publishing secrets, store marketplace credentials, developer account vault]
+description: Store the tokens that publish under your name — npm, Hugging Face, Docker Hub, PyPI, the extension stores, Vercel, Sentry — and the API keys of any outside service, by environment, on one account-level record; read them back over the FilesHub Management API as a ready-to-write .npmrc line or a .env block per environment.
+keywords: [api keys by environment, dev staging production secrets, store third party api keys, env file per environment from api, sentry auth token for all projects, sentry organization token storage, npm token storage, store npm publish token, huggingface token api, docker hub pat storage, pypi token vault, ci publishing credentials, npmrc from api, can_read_developer_accounts, package publishing secrets, store marketplace credentials, developer account vault]
 last_update:
-  date: 2026-11-27
+  date: 2026-12-01
   author: Ahsan Mahmood
 ---
 
@@ -22,7 +22,7 @@ Available since backend **`2026.09.01.1`**.
 
 ## What it holds
 
-Twenty-two providers ship declared. `GET /developer-accounts/providers` returns the live list — call that
+Fifty-two providers ship declared. `GET /developer-accounts/providers` returns the live list — call that
 rather than trusting this paragraph, because adding a provider is a config entry and does not need a release
 note.
 
@@ -33,9 +33,13 @@ note.
 | Extension & plugin stores | `chrome_web_store`, `vscode_marketplace`, `firefox_addons`, `edge_addons`, `jetbrains_marketplace` |
 | Hosting & infrastructure | `cloudflare`, `vercel`, `netlify`, `expo`, `sentry` |
 | Own products | `native_update` |
+| Third-party APIs | `nylas`, `unipile`, `enrichlayer`, `surfe`, `fullenrich`, `exa`, `rapidapi`, `idibu`, `granola`, `openai`, `google_gemini`, `deepgram`, `meeting_baas`, `pdf_co`, `resend`, `twilio`, `ringcentral`, `customer_io`, `slack`, `linear` |
+| Platform consoles | `stripe`, `google_cloud`, `google_recaptcha`, `google_analytics`, `google_ads`, `microsoft_entra`, `meta`, `microsoft_clarity`, `tolgee`, `other` |
 
 Each provider declares its own fields, because providers disagree about what a credential *is*: npm takes a
 token, Docker Hub a username **and** a token, Maven Central a Sonatype token pair **and** a GPG passphrase.
+The third-party and console providers declare none: everything they hold goes in [key rows](#keys-by-environment),
+and each publishes `key_hints`, the variable names those rows usually carry. `other` takes a service not listed yet.
 
 ### A provider name may also be a project-vault service
 
@@ -103,16 +107,62 @@ Turn it on in the admin under **Access Tokens**, then confirm with `GET /token`.
 Assigning an account to a project needs only `can_write_vault`, because an assignment is a **pointer** — those
 responses never contain a value.
 
+## Keys by environment
+
+Available since backend **`2026.12.01.1`**. Any account, of any provider, can hold **key rows** you add and remove
+yourself, beside the provider's declared fields. One account can then keep a service's development, staging and
+production keys side by side.
+
+| Field | Meaning |
+|---|---|
+| `environment` | `development`, `staging`, `production`, `shared` (All environments: one value every environment uses) or `other` |
+| `environment_name` | Required for `other` only, e.g. `preview`. Up to 64 letters, digits, spaces, dots, dashes or underscores; never a listed name such as `prod` |
+| `label` | What the key is, in your words. Required |
+| `env_key` | Optional variable name, upper-cased on save, e.g. `NYLAS_API_KEY`. One environment holds a variable once |
+| `value` | Encrypted. Optional: a row without one is "not entered yet" |
+| `notes` | Plain text. Not for secrets |
+
+**Every key value is secret.** The record (`GET`, and every write's answer) lists each row's `id`, label,
+environment, `env_key`, notes and `has_value`, never the value, plus `keys_missing_values` and `environments`. A
+reveal adds each `value` and `env_by_environment`: one `.env` block per environment, starting from the All
+environments lines, where the environment's own row wins a name they share. Values that need it are quoted.
+
+```bash
+curl -X POST https://fileshub.zaions.com/api/public/v1/developer-accounts   -H "Authorization: Bearer $FH_PAT" -H "Content-Type: application/json"   -d '{"provider":"nylas","account_identifier":"my-app","keys":[
+        {"environment":"shared","label":"API host","env_key":"NYLAS_API_URI","value":"https://api.us.nylas.com"},
+        {"environment":"production","label":"API key","env_key":"NYLAS_API_KEY","value":"nyk_…"},
+        {"environment":"development","label":"API key","env_key":"NYLAS_API_KEY","value":"nyk_…"}]}'
+
+# One environment's rows (plus All environments), and its .env block:
+curl -X POST "https://fileshub.zaions.com/api/public/v1/developer-accounts/nylas:my-app/reveal?environment=development"   -H "Authorization: Bearer $FH_PAT"
+```
+
+`PATCH` changes only what it sends. A row with an `id` updates that key and only the fields given; a row without
+one is created. A blank or missing `value` keeps the stored one; `"clear_value": true` empties it; `delete_keys`
+(ids) is the only way a key is removed.
+
+| Error | When |
+|---|---|
+| 422 `INVALID_DEVELOPER_ACCOUNT_KEY` | A row breaks a rule above. `details.problems` lists every one: index, field, message |
+| 422 `DUPLICATE_DEVELOPER_ACCOUNT_KEY_VARIABLE` | The resulting set would use one variable twice in one environment |
+| 422 `UNKNOWN_DEVELOPER_ACCOUNT_KEY` | An `id` that is not on this account |
+| 422 `DEVELOPER_ACCOUNT_KEY_LIMIT` | More than 200 rows on one account |
+| 422 `UNKNOWN_ENVIRONMENT` | `?environment=` names one the account holds no rows for |
+
+The reveal history records each row handed out as `key:<id> <environment>/<label>`, never its value. In the
+dashboard the account form has a **Keys and secrets** section with **Add Key**, and the account page lists the
+keys with a copy button and one copyable `.env` line per environment.
+
 ## Endpoints
 
 | Call | Scope | Notes |
 |---|---|---|
 | `GET /developer-accounts/providers` | any valid token | The registry: every provider, its fields, which are secret, the env var each maps to. Describes the schema, never a record |
 | `GET /developer-accounts` | read | `?q=` · `?provider=` · `?active=`. Paginated, default 20, max 50 |
-| `POST /developer-accounts` | write | `provider` is required and must be one the registry declares |
+| `POST /developer-accounts` | write | `provider` is required and must be one the registry declares. Optional `keys[]` |
 | `GET /developer-accounts/{account}` | read | `{account}` = numeric id, the identifier, or `provider:identifier` |
-| `PATCH /developer-accounts/{account}` | write | Answers with the whole record **plus `changes`** (field names only) |
-| `POST /developer-accounts/{account}/reveal` | read | The values, the env block, and the config files |
+| `PATCH /developer-accounts/{account}` | write | Answers with the whole record **plus `changes`** (field names only). `keys[]`, `delete_keys[]` |
+| `POST /developer-accounts/{account}/reveal` | read | The values, the env block, the config files, every key row with its value and one `.env` block per environment. `?environment=` narrows the key rows |
 | `GET\|PUT /developer-accounts/{account}/projects` | read / write | One account → many projects |
 | `GET\|PUT /projects/{project}/developer-accounts` | vault read / write | One project → many accounts |
 
@@ -268,6 +318,9 @@ over the API. Until it is deleted, such a row is listed in `shadowed_stored_fiel
 
 ## Where this is *not* the answer
 
+- **Your own AI and payment keys** belong in [AI provider accounts](./project-vault.md#ai-provider-accounts-are-linked-not-copied)
+  and [payment accounts](./payment-accounts.md). `openai`, `google_gemini` and `stripe` here are for an account
+  that is not yours, such as a client's: a key stored here is never routed to another project.
 - **Play Console and App Store Connect** are deliberately absent. Their signing material is genuinely
   per-app and lives in the [project vault](./project-vault.md); an upload needs an artefact you sign
   yourself, so there is no unattended publish for a stored credential to serve.
