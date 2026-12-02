@@ -5095,6 +5095,64 @@
                       "type": "string"
                     },
                     "description": "key => value, validated against the provider's declared fields."
+                  },
+                  "keys": {
+                    "type": "array",
+                    "maxItems": 200,
+                    "description": "Key rows by environment (backend 2026.12.01.1).",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "environment": {
+                          "type": "string",
+                          "enum": [
+                            "development",
+                            "staging",
+                            "production",
+                            "shared",
+                            "other"
+                          ],
+                          "description": "shared = All environments: one value every environment uses. other needs environment_name."
+                        },
+                        "environment_name": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 64,
+                          "description": "Required for other only, e.g. preview. Never a listed name such as prod."
+                        },
+                        "label": {
+                          "type": "string",
+                          "maxLength": 255,
+                          "description": "What the key is. Required on create."
+                        },
+                        "env_key": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 128,
+                          "description": "Optional variable name, upper-cased on save. One environment holds a variable once."
+                        },
+                        "value": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 20000,
+                          "description": "Encrypted. Optional: a row without one is not entered yet. On an update, blank keeps the stored value."
+                        },
+                        "notes": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 5000,
+                          "description": "Plain text, not for secrets."
+                        }
+                      }
+                    }
                   }
                 }
               }
@@ -5217,6 +5275,82 @@
                     "items": {
                       "type": "string"
                     }
+                  },
+                  "keys": {
+                    "type": "array",
+                    "maxItems": 200,
+                    "description": "A row with id updates that key and only the fields sent; a row without id is created.",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "description": "An existing key on this account."
+                        },
+                        "environment": {
+                          "type": "string",
+                          "enum": [
+                            "development",
+                            "staging",
+                            "production",
+                            "shared",
+                            "other"
+                          ],
+                          "description": "shared = All environments: one value every environment uses. other needs environment_name."
+                        },
+                        "environment_name": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 64,
+                          "description": "Required for other only, e.g. preview. Never a listed name such as prod."
+                        },
+                        "label": {
+                          "type": "string",
+                          "maxLength": 255,
+                          "description": "What the key is. Required on create."
+                        },
+                        "env_key": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 128,
+                          "description": "Optional variable name, upper-cased on save. One environment holds a variable once."
+                        },
+                        "value": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 20000,
+                          "description": "Encrypted. Optional: a row without one is not entered yet. On an update, blank keeps the stored value."
+                        },
+                        "notes": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 5000,
+                          "description": "Plain text, not for secrets."
+                        },
+                        "clear_value": {
+                          "type": "boolean",
+                          "description": "Empty the stored value and keep the row."
+                        }
+                      }
+                    }
+                  },
+                  "delete_keys": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "description": "Ids of keys to delete. The only way a key is removed."
                   }
                 }
               }
@@ -5245,7 +5379,7 @@
           "Management API"
         ],
         "summary": "Reveal a developer account's credentials",
-        "description": "Returns the values, an `env.node` block, and \ud83d\udd34 **`config_files`** \u2014 the literal dotfile content, e.g. `{\".npmrc\": \"//registry.npmjs.org/:_authToken=\u2026\"}`. Write what you are given: a job that re-derives that prefix gets it subtly wrong once and then cannot publish, while the error blames authentication. \ud83d\udd34 There is no `vite` or `next` block and there never will be \u2014 every field here authenticates a publish, so a browser bundle is exactly where none of it belongs. Always recorded, with field NAMES only. `409` when nothing is stored yet. Requires `can_read_developer_accounts` (default false). \ud83d\udd34 Neither `can_reveal_vault` nor `can_read_ai_accounts` implies it \u2014 those are granted to read one project's configuration and to spend an AI balance, and neither is a reason to publish a package under the owner's name. Added in backend 2026.09.01.1.",
+        "description": "Returns the values, an `env.node` block, and \ud83d\udd34 **`config_files`** \u2014 the literal dotfile content, e.g. `{\".npmrc\": \"//registry.npmjs.org/:_authToken=\u2026\"}`. Write what you are given: a job that re-derives that prefix gets it subtly wrong once and then cannot publish, while the error blames authentication. \ud83d\udd34 There is no `vite` or `next` block and there never will be \u2014 every field here authenticates a publish, so a browser bundle is exactly where none of it belongs. Always recorded, with field NAMES only. `409` when nothing is stored yet. Requires `can_read_developer_accounts` (default false). \ud83d\udd34 Neither `can_reveal_vault` nor `can_read_ai_accounts` implies it \u2014 those are granted to read one project's configuration and to spend an AI balance, and neither is a reason to publish a package under the owner's name. Added in backend 2026.09.01.1.\n\nSince 2026.12.01.1 the answer also carries keys[] (each row with its value), undecryptable_keys and env_by_environment: one .env block per environment, All environments lines first, the environment's own value winning a shared name.",
         "operationId": "revealDeveloperAccount",
         "servers": [
           {
@@ -5267,6 +5401,15 @@
               "type": "string"
             },
             "description": "Numeric id, the account identifier, or `provider:identifier`. The unique key is the PAIR \u2014 one identifier can hold accounts on several providers."
+          },
+          {
+            "name": "environment",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Narrow the key rows to one environment (development, staging, production, shared, or an Other name this account holds), plus the All environments rows. Unknown: 422 UNKNOWN_ENVIRONMENT."
           }
         ],
         "responses": {
@@ -34280,14 +34423,33 @@
             "items": {
               "type": "object",
               "properties": {
-                "key": { "type": "string" },
-                "label": { "type": "string" },
-                "help": { "type": "string" },
-                "developer_account_provider": { "type": "string" },
-                "developer_account_field": { "type": "string" },
-                "env_key": { "type": ["string", "null"] },
-                "secret": { "type": "boolean" },
-                "required_scope": { "type": "string" }
+                "key": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "help": {
+                  "type": "string"
+                },
+                "developer_account_provider": {
+                  "type": "string"
+                },
+                "developer_account_field": {
+                  "type": "string"
+                },
+                "env_key": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "secret": {
+                  "type": "boolean"
+                },
+                "required_scope": {
+                  "type": "string"
+                }
               }
             }
           }
@@ -34352,17 +34514,59 @@
             "additionalProperties": {
               "type": "object",
               "properties": {
-                "developer_account_provider": { "type": "string" },
-                "developer_account_field": { "type": "string" },
-                "developer_account_id": { "type": ["integer", "null"] },
-                "developer_account": { "type": ["string", "null"] },
-                "via": { "type": ["string", "null"], "enum": ["explicit", "all_projects", null] },
-                "ambiguous": { "type": "boolean" },
-                "candidates": { "type": "integer" },
-                "required_scope": { "type": "string" },
-                "reveal_via": { "type": ["string", "null"] },
-                "included": { "type": "boolean" },
-                "note": { "type": ["string", "null"] }
+                "developer_account_provider": {
+                  "type": "string"
+                },
+                "developer_account_field": {
+                  "type": "string"
+                },
+                "developer_account_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "developer_account": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "via": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "explicit",
+                    "all_projects",
+                    null
+                  ]
+                },
+                "ambiguous": {
+                  "type": "boolean"
+                },
+                "candidates": {
+                  "type": "integer"
+                },
+                "required_scope": {
+                  "type": "string"
+                },
+                "reveal_via": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "included": {
+                  "type": "boolean"
+                },
+                "note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
               }
             }
           }
