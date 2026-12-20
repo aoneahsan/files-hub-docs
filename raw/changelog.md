@@ -12,6 +12,12 @@ last_update:
 
 Notable changes to this documentation site, latest first. The FilesHub product's own release notes live with the app at [fileshub.zaions.com](https://fileshub.zaions.com).
 
+## 2026-12-20 — Reading stored secrets back
+
+- For backend `2026.12.20.4`. [Stored secrets](management-api/stored-secrets): email account passwords, account logins, OAuth client
+  secrets, licence keys, webhook secrets and vault secrets over the Management API, and the scope each one needs.
+- `POST /ai-accounts/{account}/check` tests an AI account on demand: [Endpoints](management-api/endpoints#ai-provider-accounts).
+
 ## 2026-12-20 — A feed for these docs
 
 - [The docs feed](/feed) lists pages in the order they last changed, and `/feed.xml` is the same list for a feed reader.

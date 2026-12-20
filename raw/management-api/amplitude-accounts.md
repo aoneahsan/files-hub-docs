@@ -21,8 +21,8 @@ the project and FilesHub writes it there. The Amplitude record keeps no copy of 
 credential checks and the generated `.env` blocks see the key straight away. The secret key goes into the
 same vault service, through `PUT /projects/{project}/vault/amplitude`.
 
-The account's **login password** is kept in the FilesHub dashboard only, encrypted. This API never takes
-it and never returns it: a body carrying `password` is `422`.
+The account's **login password** is entered in the FilesHub dashboard, encrypted. A body carrying `password`
+is `422`. Reading it back takes its own scope: [Stored secrets](./stored-secrets.md).
 
 Reads need any Management API token. Writes need `can_write_vault` (`403 TOKEN_PERMISSION_DENIED`
 otherwise). A linked FilesHub project is shown only when the token can reach it, and can only be linked when

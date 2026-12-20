@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-20T10:32:20.879Z",
+  "generatedAt": "2026-12-20T16:06:58.892Z",
   "site": "https://fileshub-docs.zaions.com",
   "description": "Raw Markdown mirror of every FilesHub documentation page. Each url returns the un-rendered .md (front matter included). Built for AI coding agents. See also /openapi.json.",
-  "count": 66,
+  "count": 67,
   "files": [
     {
       "path": "about-the-author.md",
@@ -339,6 +339,12 @@
       "url": "https://fileshub-docs.zaions.com/raw/management-api/social-accounts.md",
       "title": "Social accounts",
       "description": "Record which email holds which social media account (LinkedIn profiles and company pages, X, Instagram, Facebook, YouTube and more) and which project each account belongs to, over the FilesHub Management API."
+    },
+    {
+      "path": "management-api/stored-secrets.md",
+      "url": "https://fileshub-docs.zaions.com/raw/management-api/stored-secrets.md",
+      "title": "Stored secrets",
+      "description": "Read back email account passwords, account logins, OAuth client secrets, licence keys, webhook secrets and vault secrets over the FilesHub Management API."
     },
     {
       "path": "management-api/supabase-accounts.md",

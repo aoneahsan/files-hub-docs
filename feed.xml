@@ -57,6 +57,13 @@
       <description>Notable changes to the FilesHub documentation site, latest first.</description>
     </item>
     <item>
+      <title>Stored secrets</title>
+      <link>https://fileshub-docs.zaions.com/management-api/stored-secrets</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/management-api/stored-secrets</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Read back email account passwords, account logins, OAuth client secrets, licence keys, webhook secrets and vault secrets over the FilesHub Management API.</description>
+    </item>
+    <item>
       <title>Developer accounts</title>
       <link>https://fileshub-docs.zaions.com/management-api/developer-accounts</link>
       <guid isPermaLink="true">https://fileshub-docs.zaions.com/management-api/developer-accounts</guid>
@@ -349,13 +356,6 @@
       <guid isPermaLink="true">https://fileshub-docs.zaions.com/management-api/supabase-accounts</guid>
       <pubDate>Sat, 01 Aug 2026 00:00:00 GMT</pubDate>
       <description>Read a Supabase account&apos;s personal access token (sbp_…) over the FilesHub Management API, behind its own can_read_supabase_tokens scope, plus the SUPABASE_ACCESS_TOKEN env line the Supabase CLI reads.</description>
-    </item>
-    <item>
-      <title>Recurring email schedules</title>
-      <link>https://fileshub-docs.zaions.com/api/email-schedules</link>
-      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/email-schedules</guid>
-      <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
-      <description>Define cron-based recurring emails in FilesHub — create, list, update, pause, delete, and run-now — each sending to up to 50 recipients per run from a template or raw content.</description>
     </item>
   </channel>
 </rss>

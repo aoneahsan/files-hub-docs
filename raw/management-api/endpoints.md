@@ -77,7 +77,7 @@ curl -X POST https://fileshub.zaions.com/api/public/v1/access-tokens \
   "all_projects": false, "can_manage_supabase": false, "can_manage_email_marketing": false,
   "can_read_vault": true, "can_reveal_vault": false, "can_write_vault": false,
   "can_read_supabase_tokens": false, "can_read_ai_accounts": false, "can_read_developer_accounts": false,
-  "can_read_payment_accounts": false, "can_read_backups": false, "can_manage_access_tokens": false,
+  "can_read_payment_accounts": false, "can_read_account_logins": false, "can_read_backups": false, "can_manage_access_tokens": false,
   "is_active": true, "expires_at": "2027-01-01T00:00:00+00:00", "last_used_at": null,
   "created_at": "2026-10-23T10:00:00+00:00", "updated_at": "2026-10-23T10:00:00+00:00",
   "projects": [{ "id": 24, "public_id": "01J…", "name": "LifeWell", "slug": "lifewell" }],
@@ -542,6 +542,7 @@ while the project's switch is off; the import runs either way. Full guide:
 ## AI provider accounts
 
 `GET|POST /ai-accounts` · `GET|PATCH /ai-accounts/{account}` · `POST /ai-accounts/{account}/reveal` ·
+`POST /ai-accounts/{account}/check` ·
 `GET|PUT /projects/{project}/ai-accounts` · `GET|PUT /ai-accounts/{account}/projects`. Reads and the reveal
 need **`can_read_ai_accounts`**; creating, editing and **assigning** need `can_write_vault`.
 🔴 **One account can serve every project.** `PATCH /ai-accounts/{account} {"all_projects": true}` is a
@@ -595,6 +596,9 @@ itself, then reports what it spent:
 - **The cheapest paid fallback.** The route, the lease and every `409` carry `fallback`, for example
   `{"openai": {"model": "gpt-6-luna", "price_per_mtok_usd": {…}}, "anthropic": {"model": "claude-haiku-5-5", …}}`.
   Use it on your own paid key while FilesHub refuses, instead of a model you picked.
+- **Test an account now.** `POST /ai-accounts/{account}/check` (`can_write_vault`) asks the provider with one token and returns
+  `result` (`works`, `refused`, `unknown` or `skipped`), `credit_status`, `refusal` and `checked_at`. Use it after you replace a
+  key or add credit. A refused account is also tested again when a project asks for its route, at most every 5 minutes.
 - **The account read shows the grants.** `GET /ai-accounts/{account}` → `credits.final_expiry_at`,
   `usable_until`, `hours_left`, `expiry_buffer_hours`, `economy_within_hours` and `grants[]` (`amount_usd`,
   `granted_at`, `expires_at`, `usable`; the latest 20). 🔴 `notes` is no longer in the plain read or the list
@@ -640,6 +644,11 @@ The same, narrowed to one service.
 The real bytes of a stored config file, with its original filename, `Content-Disposition`,
 `Content-Length` and `X-Checksum-Sha256`. Note the path segment is **`vault-files`**, not `vault/files` —
 the latter would be ambiguous with `vault/{service}/reveal`.
+
+## Stored secrets
+
+Email accounts, account logins, OAuth clients, licence keys, webhook secrets and vault secrets:
+**[Stored secrets](./stored-secrets.md)**.
 
 ## Database backups
 
