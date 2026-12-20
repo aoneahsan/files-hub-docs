@@ -23,12 +23,21 @@ other scope includes it.
 | Call | Returns |
 |---|---|
 | `GET /email-accounts` · `GET /email-accounts/{account}` | Address, provider, server, limit, and `has.*` for each secret |
+| `PUT /email-accounts/{account}/aliases` | Replaces the mailbox's aliases. Also needs `can_write_vault` |
 | `POST /email-accounts/{account}/reveal` | `smtp_password`, `account_password`, `api_key`, `webhook_secret` |
 | `POST /amplitude-accounts/{account}/reveal` | `password` |
 | `POST /supabase-accounts/{account}/login/reveal` | `password`, `two_factor_backup_codes` |
 
 `POST /supabase-accounts/{account}/reveal` still returns the personal access token, with
 `can_read_supabase_tokens`.
+
+Since backend `2026.12.20.5`, an email account also lists its `aliases`: every other address that arrives in that
+mailbox, and what it is used for. Send the whole list; an empty one clears it. An address can be recorded on one
+account only, and FilesHub always sends from the account's own address.
+
+```json
+{ "aliases": [ { "address": "support@example.com", "used_for": "Contact form" } ] }
+```
 
 ## Secrets that belong to a project
 
