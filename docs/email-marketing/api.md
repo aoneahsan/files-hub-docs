@@ -199,7 +199,7 @@ remaining sends across its mailboxes. `?dns=1` adds each mailbox's SPF/DKIM/DMAR
 
 ## Public subscribe (browser)
 
-`POST /email-lists/{list}/subscribe` — `{email, first_name?, last_name?, turnstile_token?}` with an
+`POST /email-lists/{list}/subscribe` — `{email, first_name?, last_name?, turnstile_token?}` with a
 [client key](../api/security.md#client-keys). A Turnstile token is required when the project stores a Turnstile secret. Always
 **202** with the same body, so the form never reveals who is already on the list or who unsubscribed.
 5 requests per IP per hour; at most 3 confirmation emails per address per day.
