@@ -120,7 +120,8 @@ const lost = join(folder, '404.html');
 if (existsSync(lost)) {
   const html = readFileSync(lost, 'utf8');
   const bare = html.replace(/<meta\b[^>]*name=["']?robots["'\s][^>]*>/gi, '').replace(/<\/head>/i, '<meta name="robots" content="noindex"></head>');
-  if (bare !== html) writeFileSync(lost, bare);
+  const robots = html.match(/<meta\b[^>]*name=["']?robots["'\s][^>]*>/gi) ?? [];
+  if (robots.length !== 1 || !/noindex/i.test(robots[0])) writeFileSync(lost, bare);
 }
 for (const page of pages) {
   let { html } = page;
