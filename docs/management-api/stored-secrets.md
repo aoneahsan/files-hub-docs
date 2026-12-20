@@ -24,7 +24,8 @@ other scope includes it.
 |---|---|
 | `GET /email-accounts` · `GET /email-accounts/{account}` | Address, provider, server, limit, and `has.*` for each secret |
 | `PUT /email-accounts/{account}/aliases` | Replaces the mailbox's aliases. Also needs `can_write_vault` |
-| `POST /email-accounts/{account}/reveal` | `smtp_password`, `account_password`, `api_key`, `webhook_secret` |
+| `PUT /email-accounts/{account}/mail-api` | Stores a Hostinger Mail API token and connects its mailboxes. Also needs `can_write_vault` |
+| `POST /email-accounts/{account}/reveal` | `smtp_password`, `account_password`, `api_key`, `mail_api_token`, `webhook_secret` |
 | `POST /amplitude-accounts/{account}/reveal` | `password` |
 | `POST /supabase-accounts/{account}/login/reveal` | `password`, `two_factor_backup_codes` |
 
@@ -38,6 +39,24 @@ account only, and FilesHub always sends from the account's own address.
 ```json
 { "aliases": [ { "address": "support@example.com", "used_for": "Contact form" } ] }
 ```
+
+### Hostinger Mail API
+
+Since backend `2026.12.20.6`, a Hostinger mailbox can send through [Hostinger's Mail API](https://docs.hostinger.com/emails/mail-api).
+One token covers the mailboxes of one email plan, so store it on one account and FilesHub connects every mailbox it names.
+Call it again without `token` to check the stored one.
+
+```json
+{ "token": "…" }
+```
+
+The answer lists the mailboxes as `connected`, names those that are `not_in_fileshub`, and gives an `error` when the token
+was refused or does not cover this account. Each email account then carries `mail_api`: `connected`, `mailbox_id`,
+`hears_new_mail` (Hostinger tells FilesHub when mail arrives), `error` and `checked_at`.
+
+Transactional emails go through the API, and SMTP takes over when Hostinger refuses one. Emails with a `reply_to` and
+campaigns always use SMTP, because the API accepts neither a Reply-To nor an unsubscribe header. If Hostinger gives no clear
+answer, the email keeps the status `sending` and is not sent a second time.
 
 ## Secrets that belong to a project
 
