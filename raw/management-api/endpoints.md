@@ -288,7 +288,8 @@ deploy, trust `has_more` / `next_page`.
 :::
 
 ### `POST /projects/{project}/api-keys`
-Create a key. Body: `name` (required); optional `can_read` / `can_write` / `can_send_emails`,
+Create a key. Body: `name` (required); optional `kind` (`server`, or `client` for a key that ships in an app and can
+only upload, since `2026.12.20.2`; a client key sent with another permission answers `422`), `can_read` / `can_write` / `can_send_emails`,
 `restricted`, `allow_no_origin`, `email_daily_limit`, `rate_limit_per_minute`, `permissions`
 object, `is_test`, and (since `2026.10.23.5`, needing `can_manage_passwords`) the password-manager fields
 `password_scope`, `password_all_projects`, `password_abilities` — see
@@ -312,7 +313,7 @@ Since `2026.10.23.6`: a Polar checkout URL for one service plan of the project �
 Fetch one key (safe representation).
 
 ### `PATCH /projects/{project}/api-keys/{apiKey}`
-Update `name`, the `can_*` flags, `restricted`, `allow_no_origin`, limits, `permissions`,
+Update `name`, `kind`, the `can_*` flags, `restricted`, `allow_no_origin`, limits, `permissions`,
 `is_active`, or the password-manager fields (`password_scope`, `password_all_projects`,
 `password_abilities`; the token needs `can_manage_passwords`), or `allowed_ips`. Turning `restricted` on with no origins denies every request — add origins first
 (below), or rely on the platform-wide [global origins](#global-origins) an administrator has

@@ -4,7 +4,7 @@ title: Get / download an object
 description: GET /api/v1/objects/{public_id} streams a stored file back from FilesHub. Public objects need no key; private objects require a read-permission key from the same project.
 keywords: [fileshub download, GET object, stream file api, download file curl, public file url, private file download]
 last_update:
-  date: 2026-06-23
+  date: 2026-12-20
   author: Ahsan Mahmood
 ---
 
@@ -80,3 +80,17 @@ Content-Disposition: attachment; filename="report.pdf"
 ## Expiry behaviour
 
 If the object had an `expires_at` and that time has passed, the first `GET` treats it as gone: FilesHub deletes it (removing the stored file) and returns `404`. Expired files clean themselves up on access; you never serve stale bytes.
+
+## Signed links
+
+Since backend `2026.12.20.2`, your server can make a link that opens one private file for a short time, for a browser or app that
+holds no key:
+
+```bash title="curl"
+curl -X POST https://fileshub.zaions.com/api/v1/objects/01JDKQXXXXXXXXXXXXXXXXXXXXX/signed-url \
+  -H "X-API-Key: fh_live_xxx" -H "Content-Type: application/json" \
+  -d '{"expires_in_seconds": 600}'
+```
+
+`expires_in_seconds` is 60 to 86400 and defaults to 600. The answer is `201` with `data.url` and `data.expires_at`. Anyone with the
+link can open that file until it expires, so check who is asking before you hand one out. It needs a server key with `read`.

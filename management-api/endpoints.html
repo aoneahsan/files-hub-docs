@@ -11,8 +11,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"FilesHub Documentation","url":"https://fileshub-docs.zaions.com","description":"Documentation for FilesHub, a file-storage and utility API, priced per service. Upload, store, list, and serve files over a simple HTTP API authenticated with an X-API-Key header. Maintained by Ahsan Mahmood.","inLanguage":"en","publisher":{"@type":"Person","name":"Ahsan Mahmood","url":"https://aoneahsan.com","email":"aoneahsan@gmail.com","sameAs":["https://linkedin.com/in/aoneahsan","https://github.com/aoneahsan","https://www.npmjs.com/~aoneahsan"]}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FilesHub","applicationCategory":"DeveloperApplication","operatingSystem":"Web, Android, iOS, any HTTP client","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://fileshub.zaions.com","sameAs":"https://fileshub-docs.zaions.com","author":{"@type":"Person","name":"Ahsan Mahmood","url":"https://aoneahsan.com"},"description":"FilesHub is a file-storage and developer-utility API: upload files over HTTP, get a stable public URL, list and delete objects, set per-file visibility (public or private), and optional auto-expiry — plus 50+ utility endpoints. Authenticated with a per-project X-API-Key."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Ahsan Mahmood","alternateName":"aoneahsan","url":"https://aoneahsan.com","email":"aoneahsan@gmail.com","sameAs":["https://linkedin.com/in/aoneahsan","https://github.com/aoneahsan","https://www.npmjs.com/~aoneahsan","https://fileshub.zaions.com"],"founder":{"@type":"Person","name":"Ahsan Mahmood"}}</script><link rel="stylesheet" href="/assets/css/styles.ebb6306d.css">
-<script src="/assets/js/runtime~main.5fe63f9d.js" defer="defer"></script>
-<script src="/assets/js/main.f23206e5.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.c6b59334.js" defer="defer"></script>
+<script src="/assets/js/main.47fc1e08.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -172,7 +172,8 @@ and deleting leaves the old rows in place, so a long-lived project accumulates k
 decided whether to keep paging from <code>remaining_items</code> never terminated. It reports <code>0</code> now. Against an older
 deploy, trust <code>has_more</code> / <code>next_page</code>.</p></div></div>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="post-projectsprojectapi-keys"><code>POST /projects/{project}/api-keys</code><a href="#post-projectsprojectapi-keys" class="hash-link" aria-label="Direct link to post-projectsprojectapi-keys" title="Direct link to post-projectsprojectapi-keys" translate="no">​</a></h3>
-<p>Create a key. Body: <code>name</code> (required); optional <code>can_read</code> / <code>can_write</code> / <code>can_send_emails</code>,
+<p>Create a key. Body: <code>name</code> (required); optional <code>kind</code> (<code>server</code>, or <code>client</code> for a key that ships in an app and can
+only upload, since <code>2026.12.20.2</code>; a client key sent with another permission answers <code>422</code>), <code>can_read</code> / <code>can_write</code> / <code>can_send_emails</code>,
 <code>restricted</code>, <code>allow_no_origin</code>, <code>email_daily_limit</code>, <code>rate_limit_per_minute</code>, <code>permissions</code>
 object, <code>is_test</code>, and (since <code>2026.10.23.5</code>, needing <code>can_manage_passwords</code>) the password-manager fields
 <code>password_scope</code>, <code>password_all_projects</code>, <code>password_abilities</code> — see
@@ -189,7 +190,7 @@ they are real <code>false</code> values now.</p></div></div>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="get-projectsprojectapi-keysapikey"><code>GET /projects/{project}/api-keys/{apiKey}</code><a href="#get-projectsprojectapi-keysapikey" class="hash-link" aria-label="Direct link to get-projectsprojectapi-keysapikey" title="Direct link to get-projectsprojectapi-keysapikey" translate="no">​</a></h3>
 <p>Fetch one key (safe representation).</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="patch-projectsprojectapi-keysapikey"><code>PATCH /projects/{project}/api-keys/{apiKey}</code><a href="#patch-projectsprojectapi-keysapikey" class="hash-link" aria-label="Direct link to patch-projectsprojectapi-keysapikey" title="Direct link to patch-projectsprojectapi-keysapikey" translate="no">​</a></h3>
-<p>Update <code>name</code>, the <code>can_*</code> flags, <code>restricted</code>, <code>allow_no_origin</code>, limits, <code>permissions</code>,
+<p>Update <code>name</code>, <code>kind</code>, the <code>can_*</code> flags, <code>restricted</code>, <code>allow_no_origin</code>, limits, <code>permissions</code>,
 <code>is_active</code>, or the password-manager fields (<code>password_scope</code>, <code>password_all_projects</code>,
 <code>password_abilities</code>; the token needs <code>can_manage_passwords</code>), or <code>allowed_ips</code>. Turning <code>restricted</code> on with no origins denies every request — add origins first
 (below), or rely on the platform-wide <a href="#global-origins" class="">global origins</a> an administrator has

@@ -11,8 +11,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"FilesHub Documentation","url":"https://fileshub-docs.zaions.com","description":"Documentation for FilesHub, a file-storage and utility API, priced per service. Upload, store, list, and serve files over a simple HTTP API authenticated with an X-API-Key header. Maintained by Ahsan Mahmood.","inLanguage":"en","publisher":{"@type":"Person","name":"Ahsan Mahmood","url":"https://aoneahsan.com","email":"aoneahsan@gmail.com","sameAs":["https://linkedin.com/in/aoneahsan","https://github.com/aoneahsan","https://www.npmjs.com/~aoneahsan"]}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FilesHub","applicationCategory":"DeveloperApplication","operatingSystem":"Web, Android, iOS, any HTTP client","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://fileshub.zaions.com","sameAs":"https://fileshub-docs.zaions.com","author":{"@type":"Person","name":"Ahsan Mahmood","url":"https://aoneahsan.com"},"description":"FilesHub is a file-storage and developer-utility API: upload files over HTTP, get a stable public URL, list and delete objects, set per-file visibility (public or private), and optional auto-expiry — plus 50+ utility endpoints. Authenticated with a per-project X-API-Key."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Ahsan Mahmood","alternateName":"aoneahsan","url":"https://aoneahsan.com","email":"aoneahsan@gmail.com","sameAs":["https://linkedin.com/in/aoneahsan","https://github.com/aoneahsan","https://www.npmjs.com/~aoneahsan","https://fileshub.zaions.com"],"founder":{"@type":"Person","name":"Ahsan Mahmood"}}</script><link rel="stylesheet" href="/assets/css/styles.ebb6306d.css">
-<script src="/assets/js/runtime~main.5fe63f9d.js" defer="defer"></script>
-<script src="/assets/js/main.f23206e5.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.c6b59334.js" defer="defer"></script>
+<script src="/assets/js/main.47fc1e08.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -26,14 +26,14 @@ keys: create a project, mint an API key, reveal or rotate it, and lock it down w
 restrictions — all over HTTP, no dashboard clicks.</p>
 <p>It exists so an AI coding agent (Claude Code, Codex, …) can wire up a local project end-to-end:
 identify which FilesHub project a local <code>.env</code> key belongs to, and make sure that key is properly
-origin-restricted before it ships in a frontend bundle.</p>
+a <a class="" href="/api/security#client-keys">client key</a> before it ships in a frontend bundle.</p>
 <ul>
 <li class=""><strong>Base URL:</strong> <code>https://fileshub.zaions.com/api/public/v1</code></li>
 <li class=""><strong>Auth:</strong> <code>Authorization: Bearer fh_pat_...</code> (or <code>X-Access-Token: fh_pat_...</code>)</li>
 <li class=""><strong>Format:</strong> JSON in, JSON out. Success is <code>{&quot;data&quot;: ...}</code>; errors are <code>{&quot;error&quot;: {&quot;code&quot;, &quot;message&quot;}}</code>.</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="two-token-families--do-not-mix-them">Two token families — do not mix them<a href="#two-token-families--do-not-mix-them" class="hash-link" aria-label="Direct link to Two token families — do not mix them" title="Direct link to Two token families — do not mix them" translate="no">​</a></h2>
-<table><thead><tr><th>Token</th><th>Prefix</th><th>Where it goes</th><th>What it does</th></tr></thead><tbody><tr><td><strong>API key</strong></td><td><code>fh_live_</code></td><td>A project&#x27;s <code>.env</code>; may ship in a browser bundle <strong>only when origin-restricted</strong></td><td>Data plane — upload files, send email, call utilities (<code>/api/v1/*</code>)</td></tr><tr><td><strong>Access token</strong></td><td><code>fh_pat_</code></td><td>A server or CLI secret <strong>only</strong> — never a browser, never a committed file</td><td>Management plane — create/rotate/reveal keys, manage origins, manage projects (<code>/api/public/v1/*</code>)</td></tr></tbody></table>
+<table><thead><tr><th>Token</th><th>Prefix</th><th>Where it goes</th><th>What it does</th></tr></thead><tbody><tr><td><strong>API key</strong></td><td><code>fh_live_</code></td><td>Your server. Only a <a class="" href="/api/security#client-keys">client key</a> may ship in a website, app or extension</td><td>Data plane — upload files, send email, call utilities (<code>/api/v1/*</code>)</td></tr><tr><td><strong>Access token</strong></td><td><code>fh_pat_</code></td><td>A server or CLI secret <strong>only</strong> — never a browser, never a committed file</td><td>Management plane — create/rotate/reveal keys, manage origins, manage projects (<code>/api/public/v1/*</code>)</td></tr></tbody></table>
 <p>An <code>fh_live_</code> API key is rejected by the management plane (<code>INVALID_ACCESS_TOKEN_FORMAT</code>), and an
 <code>fh_pat_</code> access token does nothing on the data plane. People who belong to projects have a third, narrower credential, the
 <code>fh_usr_</code> <a class="" href="/other-apps/access-keys">access key</a>, for the <a class="" href="/other-apps/api">person API</a>; it is

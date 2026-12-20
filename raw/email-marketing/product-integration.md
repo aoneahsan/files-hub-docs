@@ -44,7 +44,7 @@ emails for that person at once, and an `exit_events: ["activated"]` ends their s
 
 1. Create a **transactional** template containing `{{confirm_url}}` (and `{{first_name}}`, `{{list_name}}`
    if you like), and set it as the list's `confirmation_template`.
-2. From the browser, post to `POST /api/v1/email-lists/{list}/subscribe` with an origin-restricted key and a
+2. From the browser, post to `POST /api/v1/email-lists/{list}/subscribe` with a [client key](../api/security.md#client-keys) and a
    Turnstile token. Show the same "check your inbox" message whatever the answer.
 3. The person confirms on FilesHub's page; only then do they become an active contact (and join any sequence
    with `auto_enroll_new_contacts`).

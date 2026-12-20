@@ -8,6 +8,48 @@
     <language>en</language>
     <lastBuildDate>Sun, 20 Dec 2026 00:00:00 GMT</lastBuildDate>
     <item>
+      <title>Get / download an object</title>
+      <link>https://fileshub-docs.zaions.com/api/get-object</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/get-object</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+      <description>GET /api/v1/objects/{public_id} streams a stored file back from FilesHub. Public objects need no key; private objects require a read-permission key from the same project.</description>
+    </item>
+    <item>
+      <title>Licensing — white-label licences, buyouts and verification</title>
+      <link>https://fileshub-docs.zaions.com/api/licensing</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/licensing</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+      <description>The public licensing API behind every product&apos;s white-label pages — catalogue, quote, the bank-transfer pay page, renewals, requests, and licence verification by key or by domain.</description>
+    </item>
+    <item>
+      <title>List objects</title>
+      <link>https://fileshub-docs.zaions.com/api/list-objects</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/list-objects</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+      <description>GET /api/v1/objects returns a paginated list of your project&apos;s stored files, newest first, with an optional visibility filter. Requires a read-permission API key.</description>
+    </item>
+    <item>
+      <title>Security — how FilesHub protects your keys, files and passwords</title>
+      <link>https://fileshub-docs.zaions.com/api/security</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/security</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+      <description>How FilesHub protects stored credentials, API keys, files and passwords, which URLs it will fetch for you, the browser security headers, and two-step sign-in for the dashboard.</description>
+    </item>
+    <item>
+      <title>Change an object&apos;s expiry or visibility</title>
+      <link>https://fileshub-docs.zaions.com/api/update-object</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/update-object</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+      <description>PATCH /api/v1/objects/{public_id} changes when a FilesHub object expires, or whether it is public or private, after upload. Requires a write-permission API key of the object&apos;s project.</description>
+    </item>
+    <item>
+      <title>Upload an object</title>
+      <link>https://fileshub-docs.zaions.com/api/upload-object</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/upload-object</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+      <description>POST /api/v1/objects uploads a multipart file to FilesHub and returns a 201 with the object&apos;s ULID, public URL, and metadata. Supports visibility and optional auto-expiry.</description>
+    </item>
+    <item>
       <title>Changelog</title>
       <link>https://fileshub-docs.zaions.com/changelog</link>
       <guid isPermaLink="true">https://fileshub-docs.zaions.com/changelog</guid>
@@ -134,32 +176,11 @@
       <description>How FilesHub decides which passwords an API key can reach — own and admin password scopes, every-project reach, the five abilities — and how to grant them in the dashboard or over the Management API with can_manage_passwords.</description>
     </item>
     <item>
-      <title>Licensing — white-label licences, buyouts and verification</title>
-      <link>https://fileshub-docs.zaions.com/api/licensing</link>
-      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/licensing</guid>
-      <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
-      <description>The public licensing API behind every product&apos;s white-label pages — catalogue, quote, the bank-transfer pay page, renewals, requests, and licence verification by key or by domain.</description>
-    </item>
-    <item>
       <title>Amplitude accounts</title>
       <link>https://fileshub-docs.zaions.com/management-api/amplitude-accounts</link>
       <guid isPermaLink="true">https://fileshub-docs.zaions.com/management-api/amplitude-accounts</guid>
       <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
       <description>Record which Amplitude account holds which project, how many projects each account may hold, which FilesHub project each Amplitude project measures, and its API key, over the FilesHub Management API.</description>
-    </item>
-    <item>
-      <title>Change an object&apos;s expiry or visibility</title>
-      <link>https://fileshub-docs.zaions.com/api/update-object</link>
-      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/update-object</guid>
-      <pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
-      <description>PATCH /api/v1/objects/{public_id} changes when a FilesHub object expires, or whether it is public or private, after upload. Requires a write-permission API key of the object&apos;s project.</description>
-    </item>
-    <item>
-      <title>Security — how FilesHub protects your keys, files and passwords</title>
-      <link>https://fileshub-docs.zaions.com/api/security</link>
-      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/security</guid>
-      <pubDate>Sat, 24 Oct 2026 00:00:00 GMT</pubDate>
-      <description>How FilesHub protects stored credentials, API keys, files and passwords, which URLs it will fetch for you, the browser security headers, and two-step sign-in for the dashboard.</description>
     </item>
     <item>
       <title>Billing — buy a plan by card, and support FilesHub</title>
@@ -335,27 +356,6 @@
       <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/email-schedules</guid>
       <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
       <description>Define cron-based recurring emails in FilesHub — create, list, update, pause, delete, and run-now — each sending to up to 50 recipients per run from a template or raw content.</description>
-    </item>
-    <item>
-      <title>Email templates</title>
-      <link>https://fileshub-docs.zaions.com/api/email-templates</link>
-      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/email-templates</guid>
-      <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
-      <description>Manage reusable email templates in FilesHub — list them, and create, update, or delete them over the API — then send with template + variables.</description>
-    </item>
-    <item>
-      <title>Send an email</title>
-      <link>https://fileshub-docs.zaions.com/api/emails-send</link>
-      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/emails-send</guid>
-      <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
-      <description>POST /api/v1/emails/send sends transactional email through FilesHub — raw HTML/text or a saved template, from one of three verified domains, queued by default with a job to poll.</description>
-    </item>
-    <item>
-      <title>Job status</title>
-      <link>https://fileshub-docs.zaions.com/api/jobs</link>
-      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/jobs</guid>
-      <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
-      <description>Poll GET /api/v1/jobs/{job_id} to track a queued FilesHub operation (like a queued email send) through queued → completed or failed, with attempts and result.</description>
     </item>
   </channel>
 </rss>

@@ -17,6 +17,14 @@ Notable changes to this documentation site, latest first. The FilesHub product's
 - [The docs feed](/feed) lists pages in the order they last changed, and `/feed.xml` is the same list for a feed reader.
 - `llms.txt` links every page with a one-line summary.
 
+## 2026-12-20 — Client keys, signed links and package types
+
+- For backend `2026.12.20.2`. A key that ships in a website, app or extension is now a [client key](api/security#client-keys): it can
+  upload and nothing else. An origin list alone was never proof of who is calling, and the pages that said otherwise are corrected.
+- [Signed links](api/get-object#signed-links) open one private file for up to a day, and `uploader` lets your server list one person's files.
+- APK, XPI and CRX files keep their own type: [Upload](api/upload-object). The upload page also documents `Idempotency-Key`.
+- Licences for native apps are checked by application id: [Licensing](api/licensing).
+
 ## 2026-12-20 — Refused AI accounts and mailbox tests
 
 - For backend `2026.12.20.1`. `POST /projects/{project}/ai/usage` takes the provider's refusal of a call, and the route and lease
