@@ -17,7 +17,12 @@ Before: 16 search checks and 5 answer-engine checks open on the build. After: no
 | Two answers said a restricted key is safe in a browser | `docs/faq.md`, `docs/getting-started/api-key-restrictions.md`: client keys only |
 | Share image was an SVG, which most sites do not show | `static/img/social-card.png` |
 
-**Pending:** ten languages.
+**Live result**, gh-pages `4b206d32`: 71 of 71 pages answer 200, IndexNow 200, every answer-engine check passes. Two search checks stay open, both
+speed on a simulated phone: performance 83 to 86 (target 90), main thread blocked for 546 to 790 ms (target 200). The same test on another site
+built with this framework reads the same, so the cost is the framework's own start-up script. Removing the code highlighter from the front page
+did not change the live figure.
+
+**Pending:** the speed above, ten languages.
 
 ## files-hub-docs#2: feed and llms.txt, audit of 2026-11-27 · 2026-12-20
 
