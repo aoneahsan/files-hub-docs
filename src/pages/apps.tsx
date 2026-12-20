@@ -8,7 +8,7 @@ import styles from './apps.module.css';
 /** `/apps` — "Get {Product}": every released surface, from `src/data/platforms.ts`. */
 export default function Apps(): ReactNode {
   return (
-    <Layout title={APPS_PAGE.title} description={APPS_PAGE.description}>
+    <Layout title={APPS_PAGE.seoTitle} description={APPS_PAGE.description}>
       <main className="container margin-vert--xl">
         <Heading as="h1">{APPS_PAGE.title}</Heading>
         <p className={styles.lead}>{APPS_PAGE.lead}</p>
@@ -18,7 +18,7 @@ export default function Apps(): ReactNode {
             return (
               <article key={platform.id} className={styles.card}>
                 <span className={styles.kicker}>{platform.name}</span>
-                <Heading as="h2" className={styles.title}>{platform.title}</Heading>
+                <Heading as="h2" id={platform.id} className={styles.title}>{platform.title}</Heading>
                 <p>{platform.text}</p>
                 {current
                   ? <span className={styles.here}>You're reading it</span>

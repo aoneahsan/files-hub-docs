@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: Platform services (beyond storage)
-description: Beyond file storage, FilesHub exposes 50+ stateless developer-utility endpoints on the same base URL and X-API-Key — hashing, encoding, converters, QR codes, short URLs, OTP, a vault, and image/PDF processing.
+description: "What FilesHub does beyond storing files: hashing, encoding, converters, QR codes, short links, one-time codes, a vault, and image and PDF work."
 keywords: [fileshub utilities, developer api, hashing api, qr code api, short url api, otp api, encryption vault, image processing api, pdf api]
 last_update:
   date: 2026-06-23
@@ -10,7 +10,7 @@ last_update:
 
 # Platform services (beyond storage)
 
-**FilesHub is more than file storage: the same `/api/v1` base URL and the same `X-API-Key` also serve 50+ stateless developer-utility endpoints.** Most apps integrate the [object storage API](api/overview) first, then reach for these utilities as needed instead of pulling in a separate library or service for each one.
+**FilesHub is more than file storage: the same `/api/v1` base URL and the same `X-API-Key` also serve 50+ stateless developer-utility endpoints.** Most apps integrate the [object storage API](./api/overview.md) first, then reach for these utilities as needed instead of pulling in a separate library or service for each one.
 
 These utility endpoints are documented in detail inside the FilesHub app itself; this docs site focuses on the storage object API that nearly every project integrates. The catalogue below is an honest map of what exists so you know what FilesHub can already do for you.
 

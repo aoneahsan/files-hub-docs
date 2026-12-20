@@ -1,9 +1,8 @@
 ---
 sidebar_position: 2
 title: Email marketing API
-description: Endpoints for FilesHub email marketing — lists, contacts, paste and CSV imports, suppressions, sequences, enrollment, test sends, product events and the public subscribe form — on the data plane and the management plane.
+description: "Email marketing calls in FilesHub: lists, contacts, CSV and pasted imports, suppressions, sequences, enrolment, test sends and the public subscribe form."
 keywords: [email marketing api, POST /email-lists, contact import api, paste import, csv import api, sequences api, enroll contacts, email events api, subscribe endpoint, suppression api]
-tags: [email-marketing]
 last_update:
   date: 2026-10-23
   author: Ahsan Mahmood

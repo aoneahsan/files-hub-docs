@@ -1,7 +1,7 @@
 ---
 sidebar_position: 13
 title: OpenAPI spec (for AI agents & codegen)
-description: FilesHub ships a machine-readable OpenAPI 3.1 spec at /openapi.json covering every API route — feed it to Claude Code, Codex, or an OpenAPI generator to integrate without guesswork.
+description: "The OpenAPI 3.1 file for every FilesHub route lives at /openapi.json. Give it to a coding agent or a client generator instead of describing the API by hand."
 keywords: [fileshub openapi, openapi 3.1, /openapi.json, ai agent api, codegen, claude code, codex, machine readable api]
 last_update:
   date: 2026-10-22
@@ -28,7 +28,7 @@ The core integration surface, with full request/response schemas:
 
 Two security schemes are declared. The data plane uses `X-API-Key` (an API-key header), with the app-restriction headers (`X-App-Id`, `X-Android-Cert`) as optional parameters on secured operations. The Management API operations use `BearerAuth` (a user-level `fh_pat_` access token) and each carries its own `servers` block pointing at `/api/public/v1`, since it is a different base URL.
 
-Every other API route is in it too — the 40+ stateless [developer utilities](utilities-index), notifications, pastes, short URLs, webhooks, mock APIs, uptime monitors and the newer Management routes. Those operations are generated from the route (marked `x-generated: true`): their request fields come from the validation rules, and their responses are a generic `{data}` object rather than a full schema.
+Every other API route is in it too — the 40+ stateless [developer utilities](./utilities-index.md), notifications, pastes, short URLs, webhooks, mock APIs, uptime monitors and the newer Management routes. Those operations are generated from the route (marked `x-generated: true`): their request fields come from the validation rules, and their responses are a generic `{data}` object rather than a full schema.
 
 ## Use it with an AI coding agent
 

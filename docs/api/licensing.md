@@ -1,8 +1,8 @@
 ---
 sidebar_position: 22
-title: Licensing — white-label licences, buyouts and verification
+title: "Licensing API for white-label sales"
 sidebar_label: Licensing
-description: The public licensing API behind every product's white-label pages — catalogue, quote, the bank-transfer pay page, renewals, requests, and licence verification by key or by domain.
+description: "The public API behind each product's white-label pages: catalogue, quote, bank-transfer pay page, renewals, and checking a licence by key or by domain."
 keywords: [fileshub licensing api, white-label licence api, license verification api, source buyout, white-label pay page, /api/licensing/v1]
 last_update:
   date: 2026-12-20

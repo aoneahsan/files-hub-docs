@@ -1,8 +1,8 @@
 ---
 sidebar_position: 23
-title: Security — how FilesHub protects your keys, files and passwords
+title: "Security: keys, files and passwords"
 sidebar_label: Security
-description: How FilesHub protects stored credentials, API keys, files and passwords, which URLs it will fetch for you, the browser security headers, and two-step sign-in for the dashboard.
+description: "How FilesHub keeps keys, files and passwords safe, which addresses it refuses to fetch for you, the headers it sends browsers, and two-step sign-in."
 keywords: [fileshub security, api key security, ssrf protection, encryption at rest, two-step sign-in, 2fa, security headers]
 last_update:
   date: 2026-12-20
@@ -38,7 +38,7 @@ attempt, ask whether AI is available, check a Turnstile answer and submit a sign
 copied client key cannot list, open or delete anything.
 
 For everything else, send the request through your own server, and open private files with
-[signed links](get-object#signed-links). Choose the kind when you create the key, or move a key you have with
+[signed links](./get-object.md#signed-links). Choose the kind when you create the key, or move a key you have with
 `PATCH /projects/{project}/api-keys/{apiKey}` and `{"kind": "client"}`. Move it only after your app has stopped using it to read.
 
 ### What an origin list does

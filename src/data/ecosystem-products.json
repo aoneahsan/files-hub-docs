@@ -1,0 +1,206 @@
+{
+  "checked": "2026-12-20",
+  "onEveryPage": 12,
+  "products": [
+    {
+      "id": "rentparty",
+      "name": "Rent Party",
+      "url": "https://rentparty.aoneahsan.com",
+      "docs": "https://rentparty-docs.aoneahsan.com",
+      "group": "apps",
+      "line": "A property board game for two to eight people. Pass one phone around, or open a room and send the link."
+    },
+    {
+      "id": "lifewell",
+      "name": "LifeWell",
+      "url": "https://lifewell.aoneahsan.com",
+      "docs": "https://lifewell-docs.aoneahsan.com",
+      "group": "apps",
+      "line": "One private record of your health, family and plans, for people tired of five apps and a notebook."
+    },
+    {
+      "id": "native-update",
+      "name": "Native Update",
+      "url": "https://nativeupdate.aoneahsan.com",
+      "docs": "https://nativeupdate-docs.aoneahsan.com",
+      "group": "build",
+      "line": "Ship a signed fix to the web part of a Capacitor app without waiting for store review."
+    },
+    {
+      "id": "aoneahsan-portfolio",
+      "name": "Ahsan Mahmood",
+      "url": "https://aoneahsan.com",
+      "docs": "https://docs.aoneahsan.com",
+      "group": "apps",
+      "line": "The developer behind FilesHub: what he has shipped, how he works and how to hire him."
+    },
+    {
+      "id": "labflow",
+      "name": "LabFlow",
+      "url": "https://labflow.aoneahsan.com",
+      "docs": "https://labflow-docs.aoneahsan.com",
+      "group": "apps",
+      "line": "Laboratory software that follows a sample from the order to a result two people have checked."
+    },
+    {
+      "id": "video-controls-plus",
+      "name": "Video Controls Plus",
+      "url": "https://vcpeai.aoneahsan.com",
+      "docs": "https://vcpeai-docs.aoneahsan.com",
+      "group": "apps",
+      "line": "A browser extension that loops a section, steps frame by frame and changes speed on the videos you watch."
+    },
+    {
+      "id": "ztools",
+      "name": "ZTools",
+      "url": "https://ztools.zaions.com",
+      "docs": "https://ztools-docs.zaions.com",
+      "group": "build",
+      "line": "Small online tools for two-minute jobs: resize a photo, read a block of JSON, make a QR code."
+    },
+    {
+      "id": "windowsweep",
+      "name": "windowsweep",
+      "url": "https://windowsweep.aoneahsan.com",
+      "docs": "https://windowsweep-docs.aoneahsan.com",
+      "group": "clean",
+      "line": "Frees disk space on Windows. It measures first, lists every path, and only then deletes."
+    },
+    {
+      "id": "achat",
+      "name": "AchatAI",
+      "url": "https://achat.aoneahsan.com",
+      "docs": "https://achat-docs.aoneahsan.com",
+      "group": "apps",
+      "line": "A messenger you join with a username. A room can be opened from a link with no account at all."
+    },
+    {
+      "id": "clearhire",
+      "name": "ClearHire",
+      "url": "https://clearhire.aoneahsan.com",
+      "docs": "https://clearhire-docs.aoneahsan.com",
+      "group": "apps",
+      "line": "A resume builder where a past employer can confirm the job and its dates."
+    },
+    {
+      "id": "netcage",
+      "name": "NetCage",
+      "url": "https://netcage.aoneahsan.com",
+      "docs": "https://netcage-docs.aoneahsan.com",
+      "group": "apps",
+      "line": "Cuts Wi-Fi or mobile data for the Android apps you choose, by hand or on a schedule."
+    },
+    {
+      "id": "habitforge",
+      "name": "HabitForge",
+      "url": "https://habitforge.aoneahsan.com",
+      "docs": "https://habitforge-docs.aoneahsan.com",
+      "group": "apps",
+      "line": "Each habit is a rope. It thickens when you show up and frays when you don't, but it never drops to zero."
+    },
+    {
+      "id": "empora",
+      "name": "Empora",
+      "url": "https://empora.aoneahsan.com",
+      "docs": "https://empora-docs.aoneahsan.com",
+      "group": "build",
+      "line": "One WordPress plugin for the features a WooCommerce shop collects from a dozen. Switch on what you need."
+    },
+    {
+      "id": "trizlink",
+      "name": "Trizlink",
+      "url": "https://trizlink.com",
+      "docs": "https://docs.trizlink.com",
+      "group": "build",
+      "line": "Short links, bio pages, QR codes and click reports in one workspace."
+    },
+    {
+      "id": "callvault",
+      "name": "CallVault",
+      "url": "https://callvault.aoneahsan.com",
+      "docs": "https://callvault-docs.aoneahsan.com",
+      "group": "apps",
+      "line": "Records the calls your Android phone lets it hear and keeps them on the device."
+    },
+    {
+      "id": "pregnancypal",
+      "name": "PregnancyPal",
+      "url": "https://pregnancypal.aoneahsan.com",
+      "docs": "https://pregnancypal-docs.aoneahsan.com",
+      "group": "apps",
+      "line": "A pregnancy diary for kicks, medicines, visits and the questions you meant to ask."
+    },
+    {
+      "id": "tilawah",
+      "name": "Tilawah",
+      "url": "https://tilawah.aoneahsan.com",
+      "docs": null,
+      "group": "apps",
+      "line": "Tajweed and Tafseer courses on video, with live sessions you can book with a teacher."
+    },
+    {
+      "id": "macleanup",
+      "name": "macleanup",
+      "url": "https://macleanup.aoneahsan.com",
+      "docs": "https://macleanup-docs.aoneahsan.com",
+      "group": "clean",
+      "line": "Clears caches, logs and old build files on a Mac, one numbered section at a time."
+    },
+    {
+      "id": "linux-cleanup",
+      "name": "linux-cleanup",
+      "url": "https://linux-cleanup.aoneahsan.com",
+      "docs": "https://linux-cleanup-docs.aoneahsan.com",
+      "group": "clean",
+      "line": "Shows what is filling a Linux disk, rehearses the cleanup, then runs it."
+    },
+    {
+      "id": "waylock",
+      "name": "Waylock",
+      "url": "https://waylock.aoneahsan.com",
+      "docs": "https://waylock-docs.aoneahsan.com",
+      "group": "apps",
+      "line": "An Android route planner, in testing. Fix the stops that matter and it reorders the rest."
+    },
+    {
+      "id": "capacitor-auth-manager",
+      "name": "Capacitor Auth Manager",
+      "url": "https://www.npmjs.com/package/capacitor-auth-manager",
+      "docs": "https://capacitor-auth-manager-docs.aoneahsan.com",
+      "group": "build",
+      "line": "Google sign-in on the web, Android and iOS behind one call, for Capacitor apps."
+    },
+    {
+      "id": "eatthis",
+      "name": "Eat This",
+      "url": "https://eatthis.aoneahsan.com",
+      "docs": "https://eatthis-docs.aoneahsan.com",
+      "group": "apps",
+      "line": "Which food to eat for a nutrient or a feeling, ranked by an ordinary serving."
+    },
+    {
+      "id": "slackvault",
+      "name": "SlackVault",
+      "url": "https://slackvault.aoneahsan.com",
+      "docs": "https://slackvault-docs.aoneahsan.com",
+      "group": "build",
+      "line": "Copies the Slack messages and files you can still see into storage your team owns."
+    },
+    {
+      "id": "smsapp",
+      "name": "SMS App",
+      "url": "https://smsapp.aoneahsan.com",
+      "docs": "https://smsapp-docs.aoneahsan.com",
+      "group": "apps",
+      "line": "Sends a text to many people from your own Android phone and SIM."
+    },
+    {
+      "id": "strata-storage",
+      "name": "Strata Storage",
+      "url": "https://stratastorage.aoneahsan.com",
+      "docs": "https://stratastorage-docs.aoneahsan.com",
+      "group": "build",
+      "line": "One storage API for browser, SQLite, files and the phone's secure store."
+    }
+  ]
+}

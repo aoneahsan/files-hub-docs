@@ -1,9 +1,8 @@
 ---
 title: Webhooks — events, signatures and retries
 sidebar_label: Webhooks
-description: FilesHub sends your server a signed POST when a file is uploaded or deleted, an email is sent or fails, or a service passes 80% of its limit. Sample payloads for every event, Standard Webhooks verification in Node and PHP, retries, pausing and the addresses FilesHub refuses.
+description: "FilesHub posts to your server when a file arrives or goes, an email is sent or fails, or a limit is near. Sample events, signature checks and retries."
 keywords: [fileshub webhooks, standard webhooks, whsec, webhook-signature, verify webhook node, verify webhook php, file.uploaded, email.failed, webhook retries]
-tags: [other-apps]
 last_update:
   date: 2026-11-22
   author: Ahsan Mahmood

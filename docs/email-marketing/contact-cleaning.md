@@ -1,9 +1,8 @@
 ---
 sidebar_position: 9
 title: Contact cleaning
-description: How FilesHub checks every address in the shared contact pool before a campaign mails it — address rules, DNS, an AI review of company domains, bounce history and a mailbox check with the recipient's own server — and how a project paused for bounces resumes by itself.
+description: "What FilesHub checks before a campaign mails anyone: address rules, DNS, company domains, past bounces and the recipient's own mail server. And what pauses it."
 keywords: [email list cleaning, email verification, mailbox check, bounce rate, disposable email, role address, catch-all, contact quality]
-tags: [email-marketing]
 last_update:
   date: 2026-10-22
   author: Ahsan Mahmood

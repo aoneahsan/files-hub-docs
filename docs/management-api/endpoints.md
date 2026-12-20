@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: Management API endpoints
-description: Full endpoint reference for the FilesHub Public Management API — access tokens, projects, API keys (create, rotate, reveal), origins, global origins, and reverse key lookup, with request and response examples.
+description: "Every Management API call in FilesHub: access tokens, projects, API keys, origins and finding a project from its key, with example requests and answers."
 keywords: [fileshub management api endpoints, create project api, create api key api, rotate api key, reveal api key, manage origins api, global origins api, api-keys lookup, access token, create access token api, rotate access token]
 last_update:
   date: 2026-11-21

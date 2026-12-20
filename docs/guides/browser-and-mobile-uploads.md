@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: Browser & mobile uploads
-description: How to upload to FilesHub safely from a browser or a mobile app — multipart form data, restricted keys scoped to your domain or bundle id, and the backend-proxy alternative.
+description: "Upload from a browser or a phone without leaking a key: the form data to send, a key tied to your domain or bundle id, or a small proxy on your backend."
 keywords: [fileshub browser upload, mobile file upload, restricted api key, x-app-id, backend proxy upload, capacitor file upload, secure client upload]
 last_update:
   date: 2026-07-14
@@ -30,7 +30,7 @@ await fetch('https://fileshub.zaions.com/api/v1/objects', {
 
 ### Make the browser key restricted
 
-A key embedded in client JavaScript is readable by anyone. Mark it **restricted** in Nova and add your site's domain to its allowed-origins list. FilesHub then checks the request's `Origin`/`Referer`, so the key is useless from any other site. Use a restricted, `write`-only-where-needed key for low-risk public uploads (avatars, attachments). Full setup — including `*.example.com` wildcards — is in [API key restrictions](../getting-started/api-key-restrictions).
+A key embedded in client JavaScript is readable by anyone. Mark it **restricted** in Nova and add your site's domain to its allowed-origins list. FilesHub then checks the request's `Origin`/`Referer`, so the key is useless from any other site. Use a restricted, `write`-only-where-needed key for low-risk public uploads (avatars, attachments). Full setup — including `*.example.com` wildcards — is in [API key restrictions](../getting-started/api-key-restrictions.md).
 
 ### Or proxy through your backend
 
@@ -52,7 +52,7 @@ X-App-Id: com.example.myapp
 X-Android-Cert: AB:CD:...   # Android only, when certificate pinning is on
 ```
 
-See [API key restrictions](../getting-started/api-key-restrictions) for computing the fingerprint (`keytool` / a Kotlin snippet) and the iOS bundle-id path.
+See [API key restrictions](../getting-started/api-key-restrictions.md) for computing the fingerprint (`keytool` / a Kotlin snippet) and the iOS bundle-id path.
 
 ```ts title="Capacitor / fetch from a WebView"
 const form = new FormData();
@@ -76,4 +76,4 @@ Capacitor's WebView and most native HTTP stacks already send a platform user-age
 | Anything private or business-critical | Backend proxy — key never leaves your server. |
 | Need to validate/transform before storing | Backend proxy. |
 
-When in doubt, proxy. It costs one extra hop and removes the entire class of leaked-client-key problems. See [Authentication](../getting-started/authentication) for how restrictions are enforced and [File visibility](../getting-started/file-visibility) for `public` vs `private`.
+When in doubt, proxy. It costs one extra hop and removes the entire class of leaked-client-key problems. See [Authentication](../getting-started/authentication.md) for how restrictions are enforced and [File visibility](../getting-started/file-visibility.md) for `public` vs `private`.

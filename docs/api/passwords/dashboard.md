@@ -2,7 +2,7 @@
 sidebar_position: 5
 title: Password manager — using the dashboard
 sidebar_label: Using the dashboard
-description: Manage FilesHub passwords by hand in the admin dashboard — add a login with a suggested strong password, see the password and current verification code, edit, delete and restore.
+description: "Keep passwords by hand in the FilesHub dashboard: add a login with a strong suggested password, read its current code, edit it, delete it and restore it."
 keywords: [fileshub passwords dashboard, nova password manager, add password fileshub, verification code dashboard]
 last_update:
   date: 2026-10-23

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: Authentication
-description: FilesHub authenticates every request with an X-API-Key header. Keys are per project, carry read and write permissions, and can be restricted to specific web origins or mobile app ids.
+description: "Every FilesHub request carries an X-API-Key header. A key belongs to one project, says whether it may read or write, and can be tied to a site or an app."
 keywords: [fileshub authentication, x-api-key, api key permissions, read write key, origin restriction, x-app-id, api key security]
 last_update:
   date: 2026-07-14
@@ -29,9 +29,9 @@ A key carries scopes:
 
 - **`read`** — list objects and download objects, including `private` ones in the key's project; list jobs, templates, and schedules.
 - **`write`** — upload and delete objects; manage templates and schedules.
-- **`email`** — send email via the [email API](../api/emails-send).
+- **`email`** — send email via the [email API](../api/emails-send.md).
 - **`email_template`** — manage email templates (paired with `write`).
-- **service scopes** — per-utility access (e.g. `converter`, `qr_code`); all enabled by default, so most keys reach every [utility](../api/utilities-index) unless a scope was turned off.
+- **service scopes** — per-utility access (e.g. `converter`, `qr_code`); all enabled by default, so most keys reach every [utility](../api/utilities-index.md) unless a scope was turned off.
 
 Give a key only what it needs. A public website that just renders already-uploaded public files needs no key at all to display them; a server that uploads needs `write`; a server that fetches private files needs `read`.
 
@@ -45,7 +45,7 @@ X-App-Id: com.example.myapp
 X-Android-Cert: AB:CD:...   # signing-cert SHA-256, when pinned
 ```
 
-**[API key restrictions](api-key-restrictions)** covers the full setup — web origins and wildcards, Android package + certificate pinning (with `keytool` and a Kotlin snippet), iOS bundle ids, and where restrictions stop and a real backend is still needed. Manage restrictions per key in the Nova admin panel (**Projects → API Keys**).
+**[API key restrictions](./api-key-restrictions.md)** covers the full setup — web origins and wildcards, Android package + certificate pinning (with `keytool` and a Kotlin snippet), iOS bundle ids, and where restrictions stop and a real backend is still needed. Manage restrictions per key in the Nova admin panel (**Projects → API Keys**).
 
 ## Keeping keys safe
 
@@ -60,4 +60,4 @@ X-Android-Cert: AB:CD:...   # signing-cert SHA-256, when pinned
 - A key without the needed permission → `403`.
 - A restricted key used from a disallowed origin/app → `403`.
 
-See [Errors & limits](../api/errors-and-limits) for the full table.
+See [Errors & limits](../api/errors-and-limits.md) for the full table.

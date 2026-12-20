@@ -1,9 +1,8 @@
 ---
 sidebar_position: 5
 title: The gap between campaigns
-description: A person who received a campaign email gets no email from a different campaign for 20 days. Follow-ups of a campaign already running for that person keep their own timing.
+description: "Someone who got one campaign's email hears from no other campaign for 20 days. Follow-ups from the campaign they are already in keep their own timing."
 keywords: [cross campaign gap, email frequency cap, 20 day gap, wait_reason cross_campaign_gap, will_wait_for_gap, cross_campaign_gap_days, email sequence follow up]
-tags: [email-marketing]
 last_update:
   date: 2026-10-04
   author: Ahsan Mahmood

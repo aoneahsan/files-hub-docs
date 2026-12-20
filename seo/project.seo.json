@@ -1,0 +1,139 @@
+{
+  "id": "fileshub",
+  "name": "FilesHub",
+  "alternateNames": [
+    "Files Hub"
+  ],
+  "kind": "product",
+  "tagline": "Build the product, not the plumbing.",
+  "definition": "FilesHub is a utility backend for solo developers and small studios that sits beside your own: per-project file storage, transactional email and 50+ utility endpoints behind one API key.",
+  "description": "FilesHub sits beside your own backend: per-project file storage, transactional email and 50+ utility endpoints behind one API key. Access is by request.",
+  "primaryKeyword": "utility backend",
+  "secondaryKeywords": [
+    "file storage api",
+    "transactional email api",
+    "url shortener api",
+    "qr code api",
+    "pdf generation api"
+  ],
+  "audience": "Solo developers and small studios with several live apps that all need the same plumbing.",
+  "category": "DeveloperApplication",
+  "platforms": [
+    "Web",
+    "REST API"
+  ],
+  "pages": {
+    "pricing": "/pricing",
+    "features": "/#features",
+    "download": null,
+    "about": "/about",
+    "aboutDeveloper": "/about-developer",
+    "ecosystem": "/ecosystem",
+    "changelog": "/feed",
+    "compare": null,
+    "faq": "/#faq"
+  },
+  "pricing": [
+    {
+      "name": "File storage",
+      "price": 5,
+      "currency": "USD",
+      "unit": "month",
+      "includes": "one project's files, public or private"
+    },
+    {
+      "name": "Email sending",
+      "price": 5,
+      "currency": "USD",
+      "unit": "month",
+      "includes": "templates, schedules and delivery logs"
+    },
+    {
+      "name": "Email marketing",
+      "price": 10,
+      "currency": "USD",
+      "unit": "month",
+      "includes": "lists and campaigns"
+    },
+    {
+      "name": "Developer APIs",
+      "price": 1,
+      "currency": "USD",
+      "unit": "month each, up to $3",
+      "includes": "short links, QR codes, PDFs and the other utilities"
+    }
+  ],
+  "releaseDate": "2025-11-19",
+  "version": "2026.12.20.7",
+  "themeColor": "#09090b",
+  "author": {
+    "name": "Ahsan Mahmood",
+    "url": "https://aoneahsan.com",
+    "sameAs": [
+      "https://github.com/aoneahsan",
+      "https://www.linkedin.com/in/aoneahsan",
+      "https://zaions.com"
+    ]
+  },
+  "publisher": {
+    "name": "Zaions",
+    "url": "https://zaions.com",
+    "logo": "https://zaions.com/assets/logos/zaions-mark.png"
+  },
+  "images": {
+    "logo": "/logo.png",
+    "og": "/og-images/og-default.png",
+    "screenshots": [
+      "/walkthrough/step-1-1440.webp",
+      "/walkthrough/step-2-1440.webp",
+      "/walkthrough/step-3-1440.webp"
+    ]
+  },
+  "alternatives": [],
+  "facts": [
+    {
+      "label": "Price",
+      "value": "per service, $1 to $10 a month each",
+      "source": "/pricing.md",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "label": "Access",
+      "value": "by request",
+      "source": "/about",
+      "checkedOn": "2026-12-20"
+    }
+  ],
+  "related": [
+    "native-update",
+    "trizlink",
+    "ztools"
+  ],
+  "retired": [],
+  "privatePaths": [
+    "/admin",
+    "/nova",
+    "/access",
+    "/login",
+    "/auth",
+    "/api"
+  ],
+  "locales": [
+    "en"
+  ],
+  "socials": [],
+  "sites": {
+    "product": {
+      "origin": "https://fileshub.zaions.com",
+      "indexNowKey": "ac54b72ed170394945bfc9ca4969c438",
+      "touchIcon": "/icons/apple-touch-icon.png"
+    },
+    "docs": {
+      "origin": "https://fileshub-docs.zaions.com",
+      "indexNowKey": "963a0a644d25846f7373d5ec24d5c0c6",
+      "touchIcon": "/img/apple-touch-icon.png",
+      "ecosystem": "/ecosystem/"
+    }
+  },
+  "lastReviewed": "2026-12-20"
+}

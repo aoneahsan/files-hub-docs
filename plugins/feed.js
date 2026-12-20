@@ -64,7 +64,7 @@ module.exports = function feedPlugin({ generatedFilesDir }) {
     async allContentLoaded({ allContent, actions }) {
       docs = allContent['docusaurus-plugin-content-docs'].default.loadedVersions[0].docs
         .filter((doc) => !doc.unlisted && !doc.draft)
-        .map(({ permalink, title, description, lastUpdatedAt }) => ({ permalink, title, description, date: lastUpdatedAt }))
+        .map(({ permalink, title, description, lastUpdatedAt }) => ({ permalink: permalink.replace(/\/?$/, '/'), title, description, date: lastUpdatedAt }))
         .sort((a, b) => b.date - a.date || a.permalink.localeCompare(b.permalink));
       const undated = docs.filter((doc) => !doc.date);
       if (undated.length > 0) throw new Error(`no last_update on: ${undated.map((doc) => doc.permalink).join(', ')}`);

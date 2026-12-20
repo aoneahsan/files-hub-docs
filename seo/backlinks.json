@@ -1,0 +1,41 @@
+{
+  "project": "fileshub",
+  "note": "Pages outside fileshub.zaions.com that link to it. `live` means the link was read in the page's HTML on `checked`. Nothing here is bought or exchanged.",
+  "links": [
+    {
+      "source": "https://aoneahsan.com",
+      "target": "https://fileshub.zaions.com",
+      "rel": "follow",
+      "status": "live",
+      "checked": "2026-12-20"
+    },
+    {
+      "source": "https://aoneahsan.com/projects",
+      "target": "https://fileshub.zaions.com",
+      "rel": "follow",
+      "status": "live",
+      "checked": "2026-12-20"
+    },
+    {
+      "source": "https://zaions.com",
+      "target": "https://fileshub.zaions.com",
+      "rel": "follow",
+      "status": "live",
+      "checked": "2026-12-20"
+    },
+    {
+      "source": "https://zaions.com/products",
+      "target": "https://fileshub.zaions.com",
+      "rel": "follow",
+      "status": "live",
+      "checked": "2026-12-20"
+    },
+    {
+      "source": "https://fileshub-docs.zaions.com",
+      "target": "https://fileshub.zaions.com",
+      "rel": "follow",
+      "status": "live",
+      "checked": "2026-12-20"
+    }
+  ]
+}

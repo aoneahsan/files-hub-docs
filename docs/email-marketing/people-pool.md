@@ -1,9 +1,8 @@
 ---
 sidebar_position: 4
 title: The shared people pool
-description: One pool of people for the whole FilesHub account — a contact imported once can join a list of any project without a second upload, with one history per person across products.
+description: "Import a contact once and use it in any project's list. The FilesHub people pool keeps one history for each person across all of your own products."
 keywords: [email marketing people pool, shared contacts, fill a list from the pool, method pool import, new_contact consent basis, existing_person counter, email people api]
-tags: [email-marketing]
 last_update:
   date: 2026-10-04
   author: Ahsan Mahmood

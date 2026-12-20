@@ -1,9 +1,8 @@
 ---
 title: Two-step sign-in for people
 sidebar_label: Two-step sign-in
-description: Turn on two-step sign-in on FilesHub with an authenticator app and ten recovery codes. Remembered browsers, what a recovery code can and cannot do, moving to a new phone, signing out everywhere else, and a support reset.
+description: "Turn on two-step sign-in for FilesHub with an authenticator app and ten recovery codes, and what to do with a new phone, a lost one or an old browser."
 keywords: [fileshub two-step sign-in, fileshub 2fa, totp authenticator, recovery codes, remembered browser, sign out everywhere, reset two-step]
-tags: [other-apps]
 last_update:
   date: 2026-11-22
   author: Ahsan Mahmood

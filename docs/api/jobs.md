@@ -1,6 +1,7 @@
 ---
 sidebar_position: 10
-title: Job status
+title: "Job status and queued work"
+sidebar_label: "Job status"
 description: Poll GET /api/v1/jobs/{job_id} to track a queued FilesHub operation (like a queued email send) through queued → completed or failed, with attempts and result.
 keywords: [fileshub jobs api, job status, queued job polling, GET /api/v1/jobs, async email status, job_id]
 last_update:
@@ -10,7 +11,7 @@ last_update:
 
 # Job status
 
-**When you queue an operation — like a [queued email send](emails-send) — FilesHub returns a `job_id`.** Poll the job to see when it finishes and whether it succeeded. Jobs are scoped to your project.
+**When you queue an operation — like a [queued email send](./emails-send.md) — FilesHub returns a `job_id`.** Poll the job to see when it finishes and whether it succeeded. Jobs are scoped to your project.
 
 ## Get one job
 

@@ -21,7 +21,7 @@ export default function FeedPage({ items }: { items: FeedItem[] }) {
   }
   const days = [...byDay];
   return (
-    <Layout title="Docs feed" description="FilesHub documentation pages in the order they last changed, with an RSS file to subscribe to.">
+    <Layout title="Docs feed: pages that changed" description="The FilesHub docs pages that changed last, newest first, with the day each one changed and an RSS file you can follow in any feed reader you like.">
       <main className="container margin-vert--lg">
         <Heading as="h1">Docs feed</Heading>
         <p>
@@ -30,7 +30,7 @@ export default function FeedPage({ items }: { items: FeedItem[] }) {
         </p>
         {days.map(([date, pages]) => (
           <section key={date} className={styles.day}>
-            <Heading as="h2" className={styles.date}>{date}</Heading>
+            <Heading as="h2" id={new Date(pages[0].date).toISOString().slice(0, 10)} className={styles.date}>{date}</Heading>
             <ul className={styles.pages}>
               {pages.map((page) => (
                 <li key={page.permalink}>

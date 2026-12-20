@@ -3,7 +3,7 @@ slug: /api/passwords
 sidebar_position: 1
 title: Password manager — overview
 sidebar_label: Overview
-description: The FilesHub password manager stores logins per project — websites, usernames, encrypted passwords, verification codes, notes and tags — and lets API keys with an own or admin password scope create, read, reveal and manage them.
+description: "The FilesHub password manager keeps each project's logins: website, username, encrypted password, verification code, notes and tags, reached by scoped keys."
 keywords: [fileshub password manager, password manager api, store passwords api, team password vault api, totp api, api key scopes, /api/v1/passwords]
 last_update:
   date: 2026-10-23

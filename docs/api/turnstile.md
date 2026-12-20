@@ -1,7 +1,7 @@
 ---
 sidebar_position: 12
 title: Verify a Turnstile token
-description: POST /api/v1/turnstile/verify checks a Cloudflare Turnstile token using the secret key stored in your project's vault, so the secret never has to reach your frontend or a Cloudflare Worker.
+description: "Check a Cloudflare Turnstile token with POST /api/v1/turnstile/verify. The secret stays in your project's vault and never reaches the page or a Worker."
 keywords: [fileshub turnstile, cloudflare turnstile api, captcha verification, siteverify, POST /api/v1/turnstile/verify, bot protection, turnstile secret key]
 last_update:
   date: 2026-08-24
@@ -25,7 +25,7 @@ browser  ──token──▶  FilesHub  ──token + secret──▶  Cloudfla
                         └──── verdict ────▶  your app
 ```
 
-Your frontend then carries only the site key and a FilesHub [client key](security#client-keys). **A project with no
+Your frontend then carries only the site key and a FilesHub [client key](./security.md#client-keys). **A project with no
 backend of its own — a static or Firebase-hosted app — can use Turnstile without standing up a worker for
 one form.**
 
@@ -72,7 +72,7 @@ curl -X POST https://fileshub.zaions.com/api/v1/turnstile/verify \
 | `action` | optional | Overrides the vault's `expected_action` for this call |
 
 The key needs the `turnstile` permission and `can_read`. It does **not** need write access — the endpoint
-stores nothing, so a [client key](security#client-keys) is enough to put in your page.
+stores nothing, so a [client key](./security.md#client-keys) is enough to put in your page.
 
 ```json
 {

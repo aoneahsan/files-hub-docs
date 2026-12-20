@@ -1,7 +1,8 @@
 ---
 sidebar_position: 9
-title: Agent workflow — auto-configure a project's API key
-description: Step-by-step recipe for an AI coding agent to map a local project to its FilesHub project and enforce origin restrictions on its API key using the Management API, checking global origins before adding duplicates.
+title: "Set up a key with a coding agent"
+sidebar_label: "Agent workflow \u2014 auto-configure a project's API key"
+description: "Steps for a coding agent: find which FilesHub project a local folder belongs to, then tie its API key to the right origins without adding the same one twice."
 keywords: [ai agent fileshub, claude code fileshub, automate api key setup, origin restriction automation, global origins check, fh_pat access token workflow, wire up api key from env]
 last_update:
   date: 2026-11-21

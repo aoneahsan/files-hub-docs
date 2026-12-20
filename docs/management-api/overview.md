@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: Management API overview
-description: The FilesHub Public Management API lets a trusted server or AI coding agent create projects, mint and rotate per-project API keys, configure origin restrictions, and read a project's stored credentials using one account-wide access token.
+description: "The Management API lets a trusted server or coding agent create FilesHub projects, issue and rotate their keys, set origins and read stored credentials."
 keywords: [fileshub management api, access token, fh_pat, create api key programmatically, rotate api key, manage origins, project vault, ai agent, claude code, automate api keys]
 last_update:
   date: 2026-11-22

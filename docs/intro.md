@@ -1,7 +1,8 @@
 ---
 sidebar_position: 1
-title: Introduction
-description: FilesHub is a file-storage and developer-utility API — upload a file over HTTP with an X-API-Key header, get a stable public URL, then list, download, or delete it.
+title: "What FilesHub is and does"
+sidebar_label: "Introduction"
+description: "FilesHub stores your app's files, sends its email and runs 50+ small utilities behind one API key. What it does, who it suits and where it is the wrong choice."
 keywords: [fileshub, file storage api, file upload api, http file storage, public file url, x-api-key, store files api, image hosting api, laravel file storage]
 last_update:
   date: 2026-11-22
@@ -24,8 +25,8 @@ FilesHub runs at [fileshub.zaions.com](https://fileshub.zaions.com) and is the u
 | **Delete a file** | `DELETE /api/v1/objects/{public_id}` removes the record and the stored bytes together. |
 | **Control access** | Each object is `public` or `private`; keys carry `read`/`write` permissions and optional origin restrictions. |
 | **Auto-expire** | `expires_in_days` or `expires_at` on upload makes a file self-clean after its window. |
-| **Send email** | `POST /api/v1/emails/send` — raw or [template](api/emails-send), from a verified domain, queued with a job to poll. |
-| **Ship a key in a frontend** | Mark a key [restricted](getting-started/api-key-restrictions) to your web origin or app (Android package + signing cert, iOS bundle id) — no proxy backend needed. |
+| **Send email** | `POST /api/v1/emails/send` — raw or [template](./api/emails-send.md), from a verified domain, queued with a job to poll. |
+| **Ship a key in a frontend** | Mark a key [restricted](./getting-started/api-key-restrictions.md) to your web origin or app (Android package + signing cert, iOS bundle id) — no proxy backend needed. |
 | **More than storage** | 50+ utility endpoints (hashing, encoding, converters, QR codes, short URLs, OTP, vault, image/PDF). |
 
 ## Why it exists
@@ -53,13 +54,13 @@ flowchart LR
 
 ## Where to go next
 
-- [Quick Start](getting-started/quick-start) — upload your first file in about five minutes with `curl` or `fetch`.
-- [Authentication](getting-started/authentication) — how `X-API-Key`, key scopes, and restrictions work.
-- [API key restrictions](getting-started/api-key-restrictions) — ship a key safely in a React or mobile frontend.
-- [API Reference](api/overview) — every endpoint (objects, email, jobs) with exact request/response shapes.
-- [OpenAPI spec](api/openapi) — a machine-readable `/openapi.json` and raw-Markdown mirror for AI coding agents.
-- [Integrate from any app](guides/integrate-from-any-app) — copy-paste integration for JS/TS, PHP, and mobile.
-- [Other apps](other-apps) — belong to a project? Connect your own scripts, an AI assistant or a server to it, with keys and webhooks you make yourself.
+- [Quick Start](./getting-started/quick-start.md) — upload your first file in about five minutes with `curl` or `fetch`.
+- [Authentication](./getting-started/authentication.md) — how `X-API-Key`, key scopes, and restrictions work.
+- [API key restrictions](./getting-started/api-key-restrictions.md) — ship a key safely in a React or mobile frontend.
+- [API Reference](./api/overview.md) — every endpoint (objects, email, jobs) with exact request/response shapes.
+- [OpenAPI spec](./api/openapi.md) — a machine-readable `/openapi.json` and raw-Markdown mirror for AI coding agents.
+- [Integrate from any app](./guides/integrate-from-any-app.md) — copy-paste integration for JS/TS, PHP, and mobile.
+- [Other apps](./other-apps/index.md) — belong to a project? Connect your own scripts, an AI assistant or a server to it, with keys and webhooks you make yourself.
 
 ## Honest limits
 

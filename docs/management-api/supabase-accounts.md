@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: Supabase account tokens
-description: Read a Supabase account's personal access token (sbp_…) over the FilesHub Management API, behind its own can_read_supabase_tokens scope, plus the SUPABASE_ACCESS_TOKEN env line the Supabase CLI reads.
+description: "Read a Supabase account's personal access token through the Management API, the separate permission it needs, and the .env line the Supabase CLI reads."
 keywords: [supabase personal access token api, sbp_ token, supabase management api token, SUPABASE_ACCESS_TOKEN, can_read_supabase_tokens scope, supabase account vault, supabase cli login token, supabase account credentials]
 last_update:
   date: 2026-08-01

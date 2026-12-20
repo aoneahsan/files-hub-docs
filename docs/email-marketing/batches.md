@@ -1,9 +1,8 @@
 ---
 sidebar_position: 7
 title: Contact batches
-description: Each imported CSV becomes one numbered batch in the shared people pool. A batch is given to one product's campaign at a time, never to the same product twice, and every use is recorded with its results.
+description: "Each contact file you import becomes a numbered batch. One product's campaign uses it at a time, never the same product twice, and each use is recorded."
 keywords: [contact batches, email batch, POST /email-batches, assign batch to campaign, batch_reuse_cooldown_days, already_known, email list rotation, cold email batches]
-tags: [email-marketing]
 last_update:
   date: 2026-10-05
   author: Ahsan Mahmood

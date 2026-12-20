@@ -1,6 +1,7 @@
 ---
 sidebar_position: 6
-title: Privacy
+title: "Privacy on this docs site"
+sidebar_label: "Privacy"
 description: Privacy notice for the FilesHub documentation site and the FilesHub API — what the docs site collects, what the API stores, and how to get data removed.
 keywords: [fileshub privacy, documentation privacy, api data handling, file deletion, data removal]
 last_update:
@@ -26,7 +27,7 @@ When your application calls the FilesHub API:
 
 - **Files you upload** are stored on the FilesHub server and addressed by a ULID. They are deleted when you call `DELETE /api/v1/objects/{public_id}` or when an `expires_at` you set passes.
 - **API keys** identify the project making the request; FilesHub records request metadata for rate limiting, auditing, and security.
-- **Visibility you choose** (`public`/`private`) controls who can download a file — see [File visibility](getting-started/file-visibility).
+- **Visibility you choose** (`public`/`private`) controls who can download a file — see [File visibility](./getting-started/file-visibility.md).
 - FilesHub does not sell data and uploads files to its own storage, not a third-party object store.
 
 You are the controller of the files your app uploads; FilesHub is the processor that stores and serves them on your behalf.

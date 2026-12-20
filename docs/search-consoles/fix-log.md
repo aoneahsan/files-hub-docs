@@ -2,6 +2,23 @@
 
 Newest first. Not published: excluded in `docusaurus.config.ts` and `plugins/raw-docs.js`.
 
+## Search and answer-engine pass · 2026-12-20
+
+Before: 16 search checks and 5 answer-engine checks open on the build. After: none open on the build; the live result is below.
+
+| What was wrong | Fix |
+|---|---|
+| Thin front page, no date, no questions, no prices | `src/pages/index.tsx`, words in `src/data/home.ts` |
+| 56 descriptions too long or short, 21 titles | front matter; the old title stays as the sidebar label |
+| Addresses without a slash, which GitHub Pages 404s when one is added | `trailingSlash: true`; page links are now `.md` paths, so the build checks them |
+| Tag pages that repeated the sidebar | tags removed, four redirects |
+| Structured data said the price is $0 and called a person an organization | one graph in `docusaurus.config.ts`; the app and its real prices on the front page only |
+| No `/ecosystem/`, icons, manifest or article data | `src/pages/ecosystem.tsx`, `static/`, `seo/finish.mjs` as the last build step |
+| Two answers said a restricted key is safe in a browser | `docs/faq.md`, `docs/getting-started/api-key-restrictions.md`: client keys only |
+| Share image was an SVG, which most sites do not show | `static/img/social-card.png` |
+
+**Pending:** ten languages.
+
 ## files-hub-docs#2: feed and llms.txt, audit of 2026-11-27 · 2026-12-20
 
 Status: live since 2026-12-20, commit `07cb467`, gh-pages `afa80d2c`. Rendered at 1440 and 390, light and dark; IndexNow 200.

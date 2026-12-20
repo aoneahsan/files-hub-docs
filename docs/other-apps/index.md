@@ -1,9 +1,8 @@
 ---
-title: Other apps — your FilesHub projects in your own tools
+title: "Other apps: connect your own tools"
 sidebar_label: Overview
-description: People who belong to FilesHub projects can connect their own scripts with fh_usr_ access keys, AI assistants over MCP, and servers with signed webhooks. What each door reaches, what it never reaches, and who switches it on.
+description: "Belong to a FilesHub project? Connect your own script with an access key, an AI assistant over MCP, or a server with signed webhooks. What each can reach."
 keywords: [fileshub other apps, fh_usr_ access key, fileshub mcp, fileshub webhooks, fileshub person api, project member, two-step sign-in]
-tags: [other-apps]
 slug: /other-apps
 last_update:
   date: 2026-11-22

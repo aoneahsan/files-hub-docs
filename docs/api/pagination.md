@@ -1,7 +1,8 @@
 ---
 sidebar_position: 7
-title: Pagination
-description: Every FilesHub list endpoint is paginated the same way — 20 rows by default, 50 maximum — and every response states its page, its total, how much remains, and the exact call to make next.
+title: "Pagination on every list"
+sidebar_label: "Pagination"
+description: "Every FilesHub list works the same way: 20 rows by default, 50 at most, and each answer gives the page, the total and the exact next call to make after it."
 keywords: [fileshub pagination, per_page, page, meta, remaining_items, next_page, list endpoints, api paging]
 last_update:
   date: 2026-08-04

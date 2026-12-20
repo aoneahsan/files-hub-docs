@@ -1,7 +1,7 @@
 ---
 sidebar_position: 6
 title: Errors & limits
-description: FilesHub returns a consistent JSON error envelope with an HTTP status code, and applies per-key rate limits and an upload size cap. This page lists every status code and limit.
+description: "Every status code FilesHub returns, the one JSON error shape they share, the rate limit on each key and the upload size cap, with what to do about each."
 keywords: [fileshub errors, api error codes, rate limit, 429, upload size limit, http status codes, error envelope]
 last_update:
   date: 2026-10-23

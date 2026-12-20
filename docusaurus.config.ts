@@ -1,7 +1,10 @@
 import { themes as prismThemes } from 'prism-react-renderer';
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
-import { OTHER_PLATFORMS } from './src/data/platforms';
+import FACTS from './seo/project.seo.json';
+import { APPS_LASTMOD, OTHER_PLATFORMS } from './src/data/platforms';
+import { ECOSYSTEM_CHECKED } from './src/data/ecosystem';
+import { HOME_UPDATED } from './src/data/home';
 
 // ---------------------------------------------------------------------------
 // FilesHub — Documentation site config
@@ -67,63 +70,33 @@ const config: Config = {
       attributes: { type: 'application/ld+json' },
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        name: 'FilesHub Documentation',
-        url: SITE_URL,
-        description:
-          'Documentation for FilesHub, a file-storage and utility API, priced per service. Upload, store, list, and serve files over a simple HTTP API authenticated with an X-API-Key header. Maintained by Ahsan Mahmood.',
-        inLanguage: 'en',
-        publisher: {
-          '@type': 'Person',
-          name: 'Ahsan Mahmood',
-          url: 'https://aoneahsan.com',
-          email: 'aoneahsan@gmail.com',
-          sameAs: [
-            'https://linkedin.com/in/aoneahsan',
-            'https://github.com/aoneahsan',
-            'https://www.npmjs.com/~aoneahsan',
-          ],
-        },
-      }),
-    },
-    {
-      tagName: 'script',
-      attributes: { type: 'application/ld+json' },
-      innerHTML: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        name: 'FilesHub',
-        applicationCategory: 'DeveloperApplication',
-        operatingSystem: 'Web, Android, iOS, any HTTP client',
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-        url: 'https://fileshub.zaions.com',
-        sameAs: SITE_URL,
-        author: {
-          '@type': 'Person',
-          name: 'Ahsan Mahmood',
-          url: 'https://aoneahsan.com',
-        },
-        description:
-          'FilesHub is a file-storage and developer-utility API: upload files over HTTP, get a stable public URL, list and delete objects, set per-file visibility (public or private), and optional auto-expiry — plus 50+ utility endpoints. Authenticated with a per-project X-API-Key.',
-      }),
-    },
-    {
-      tagName: 'script',
-      attributes: { type: 'application/ld+json' },
-      innerHTML: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'Organization',
-        name: 'Ahsan Mahmood',
-        alternateName: 'aoneahsan',
-        url: 'https://aoneahsan.com',
-        email: 'aoneahsan@gmail.com',
-        sameAs: [
-          'https://linkedin.com/in/aoneahsan',
-          'https://github.com/aoneahsan',
-          'https://www.npmjs.com/~aoneahsan',
-          'https://fileshub.zaions.com',
+        '@graph': [
+          {
+            '@type': 'WebSite',
+            '@id': `${SITE_URL}/#website`,
+            name: 'FilesHub Docs',
+            url: `${SITE_URL}/`,
+            description: FACTS.definition,
+            inLanguage: 'en',
+            publisher: { '@id': 'https://zaions.com/#org' },
+          },
+          {
+            '@type': 'Person',
+            '@id': 'https://aoneahsan.com/#person',
+            name: FACTS.author.name,
+            url: FACTS.author.url,
+            sameAs: FACTS.author.sameAs,
+            worksFor: { '@id': 'https://zaions.com/#org' },
+          },
+          {
+            '@type': 'Organization',
+            '@id': 'https://zaions.com/#org',
+            name: FACTS.publisher.name,
+            url: FACTS.publisher.url,
+            logo: FACTS.publisher.logo,
+            founder: { '@id': 'https://aoneahsan.com/#person' },
+          },
         ],
-        founder: { '@type': 'Person', name: 'Ahsan Mahmood' },
       }),
     },
   ],
@@ -133,7 +106,8 @@ const config: Config = {
     locales: ['en'],
   },
 
-  trailingSlash: false,
+  // GitHub Pages serves `<route>/index.html`: the slashed address answers 200 and the bare one is sent to it.
+  trailingSlash: true,
 
   markdown: {
     mermaid: true,
@@ -146,7 +120,22 @@ const config: Config = {
   // Local plugin: mirror every docs page as raw Markdown under /raw/** +
   // /raw/manifest.json, for AI coding agents (see plugins/raw-docs.js).
   // feed.js writes /feed.xml and /feed, and checks llms.txt.
-  plugins: ['./plugins/raw-docs.js', './plugins/feed.js'],
+  plugins: [
+    './plugins/raw-docs.js',
+    './plugins/feed.js',
+    // The tag pages repeated the sidebar. Their addresses were in the sitemap, so each leads to the section it listed.
+    [
+      '@docusaurus/plugin-client-redirects',
+      {
+        redirects: [
+          { from: '/tags', to: '/intro' },
+          { from: '/tags/email-marketing', to: '/email-marketing/overview' },
+          { from: '/tags/guides', to: '/guides/integrate-from-any-app' },
+          { from: '/tags/other-apps', to: '/other-apps' },
+        ],
+      },
+    ],
+  ],
 
   presets: [
     [
@@ -178,19 +167,31 @@ const config: Config = {
           customCss: './src/css/custom.css',
         },
         sitemap: {
-          changefreq: 'weekly',
-          priority: 0.7,
+          changefreq: null,
+          priority: null,
           lastmod: 'date',
+          // Pages made of components have no front matter date: each takes the date of the data it shows.
+          createSitemapItems: async ({ defaultCreateSitemapItems, ...params }) => {
+            const items = await defaultCreateSitemapItems(params);
+            const newest = items.map((item) => item.lastmod ?? '').sort().at(-1);
+            const dates: Record<string, string | undefined> = {
+              '/': HOME_UPDATED,
+              '/apps/': APPS_LASTMOD,
+              '/ecosystem/': ECOSYSTEM_CHECKED,
+              '/feed/': newest,
+            };
+            return items.map((item) => ({ ...item, lastmod: dates[new URL(item.url).pathname] ?? item.lastmod }));
+          },
         },
       } satisfies Preset.Options,
     ],
   ],
 
   themeConfig: {
-    image: 'img/social-card.svg',
+    image: 'img/social-card.png',
     metadata: [
       { name: 'yandex-verification', content: 'ffc2cf741c9b8c71' },
-      { name: 'description', content: 'Documentation for FilesHub — a file-storage + utility API, priced per service. Upload, store, list, and serve files over HTTP with an X-API-Key. Maintained by Ahsan Mahmood.' },
+      { name: 'description', content: FACTS.description },
       { name: 'keywords', content: 'fileshub, file storage api, file upload api, http file storage, public file url, image hosting api, x-api-key, multipart upload, laravel file storage, store files api, free file storage backend, capacitor file upload, react file upload api' },
       { name: 'author', content: 'Ahsan Mahmood' },
       { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
@@ -280,12 +281,15 @@ const config: Config = {
             { label: 'Authentication', to: '/getting-started/authentication' },
             { label: 'API Reference', to: '/api/overview' },
             { label: 'Other apps (for people)', to: '/other-apps' },
+            { label: 'Questions', to: '/faq' },
             { label: 'Docs feed', to: '/feed' },
           ],
         },
         {
           title: 'Product',
           items: [
+            { label: 'FilesHub', href: 'https://fileshub.zaions.com' },
+            { label: 'Pricing', href: 'https://fileshub.zaions.com/pricing' },
             { label: 'Integration overview', href: 'https://fileshub.zaions.com/ai-integration' },
             { label: 'Docs source', href: 'https://github.com/aoneahsan/files-hub-docs' },
           ],
@@ -293,6 +297,8 @@ const config: Config = {
         {
           title: 'Built by Ahsan Mahmood',
           items: [
+            { label: 'About the developer', to: '/about-the-author' },
+            { label: 'More from Zaions', to: '/ecosystem' },
             { label: 'aoneahsan.com', href: 'https://aoneahsan.com' },
             { label: 'LinkedIn', href: 'https://linkedin.com/in/aoneahsan' },
             { label: 'GitHub', href: 'https://github.com/aoneahsan' },
@@ -300,7 +306,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Ahsan Mahmood. Built with Docusaurus. FilesHub docs are MIT-licensed.`,
+      copyright: `Copyright © ${new Date().getFullYear()} Ahsan Mahmood. FilesHub is developed with love by the Zaions team. These docs are MIT-licensed.`,
     },
     prism: {
       theme: prismThemes.github,

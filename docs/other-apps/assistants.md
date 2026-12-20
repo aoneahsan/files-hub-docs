@@ -1,9 +1,8 @@
 ---
-title: Connect an AI assistant (MCP at /mcp/account)
+title: "Connect an AI assistant over MCP"
 sidebar_label: Assistants
-description: Add FilesHub to Claude, ChatGPT, Claude Code or Cursor with one address, https://fileshub.zaions.com/mcp/account. You approve each assistant on FilesHub, pick its projects and what it may do, and every delete it asks for waits for your yes.
+description: "Connect Claude, ChatGPT, Claude Code or Cursor to FilesHub with one address. You pick its projects and what it may do, and each delete waits for your yes."
 keywords: [fileshub mcp, mcp account, claude connector fileshub, chatgpt connector, claude code mcp, cursor mcp, oauth pkce, dynamic client registration]
-tags: [other-apps]
 last_update:
   date: 2026-11-22
   author: Ahsan Mahmood

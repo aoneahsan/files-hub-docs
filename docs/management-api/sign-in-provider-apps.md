@@ -1,7 +1,7 @@
 ---
 sidebar_position: 8
 title: Sign-in provider apps
-description: Keep every OAuth and OpenID Connect app you register for a project (Google, Apple, Microsoft, GitHub and 13 more) on that project in FilesHub, with the console account you made it under, and read it back over the Management API.
+description: "Keep each Google, Apple, Microsoft or GitHub sign-in app with the FilesHub project it belongs to, and the console account you registered it under."
 keywords: [store oauth client secret, oauth app registry, apple sign in p8 key storage, google oauth client id storage, github oauth app secret, openid connect client credentials, sign-in provider credentials api, test oauth apps, fileshub management api]
 last_update:
   date: 2026-11-23

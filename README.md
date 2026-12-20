@@ -11,7 +11,7 @@ Public documentation site for **FilesHub** — the zero-cost file-storage + deve
 
 ## What's documented
 
-The full FilesHub API — the **object API** ([upload](https://fileshub-docs.zaions.com/api/upload-object), [download](https://fileshub-docs.zaions.com/api/get-object), [list](https://fileshub-docs.zaions.com/api/list-objects), [delete](https://fileshub-docs.zaions.com/api/delete-object)), the **email API** ([send](https://fileshub-docs.zaions.com/api/emails-send), templates, recurring schedules), [jobs](https://fileshub-docs.zaions.com/api/jobs), and [version/health](https://fileshub-docs.zaions.com/api/version-health) — plus authentication (`X-API-Key`, scopes), [API-key restrictions](https://fileshub-docs.zaions.com/getting-started/api-key-restrictions) for shipping a key in a frontend, file visibility (`public`/`private`), integration guides, a map of the 40+ developer utilities, and an FAQ.
+The full FilesHub API — the **object API** ([upload](https://fileshub-docs.zaions.com/api/upload-object/), [download](https://fileshub-docs.zaions.com/api/get-object/), [list](https://fileshub-docs.zaions.com/api/list-objects/), [delete](https://fileshub-docs.zaions.com/api/delete-object/)), the **email API** ([send](https://fileshub-docs.zaions.com/api/emails-send/), templates, recurring schedules), [jobs](https://fileshub-docs.zaions.com/api/jobs/), and [version/health](https://fileshub-docs.zaions.com/api/version-health/) — plus authentication (`X-API-Key`, scopes), [API-key restrictions](https://fileshub-docs.zaions.com/getting-started/api-key-restrictions/) for shipping a key in a frontend, file visibility (`public`/`private`), integration guides, a map of the 40+ developer utilities, and an FAQ.
 
 ## Local development
 

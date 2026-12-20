@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: File visibility (public vs private)
-description: Each FilesHub object is public or private. Public objects are downloadable by anyone at their URL; private objects require a read-permission API key from the same project.
+description: "A FilesHub file is public or private. Anyone with the URL can open a public one; a private one needs a read key from its project. When to choose which."
 keywords: [fileshub visibility, public file, private file, file access control, public url file storage, private download api key]
 last_update:
   date: 2026-06-23
@@ -43,7 +43,7 @@ A `private` object requested **without** a key returns `401`; requested with a k
 
 ## Public does not mean listed
 
-A `public` object is reachable only by its ULID URL, which is unguessable. It is not browsable or enumerable by outsiders — listing requires a `read` key (see [List objects](../api/list-objects)). "Public" means "anyone who has the link can open it," similar to an unlisted link.
+A `public` object is reachable only by its ULID URL, which is unguessable. It is not browsable or enumerable by outsiders — listing requires a `read` key (see [List objects](../api/list-objects.md)). "Public" means "anyone who has the link can open it," similar to an unlisted link.
 
 ## Changing your mind
 

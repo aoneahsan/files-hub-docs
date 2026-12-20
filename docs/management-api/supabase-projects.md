@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: Supabase project vault
-description: Read and reveal a Supabase project's full credential set — API keys, JWT secret, Postgres connection details, and S3 keys — over the FilesHub Management API, plus ready-to-paste React, Node and Laravel .env blocks.
+description: "Read a Supabase project's keys, JWT secret, database connection and S3 keys from FilesHub, with .env blocks to paste into React, Node and Laravel."
 keywords: [supabase credentials api, supabase vault, reveal supabase keys, supabase service_role key api, supabase connection string, can_manage_supabase scope, wire supabase into react node laravel, supabase project management api]
 last_update:
   date: 2026-09-11

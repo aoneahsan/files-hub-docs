@@ -1,7 +1,8 @@
 ---
 sidebar_position: 7
-title: Send an email
-description: POST /api/v1/emails/send sends transactional email through FilesHub — raw HTML/text or a saved template, from one of three verified domains, queued by default with a job to poll.
+title: "Send an email with the API"
+sidebar_label: "Send an email"
+description: "Send one transactional email with POST /api/v1/emails/send: raw HTML or a saved template, three verified sender domains, and a queued job you can look up."
 keywords: [fileshub email api, send email api, transactional email, POST /api/v1/emails/send, queued email, email domain, X-API-Key email scope]
 last_update:
   date: 2026-07-14
@@ -26,7 +27,7 @@ POST /api/v1/emails/send
 |---|---|---|
 | `X-API-Key` | Yes | A key with the `email` permission (`can_send_emails`). |
 | `Content-Type` | Yes | `application/json`. |
-| `X-App-Id` | If the key is app-restricted | Your app package / bundle id. See [API key restrictions](../getting-started/api-key-restrictions). |
+| `X-App-Id` | If the key is app-restricted | Your app package / bundle id. See [API key restrictions](../getting-started/api-key-restrictions.md). |
 
 ### Body — raw content
 
@@ -43,14 +44,14 @@ Send one recipient per call (loop for more). Provide at least one of `body_html`
 | `cc` | No | array (≤10) of emails | Carbon-copy recipients. |
 | `bcc` | No | array (≤10) of emails | Blind-copy recipients. |
 | `reply_to` | No | email | Reply-to address. |
-| `attachments` | No | array (≤5) of ULIDs | Pre-uploaded FilesHub object ids (upload with [POST /objects](upload-object) first). Each entry is a 26-char ULID. |
+| `attachments` | No | array (≤5) of ULIDs | Pre-uploaded FilesHub object ids (upload with [POST /objects](./upload-object.md) first). Each entry is a 26-char ULID. |
 | `domain` | No | string | Which verified sending domain to use — `aoneahsan.com` (default), `zaions.com`, or `trizlink.com`. Omitted → the admin-set default with automatic fallback. |
 | `queue` | No | boolean | `true` (default) queues the send; `false` sends synchronously (use for OTP / latency-sensitive mail). |
 | `scheduled_at` | No | ISO-8601 (future) | Send once at a future time instead of now. |
 
 ### Body — template
 
-To send a saved [template](email-templates), send `template` instead of `subject`/`body_*`:
+To send a saved [template](./email-templates.md), send `template` instead of `subject`/`body_*`:
 
 | Field | Required | Type | Description |
 |---|---|---|---|
@@ -120,7 +121,7 @@ const { data } = await res.json();
 }
 ```
 
-Poll `status_url` — see [Job status](jobs) — until the job is `completed` or `failed`.
+Poll `status_url` — see [Job status](./jobs.md) — until the job is `completed` or `failed`.
 
 ### `201 Created` — synchronous (`queue: false`) or scheduled
 

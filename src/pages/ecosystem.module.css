@@ -1,0 +1,9 @@
+.page h2 { margin: 2.5rem 0 1rem; }
+.lead { max-width: 46rem; font-size: 1.15rem; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 2.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); }
+.list li { display: flex; gap: 1rem; padding: 1.25rem 0; border-top: 1px solid var(--ifm-color-emphasis-200); }
+.list img { flex: none; }
+.list h3 { margin: 0 0 .25rem; font-size: 1.15rem; }
+.list p { margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.actions a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: underline; }

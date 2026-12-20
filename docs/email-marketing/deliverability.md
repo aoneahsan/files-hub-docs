@@ -1,9 +1,8 @@
 ---
 sidebar_position: 8
 title: Mailbox warm-up and deliverability
-description: How FilesHub warms up every sending mailbox with persona conversations, measures real replies, tunes each mailbox's daily limit every night, and exposes the numbers and controls on the Management API.
+description: "How FilesHub warms up a sending mailbox, counts real replies, sets each mailbox's daily limit every night, and where to read or change those numbers."
 keywords: [mailbox warm-up, email deliverability api, inbox placement, sending limits, bounce rate, complaint rate, warm-up personas, deliverability policy]
-tags: [email-marketing]
 last_update:
   date: 2026-10-20
   author: Ahsan Mahmood

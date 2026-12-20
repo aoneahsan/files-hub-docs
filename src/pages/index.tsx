@@ -1,118 +1,167 @@
 import type { ReactNode } from 'react';
-import clsx from 'clsx';
+import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import CodeBlock from '@theme/CodeBlock';
+import Heading from '@theme/Heading';
 import Layout from '@theme/Layout';
 
+import facts from '@site/seo/project.seo.json';
+import { GUIDES, HOME_UPDATED, QUESTIONS, START, STEPS, type HomeLink } from '@site/src/data/home';
 import { PRIMARY_PLATFORM } from '@site/src/data/platforms';
 import styles from './index.module.css';
 
-type Feature = {
-  title: string;
-  body: string;
+const UPLOAD = `curl -X POST https://fileshub.zaions.com/api/v1/objects \\
+  -H "X-API-Key: fh_live_xxx" \\
+  -F "file=@photo.jpg" \\
+  -F "visibility=public"`;
+
+const ANSWER = `{
+  "public_id": "01JDKQ…",
+  "visibility": "public",
+  "size_bytes": 524288,
+  "url": "https://fileshub.zaions.com/api/v1/objects/01JDKQ…"
+}`;
+
+const day = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const prices = facts.pricing.map((plan) => plan.price);
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareApplication',
+      '@id': 'https://fileshub.zaions.com/#app',
+      name: facts.name,
+      url: 'https://fileshub.zaions.com',
+      description: facts.definition,
+      applicationCategory: facts.category,
+      operatingSystem: facts.platforms.join(', '),
+      datePublished: facts.releaseDate,
+      author: { '@id': 'https://aoneahsan.com/#person' },
+      publisher: { '@id': 'https://zaions.com/#org' },
+      offers: {
+        '@type': 'AggregateOffer',
+        priceCurrency: 'USD',
+        lowPrice: Math.min(...prices),
+        highPrice: Math.max(...prices),
+        offerCount: prices.length,
+        url: 'https://fileshub.zaions.com/pricing',
+      },
+    },
+    {
+      '@type': 'HowTo',
+      name: 'Store your first file with FilesHub',
+      step: STEPS.map((step, index) => ({ '@type': 'HowToStep', position: index + 1, name: step.name, text: step.text })),
+    },
+  ],
 };
 
-const FEATURES: Feature[] = [
-  {
-    title: 'Upload over plain HTTP',
-    body: 'POST a multipart file to /api/v1/objects with your X-API-Key and get back a stable public URL plus a ULID. No SDK to install — curl, fetch, axios, or any HTTP client works.',
-  },
-  {
-    title: 'Per-file visibility',
-    body: 'Mark each upload public or private. Public objects are served to anyone at their URL; private objects require a read-permission API key from the same project to download.',
-  },
-  {
-    title: 'List, download, delete',
-    body: 'Page through your project’s objects, stream any file back by its ULID, and permanently delete an object (the stored file is removed with it). Four endpoints cover the whole lifecycle.',
-  },
-  {
-    title: 'Optional auto-expiry',
-    body: 'Set expires_in_days or an absolute expires_at on upload and FilesHub treats the object as gone once it expires — a self-cleaning slot for temporary files like one-time exports or share links.',
-  },
-  {
-    title: 'Scoped, restrictable API keys',
-    body: 'Keys are per project with read / write permissions and optional origin / app-id restrictions, so a browser key can be locked to your domain and a mobile key to your bundle id.',
-  },
-  {
-    title: '50+ utility endpoints',
-    body: 'Beyond storage, FilesHub exposes hashing, encoding, converters, QR codes, short URLs, OTP, an encryption vault, image/PDF processing, and more — the same key, one base URL.',
-  },
-];
-
-function HomepageHeader(): ReactNode {
-  const { siteConfig } = useDocusaurusContext();
+function LinkList({ links }: { readonly links: readonly HomeLink[] }): ReactNode {
   return (
-    <header className={clsx('hero', styles.heroBanner)}>
-      <div className="container">
-        <h1 className={styles.heroTitle}>{siteConfig.title}</h1>
-        <p className={styles.heroTagline}>{siteConfig.tagline}</p>
-        <div className={styles.buttons}>
-          <Link className="button button--primary button--lg" to="/getting-started/quick-start">
-            Quick Start — 5 min
-          </Link>
-          <Link className="button button--secondary button--lg" to="/api/overview">
-            API Reference
-          </Link>
-          <Link className="button button--outline button--lg" href={PRIMARY_PLATFORM.href}>
-            Open FilesHub
-          </Link>
-        </div>
-        <p className={styles.also}>
-          <span>Get FilesHub</span>
-          <Link href={PRIMARY_PLATFORM.href}>{PRIMARY_PLATFORM.name}</Link>
-          <Link to="/apps">All apps →</Link>
-        </p>
-      </div>
-    </header>
+    <ul className={styles.links}>
+      {links.map((link) => (
+        <li key={link.to}>
+          <Link to={link.to}>{link.title}</Link>
+          <p>{link.text}</p>
+        </li>
+      ))}
+    </ul>
   );
 }
 
-function HomepageFeatures(): ReactNode {
-  return (
-    <section className={styles.featuresWrap}>
-      <div className="container">
-        <div className="row">
-          {FEATURES.map((f) => (
-            <div key={f.title} className="col col--4" style={{ marginBottom: '1.5rem' }}>
-              <div className={styles.featureCard}>
-                <h3 className={styles.featureTitle}>{f.title}</h3>
-                <p className={styles.featureBody}>{f.body}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function AuthorStrip(): ReactNode {
-  return (
-    <section className={styles.authorStrip}>
-      <div className="container">
-        <p>
-          Built and maintained by{' '}
-          <Link href="https://aoneahsan.com">Ahsan Mahmood</Link> —{' '}
-          <Link href="https://linkedin.com/in/aoneahsan">LinkedIn</Link> ·{' '}
-          <Link href="https://github.com/aoneahsan">GitHub</Link> ·{' '}
-          <Link href="https://www.npmjs.com/~aoneahsan">npm</Link>
-        </p>
-      </div>
-    </section>
-  );
-}
-
+/** The docs front page: what FilesHub is, the first file, where to read next, and the first questions. */
 export default function Home(): ReactNode {
-  const { siteConfig } = useDocusaurusContext();
   return (
     <Layout
-      title={`${siteConfig.title} — File storage + utility API`}
-      description="Documentation for FilesHub: upload, store, list, and serve files over a simple HTTP API authenticated with an X-API-Key, plus 50+ developer utility endpoints."
+      title="API docs: files, email, utilities"
+      description="Documentation for FilesHub, the utility backend beside your own. Store a file, send an email or call one of 50+ utilities with a single API key."
     >
-      <HomepageHeader />
+      <Head>
+        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+      </Head>
       <main>
-        <HomepageFeatures />
-        <AuthorStrip />
+        <header className={styles.hero}>
+          <div className={`container ${styles.heroGrid}`}>
+            <div>
+              <Heading as="h1" className={styles.heroTitle}>FilesHub documentation</Heading>
+              <p className={styles.lead}>{facts.definition}</p>
+              <div className={styles.buttons}>
+                <Link className="button button--primary button--lg" to="/getting-started/quick-start">Store your first file</Link>
+                <Link className="button button--secondary button--lg" to="/api/overview">API reference</Link>
+              </div>
+              <p className={styles.also}>
+                <Link href={PRIMARY_PLATFORM.href}>{PRIMARY_PLATFORM.name}</Link>
+                <Link href="https://fileshub.zaions.com/pricing">Prices</Link>
+                <Link to="/apps">All apps</Link>
+              </p>
+              <p className={styles.updated}>Updated <time dateTime={HOME_UPDATED}>{day.format(new Date(HOME_UPDATED))}</time></p>
+            </div>
+            <div className={styles.exchange}>
+              <CodeBlock language="bash" title="You send">{UPLOAD}</CodeBlock>
+              <CodeBlock language="json" title="You get back (201)">{ANSWER}</CodeBlock>
+            </div>
+          </div>
+        </header>
+
+        <section className={styles.section}>
+          <div className="container">
+            <Heading as="h2" id="first-file">Your first file in three steps</Heading>
+            <ol className={styles.steps}>
+              {STEPS.map((step) => (
+                <li key={step.name}>
+                  <Heading as="h3" id={step.name.toLowerCase().replace(/\s+/g, '-')}>{step.name}</Heading>
+                  <p>{step.text}</p>
+                </li>
+              ))}
+            </ol>
+            <p>
+              No key yet? <Link href="https://fileshub.zaions.com/contact">Ask for access</Link> and say what your app stores or sends.
+            </p>
+          </div>
+        </section>
+
+        <section className={styles.section}>
+          <div className={`container ${styles.split}`}>
+            <div>
+              <Heading as="h2" id="start-here">Start here</Heading>
+              <LinkList links={START} />
+            </div>
+            <div>
+              <Heading as="h2" id="guides">Guides for a job you have today</Heading>
+              <LinkList links={GUIDES} />
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.section}>
+          <div className={`container ${styles.narrow}`}>
+            <Heading as="h2" id="where-it-stops">Where FilesHub stops</Heading>
+            <p>
+              It is not a database, a sign-in service or a place to run your code. It keeps files in one region, so put a CDN in front if people
+              far away need large ones quickly. It has no free plan: a call to a service your project doesn't pay for answers 402 and names the service.
+            </p>
+            <p>
+              For the exact shape of every request, read the <Link to="/api/overview">API reference</Link> or download{' '}
+              <a href="https://fileshub-docs.zaions.com/openapi.json">the OpenAPI file</a>. If a call fails,{' '}
+              <Link to="/api/errors-and-limits">Errors and limits</Link> lists each status code and what to do about it.
+            </p>
+          </div>
+        </section>
+
+        <section className={styles.section}>
+          <div className={`container ${styles.narrow}`}>
+            <Heading as="h2" id="questions">Questions people ask first</Heading>
+            {QUESTIONS.map(({ question, answer }) => (
+              <div key={question} className={styles.question}>
+                <Heading as="h3" id={question.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '')}>{question}</Heading>
+                <p>{answer}</p>
+              </div>
+            ))}
+            <p>
+              <Link to="/faq">More questions and answers</Link>, or write to <a href="mailto:aoneahsan@gmail.com">aoneahsan@gmail.com</a>.
+            </p>
+          </div>
+        </section>
       </main>
     </Layout>
   );

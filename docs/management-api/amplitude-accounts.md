@@ -1,7 +1,7 @@
 ---
 sidebar_position: 9
 title: Amplitude accounts
-description: Record which Amplitude account holds which project, how many projects each account may hold, which FilesHub project each Amplitude project measures, and its API key, over the FilesHub Management API.
+description: "Record which Amplitude account holds which project, how many more it can take, and the key each FilesHub project sends to, through the Management API."
 keywords: [amplitude project limit, amplitude free plan projects, amplitude account tracking, amplitude project id, amplitude api key, amplitude accounts api, analytics project inventory]
 last_update:
   date: 2026-11-12

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 12
 title: Developer utilities index
-description: A summarized index of FilesHub's stateless developer-utility endpoint groups — converters, hashing, encoding, generators, and more — all under /api/v1 with an X-API-Key.
+description: "The FilesHub developer utilities in one list: converters, hashing, encoding, generators, QR codes and more, all under /api/v1 with the same API key."
 keywords: [fileshub utilities, developer tools api, converters api, hashing api, encoding api, jwt api, utility endpoints]
 last_update:
   date: 2026-07-14
@@ -10,11 +10,11 @@ last_update:
 
 # Developer utilities index
 
-Beyond file storage and email, FilesHub exposes a large set of **stateless developer utilities** under `/api/v1`. This page is a map, not a full reference — each group is one line. For exact request/response schemas of the core APIs, use the [OpenAPI spec](openapi); to read any page as raw Markdown for an AI agent, append the page to `/raw/`.
+Beyond file storage and email, FilesHub exposes a large set of **stateless developer utilities** under `/api/v1`. This page is a map, not a full reference — each group is one line. For exact request/response schemas of the core APIs, use the [OpenAPI spec](./openapi.md); to read any page as raw Markdown for an AI agent, append the page to `/raw/`.
 
 ## How utilities authenticate
 
-Every utility takes `X-API-Key`. Write operations (`POST`) need the `write` permission **plus** the group's service scope (for example the converters group needs the `converter` scope). By default a new key has **all** service scopes enabled, so most keys work out of the box; a key is only blocked from a group if that scope was explicitly turned off. Restricted keys also enforce [origin/app rules](../getting-started/api-key-restrictions).
+Every utility takes `X-API-Key`. Write operations (`POST`) need the `write` permission **plus** the group's service scope (for example the converters group needs the `converter` scope). By default a new key has **all** service scopes enabled, so most keys work out of the box; a key is only blocked from a group if that scope was explicitly turned off. Restricted keys also enforce [origin/app rules](../getting-started/api-key-restrictions.md).
 
 ## Groups
 
@@ -72,14 +72,14 @@ the request alone.
 
 | Group | Endpoints | Notes |
 |---|---|---|
-| Turnstile | `/turnstile/verify` | Verifies a Cloudflare Turnstile token with your stored secret key, so the secret never reaches your frontend — [full page](turnstile). |
+| Turnstile | `/turnstile/verify` | Verifies a Cloudflare Turnstile token with your stored secret key, so the secret never reaches your frontend — [full page](./turnstile.md). |
 
 ## Stateful platform services
 
-URL shortening, QR codes, pastes, the encryption vault, PDF/image processing, webhooks, scheduled tasks, uptime monitors, push notifications, OTP, analytics, and more are covered on [Platform services](../platform-services).
+URL shortening, QR codes, pastes, the encryption vault, PDF/image processing, webhooks, scheduled tasks, uptime monitors, push notifications, OTP, analytics, and more are covered on [Platform services](../platform-services.md).
 
 ## Getting exact schemas
 
-- **Core APIs** (objects, emails, jobs, schedules, templates, version/health): [`/openapi.json`](openapi).
+- **Core APIs** (objects, emails, jobs, schedules, templates, version/health): [`/openapi.json`](./openapi.md).
 - **Any doc page as raw Markdown** for an AI agent: prefix the path with `/raw/` (index at [`/raw/manifest.json`](https://fileshub-docs.zaions.com/raw/manifest.json)).
 - **The full endpoint list** ships with the product — the same `X-API-Key` reaches every group above.

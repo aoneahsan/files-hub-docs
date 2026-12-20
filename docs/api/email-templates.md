@@ -10,7 +10,7 @@ last_update:
 
 # Email templates
 
-**Templates are reusable email bodies with named variables.** Save a template once, then [send](emails-send) it with `template` + `variables` instead of inlining HTML on every call. Templates are shared across your project.
+**Templates are reusable email bodies with named variables.** Save a template once, then [send](./emails-send.md) it with `template` + `variables` instead of inlining HTML on every call. Templates are shared across your project.
 
 ## List templates
 
@@ -65,7 +65,7 @@ curl -X POST https://fileshub.zaions.com/api/v1/emails/templates \
 ### Marketing templates
 
 Send `"is_marketing": true` (with a key that has `can_manage_email_marketing`) to create a **campaign**
-template for [email-marketing sequences](../email-marketing/api#marketing-templates). It belongs to your
+template for [email-marketing sequences](../email-marketing/api.md#marketing-templates). It belongs to your
 project only — other projects' keys cannot see, edit or delete it — its category is always `marketing`, and
 it can never be used by `POST /emails/send`. Add `"layout": "marketing"` to write only the content and let
 FilesHub wrap it in its branded layout (header, footer, postal address, unsubscribe line).
@@ -92,7 +92,7 @@ DELETE /api/v1/emails/templates/{slug}
 { "to": "user@example.com", "template": "welcome", "variables": { "name": "Sam", "plan": "Pro" } }
 ```
 
-See [Send an email](emails-send) for the full send contract (domains, queueing, attachments).
+See [Send an email](./emails-send.md) for the full send contract (domains, queueing, attachments).
 
 ## Notes
 

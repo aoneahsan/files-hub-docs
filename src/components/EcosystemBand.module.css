@@ -1,0 +1,8 @@
+.band { padding: 2.5rem 0; border-top: 1px solid var(--ifm-color-emphasis-200); background: var(--fh-surface-brand); }
+.list { list-style: none; margin: 1.5rem 0 1rem; padding: 0; display: grid; gap: 1.25rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+.list li { display: flex; gap: .85rem; }
+.list img { flex: none; }
+.list a { display: inline-flex; align-items: center; min-height: 2rem; font-weight: 700; }
+.list p { margin: 0; font-size: .9rem; line-height: 1.5; color: var(--ifm-color-emphasis-800); }
+.all { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; text-decoration: underline; }
+@media (max-width: 600px) { .list li:nth-child(n + 9) { display: none; } }

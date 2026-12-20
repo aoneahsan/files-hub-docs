@@ -25,7 +25,8 @@ export const PLATFORMS: readonly Platform[] = [
 
 export const APPS_PAGE = {
   title: 'Get FilesHub',
-  description: 'Every place FilesHub is released: the dashboard and these docs.',
+  seoTitle: 'Get FilesHub: dashboard and docs',
+  description: 'Where to find FilesHub: the dashboard for your projects, keys, files and email, and these docs for the API. There is no phone app to install yet.',
   lead: 'Manage your projects in the dashboard, and keep the API reference a tab away.',
 } as const;
 
