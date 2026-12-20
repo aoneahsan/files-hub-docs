@@ -1,7 +1,8 @@
 ---
 sidebar_position: 6
-title: Project vault
-description: Store every third-party credential, config file and identifier a project needs — Firebase, Google Cloud, Sentry, OneSignal, Cloudflare, store consoles, signing keys and more — and read, reveal AND write them over the FilesHub Management API with a scoped token, including ready-to-paste .env blocks.
+title: "Project vault for credentials"
+sidebar_label: "Project vault"
+description: "One place for every credential a project needs: Firebase, Sentry, Cloudflare, store consoles and signing keys. Read and write them, or copy a .env block."
 keywords: [project credential vault, store api keys per project, write credentials via api, firebase config api, google services json api, android keystore storage, env file generator api, can_read_vault, can_reveal_vault, can_write_vault, secrets vault for developers, bootstrap project credentials cli, seed project secrets programmatically]
 last_update:
   date: 2026-11-27
@@ -199,7 +200,7 @@ the source account; the value appears in a reveal only when the token also holds
 :red_circle: **`turnstile` is separate from `cloudflare` on purpose.** A project uses Cloudflare Turnstile
 without owning any Cloudflare account configuration — no API token, no zone, no R2 — so merging them would
 make `configured_services` report a Cloudflare account that does not exist. Its `secret_key` also powers
-[`POST /api/v1/turnstile/verify`](../api/turnstile), which is the one vault credential FilesHub spends on
+[`POST /api/v1/turnstile/verify`](../api/turnstile.md), which is the one vault credential FilesHub spends on
 your behalf.
 
 :red_circle: **`general_files` takes any file, of any format** (`2026.09.16.1`). It is the backup surface:

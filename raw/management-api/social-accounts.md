@@ -1,7 +1,7 @@
 ---
 sidebar_position: 9
 title: Social accounts
-description: Record which email holds which social media account (LinkedIn profiles and company pages, X, Instagram, Facebook, YouTube and more) and which project each account belongs to, over the FilesHub Management API.
+description: "Record which email address holds which LinkedIn, X, Instagram, Facebook or YouTube account and which project it speaks for, through the Management API."
 keywords: [social media account tracking, linkedin company page tracking, which email owns which account, social accounts per project, linkedin page limit, social media registry api, can_write_vault]
 last_update:
   date: 2026-11-19

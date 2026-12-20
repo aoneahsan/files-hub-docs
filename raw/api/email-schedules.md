@@ -1,7 +1,7 @@
 ---
 sidebar_position: 9
 title: Recurring email schedules
-description: Define cron-based recurring emails in FilesHub — create, list, update, pause, delete, and run-now — each sending to up to 50 recipients per run from a template or raw content.
+description: "Send the same email on a cron schedule. Create, list, update, pause, delete or run a schedule now, with up to 50 recipients per run, from a template or HTML."
 keywords: [fileshub email schedule, recurring email, cron email api, scheduled email, POST /api/v1/email-schedules, run now]
 last_update:
   date: 2026-07-14
@@ -34,7 +34,7 @@ POST /api/v1/email-schedules
 | `cc` / `bcc` | No | array (≤10) | Extra recipients per run. |
 | `reply_to` | No | email | Reply-to. |
 | `from_name` | No | string | From display name. |
-| `domain` | No | string | Verified sending domain (see [Send an email](emails-send)). |
+| `domain` | No | string | Verified sending domain (see [Send an email](./emails-send.md)). |
 | `description` | No | string (≤2000) | Internal note. |
 | `is_active` | No | boolean | Defaults to active. |
 
@@ -73,6 +73,6 @@ curl -X PATCH https://fileshub.zaions.com/api/v1/email-schedules/01JSCHEDXXXXXXX
 ## Notes
 
 - **Runs need the server scheduler.** FilesHub's minute cron drives due schedules; a self-hosted deployment must have Laravel's scheduler wired.
-- **≤50 recipients per run.** Each gets a separate email. For larger lists, split into multiple schedules or use your own batching over [Send an email](emails-send).
+- **≤50 recipients per run.** Each gets a separate email. For larger lists, split into multiple schedules or use your own batching over [Send an email](./emails-send.md).
 - **Template or raw, not both.** If `template` is set it wins; otherwise `subject` + a body are required.
-- **Every run is queued** and shows up in [Job status](jobs) and the email log.
+- **Every run is queued** and shows up in [Job status](./jobs.md) and the email log.

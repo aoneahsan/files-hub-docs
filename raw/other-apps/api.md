@@ -1,9 +1,8 @@
 ---
 title: The person API (/api/account/v1)
 sidebar_label: The API
-description: Every call of the FilesHub person API with curl examples — your account, projects, file metadata, 5-minute download links, deletes that wait for your yes, usage and limits, the email log without bodies, and your webhooks. One envelope, cursor pages, an OpenAPI 3.1 file.
+description: "The FilesHub person API with curl examples: your projects, file details, five-minute download links, deletes that wait for your yes, usage and webhooks."
 keywords: [fileshub person api, api/account/v1, fh_usr_ api, file download link api, email log api, openapi 3.1, cursor pagination]
-tags: [other-apps]
 last_update:
   date: 2026-11-22
   author: Ahsan Mahmood

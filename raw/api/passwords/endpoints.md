@@ -2,7 +2,7 @@
 sidebar_position: 3
 title: Password manager — endpoint reference
 sidebar_label: Endpoint reference
-description: Every /api/v1/passwords endpoint — list, create, get, update, delete, restore, reveal and generate — with parameters, the ability each needs, request and response examples, and every error.
+description: "Reference for /api/v1/passwords: list, create, read, update, delete, restore, reveal and generate, with the ability each call needs and every error."
 keywords: [fileshub password api reference, GET /api/v1/passwords, POST /api/v1/passwords, reveal password endpoint, generate password api, restore deleted password api]
 last_update:
   date: 2026-10-23

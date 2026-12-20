@@ -1,7 +1,7 @@
 ---
 sidebar_position: 8
 title: About the author
-description: FilesHub is built and maintained by Ahsan Mahmood, a senior full-stack engineer and the author of these docs.
+description: "Who writes FilesHub and these docs: Ahsan Mahmood, a full-stack engineer who built it because each of his own apps needed a place to put a file."
 keywords: [ahsan mahmood, aoneahsan, fileshub author, zaions]
 last_update:
   date: 2026-06-23

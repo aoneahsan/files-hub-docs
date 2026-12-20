@@ -1,8 +1,7 @@
 ---
 title: Access keys (fh_usr_)
-description: Make an fh_usr_ access key for a script or server of yours, scoped to the projects and actions it needs. How long keys last, when FilesHub shows one again, rotating with a 24-hour overlap, and revoking.
+description: "Make an access key for your own script or server: choose its projects and actions, how long it lasts, when you can see it again, and how to replace it."
 keywords: [fileshub access key, fh_usr_, personal api key, rotate access key, revoke access key, scopes]
-tags: [other-apps]
 last_update:
   date: 2026-11-22
   author: Ahsan Mahmood

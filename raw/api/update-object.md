@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: Change an object's expiry or visibility
-description: PATCH /api/v1/objects/{public_id} changes when a FilesHub object expires, or whether it is public or private, after upload. Requires a write-permission API key of the object's project.
+description: "Change when a stored file expires, or switch it between public and private, with PATCH /api/v1/objects/{public_id}. It needs a key that can write."
 keywords: [fileshub expiry, PATCH object, extend file expiry, expires_at, expires_in_days, object visibility, make file private]
 last_update:
   date: 2026-12-20

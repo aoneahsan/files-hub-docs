@@ -1,7 +1,7 @@
 ---
 sidebar_position: 7
 title: Developer accounts
-description: Store the tokens that publish under your name — npm, Hugging Face, Docker Hub, PyPI, the extension stores, Vercel, Sentry — and the API keys of any outside service, by environment, on one account-level record; read them back over the FilesHub Management API as a ready-to-write .npmrc line or a .env block per environment.
+description: "Store the tokens you publish with (npm, Docker Hub, PyPI, extension stores, Vercel, Sentry) on one record, and read them back as .npmrc or .env lines."
 keywords: [api keys by environment, dev staging production secrets, store third party api keys, env file per environment from api, sentry auth token for all projects, sentry organization token storage, npm token storage, store npm publish token, huggingface token api, docker hub pat storage, pypi token vault, ci publishing credentials, npmrc from api, can_read_developer_accounts, package publishing secrets, store marketplace credentials, developer account vault]
 last_update:
   date: 2026-12-01

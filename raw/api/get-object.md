@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: Get / download an object
-description: GET /api/v1/objects/{public_id} streams a stored file back from FilesHub. Public objects need no key; private objects require a read-permission key from the same project.
+description: "Download a stored file with GET /api/v1/objects/{public_id}. Public files need no key; private ones need a read key from the same project or a signed link."
 keywords: [fileshub download, GET object, stream file api, download file curl, public file url, private file download]
 last_update:
   date: 2026-12-20

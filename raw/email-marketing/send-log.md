@@ -1,9 +1,8 @@
 ---
 sidebar_position: 6
 title: Send log and campaign report
-description: Which email went to whom, from which campaign, step and mailbox, and what happened after — plus the stored campaign report with the waiting queue and a forecast date.
+description: "Who got which email, from which campaign, step and mailbox, and what they did next. Plus the campaign report, its waiting queue and a finish date."
 keywords: [email send log, campaign report api, email marketing sends, sequence report, waiting queue forecast, held step, per source report, gap_deferrals]
-tags: [email-marketing]
 last_update:
   date: 2026-10-04
   author: Ahsan Mahmood

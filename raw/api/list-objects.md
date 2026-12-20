@@ -1,7 +1,8 @@
 ---
 sidebar_position: 4
-title: List objects
-description: GET /api/v1/objects returns a paginated list of your project's stored files, newest first, with an optional visibility filter. Requires a read-permission API key.
+title: "List stored files (objects)"
+sidebar_label: "List objects"
+description: "List a project's stored files with GET /api/v1/objects: newest first, page by page, filtered by visibility or uploader. It needs a key that can read."
 keywords: [fileshub list objects, list files api, paginate files, GET /api/v1/objects, per_page, visibility filter]
 last_update:
   date: 2026-12-20
@@ -80,7 +81,7 @@ const { data, meta } = await res.json();
 | Status | When | Body |
 |---|---|---|
 | `401` | No / invalid `X-API-Key`. | `{ "message": "..." }` |
-| `403` | Key lacks `read` permission, or is a [client key](security#client-keys). | `{ "message": "..." }` |
+| `403` | Key lacks `read` permission, or is a [client key](./security.md#client-keys). | `{ "message": "..." }` |
 | `422` | Invalid query parameter (e.g. `per_page` > 100). | `{ "message": "<first validation error>" }` |
 
 ## Paging through everything

@@ -1,6 +1,7 @@
 ---
 sidebar_position: 1
-title: Quick Start
+title: "Quick start: upload a file"
+sidebar_label: "Quick Start"
 description: Upload your first file to FilesHub in about five minutes — get an API key, POST a multipart file with your X-API-Key, and use the returned public URL.
 keywords: [fileshub quick start, upload file api, curl file upload, fetch file upload, x-api-key, file storage tutorial]
 last_update:
@@ -21,7 +22,7 @@ API keys are created in the Nova admin panel of your FilesHub deployment:
 3. Open **API Keys → Create API Key**, give it `write` (and `read`) permission, and create it.
 4. Copy the key — it is shown once. It looks like `fh_live_xxxxxxxxxxxxxxxx`.
 
-Keep the key out of client-side code in production (see [Authentication](authentication)).
+Keep the key out of client-side code in production (see [Authentication](./authentication.md)).
 
 ## 2. Set your base URL
 
@@ -93,4 +94,4 @@ Deleting removes both the database record and the stored bytes.
 
 ## What you just learned
 
-You authenticated with `X-API-Key`, uploaded a multipart file to `POST /api/v1/objects`, read the `url` from the `201` response, rendered the file, and deleted it. That is the whole storage loop. Next, read [Authentication](authentication) to lock keys down for production, [File visibility](file-visibility) to choose `public` vs `private`, and the [API Reference](../api/overview) for every parameter and response field.
+You authenticated with `X-API-Key`, uploaded a multipart file to `POST /api/v1/objects`, read the `url` from the `201` response, rendered the file, and deleted it. That is the whole storage loop. Next, read [Authentication](./authentication.md) to lock keys down for production, [File visibility](./file-visibility.md) to choose `public` vs `private`, and the [API Reference](../api/overview.md) for every parameter and response field.

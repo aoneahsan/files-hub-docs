@@ -1,9 +1,8 @@
 ---
 sidebar_position: 3
 title: Connect your product to email marketing
-description: The recipe every product follows to connect FilesHub email marketing — carry the ?c= contact token through sign-up, report signed_up and activated events from the server, and add a double opt-in form.
+description: "Connect a product to FilesHub email marketing: carry the ?c= token through sign-up, report two events from your server, and add a double opt-in form."
 keywords: [contact token, signed_up event, activated event, email marketing integration, double opt-in form, utm alternative, fileshub events api]
-tags: [email-marketing, guides]
 last_update:
   date: 2026-09-29
   author: Ahsan Mahmood

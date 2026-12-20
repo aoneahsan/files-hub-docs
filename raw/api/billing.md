@@ -1,8 +1,8 @@
 ---
 sidebar_position: 21
-title: Billing — buy a plan by card, and support FilesHub
+title: "Billing: pay by card and support"
 sidebar_label: Billing and support
-description: Buy a FilesHub service plan by card through Polar with POST /api/v1/billing/checkout, how the plan switches on, renews, cancels and ends, and how to support FilesHub once or monthly.
+description: "Buy a FilesHub service plan by card with POST /api/v1/billing/checkout: how a plan switches on, renews, cancels and ends, and how to support the project."
 keywords: [fileshub billing api, buy plan api, polar checkout, POST /api/v1/billing/checkout, fileshub subscription, support fileshub]
 last_update:
   date: 2026-10-23

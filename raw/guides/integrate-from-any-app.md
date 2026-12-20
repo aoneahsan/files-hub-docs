@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: Integrate from any app
-description: Copy-paste FilesHub integration for JavaScript/TypeScript, React, PHP/Laravel, and mobile — upload a file, store the returned URL, render it, and clean it up on delete.
+description: "Working FilesHub code for TypeScript, React, Laravel and mobile: upload a file, keep the URL it returns, show the file, and delete it with its record."
 keywords: [fileshub integration, upload file react, upload file laravel, file storage integration, file upload axios, file upload php, store returned url]
 last_update:
   date: 2026-07-14
@@ -82,7 +82,7 @@ function AvatarUpload({ apiKey }: { apiKey: string }) {
 }
 ```
 
-For production, route uploads through your backend so the `write` key stays server-side, or use a restricted browser key scoped to your domain so you need no backend at all (see [API key restrictions](../getting-started/api-key-restrictions)).
+For production, route uploads through your backend so the `write` key stays server-side, or use a restricted browser key scoped to your domain so you need no backend at all (see [API key restrictions](../getting-started/api-key-restrictions.md)).
 
 ## PHP / Laravel
 
@@ -100,7 +100,7 @@ $user->update(['avatar_url' => $object['url'], 'avatar_object_id' => $object['pu
 
 ## Mobile (Capacitor / React Native / native)
 
-Mobile apps `POST` the same multipart request. If your key is app-restricted, add `X-App-Id` with your package/bundle id (and `X-Android-Cert` when the Android origin pins a signing certificate). See [Browser & mobile uploads](browser-and-mobile-uploads) and [API key restrictions](../getting-started/api-key-restrictions) for platform specifics.
+Mobile apps `POST` the same multipart request. If your key is app-restricted, add `X-App-Id` with your package/bundle id (and `X-Android-Cert` when the Android origin pins a signing certificate). See [Browser & mobile uploads](./browser-and-mobile-uploads.md) and [API key restrictions](../getting-started/api-key-restrictions.md) for platform specifics.
 
 ## Keep storage clean
 
@@ -108,4 +108,4 @@ When a user removes their avatar or you delete a record that owned a file, call 
 
 ## Choose visibility deliberately
 
-Send `visibility: public` for anything you render by URL; use `private` and a server-side `read` key for files that must stay behind your app. See [File visibility](../getting-started/file-visibility).
+Send `visibility: public` for anything you render by URL; use `private` and a server-side `read` key for files that must stay behind your app. See [File visibility](../getting-started/file-visibility.md).

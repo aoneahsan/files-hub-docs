@@ -1,9 +1,8 @@
 ---
 sidebar_position: 1
 title: Email marketing overview
-description: FilesHub email marketing keeps per-project contact lists, imports contacts by CSV, paste or one at a time, and sends drip sequences that branch on clicks and product events — with consent, suppression and one-click unsubscribe built in.
+description: "Email marketing in FilesHub: contact lists per project, CSV imports, and sequences that branch on clicks and product events, with one-click unsubscribe."
 keywords: [fileshub email marketing, drip sequences, contact lists, csv import, unsubscribe, list-unsubscribe, double opt-in, suppression, email campaigns api]
-tags: [email-marketing]
 last_update:
   date: 2026-10-03
   author: Ahsan Mahmood

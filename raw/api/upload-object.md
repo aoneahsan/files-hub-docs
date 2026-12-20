@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: Upload an object
-description: POST /api/v1/objects uploads a multipart file to FilesHub and returns a 201 with the object's ULID, public URL, and metadata. Supports visibility and optional auto-expiry.
+description: "Upload a file with POST /api/v1/objects and get a 201 back with its id, its URL and its size. You can set who may open it and the day it deletes itself."
 keywords: [fileshub upload, POST /api/v1/objects, multipart file upload api, file upload curl, file upload fetch, expires_in_days, visibility]
 last_update:
   date: 2026-12-20
@@ -38,12 +38,12 @@ Do **not** set `Content-Type` manually in browsers/`fetch` — let the client se
 | `visibility` | No | `public` \| `private` | Access control. Omitted → `private`. Integrations send `public`. |
 | `expires_in_days` | No | integer (1–3650) | Auto-delete this many days from now. |
 | `expires_at` | No | ISO-8601 datetime (future) | Auto-delete at this absolute time. Wins over `expires_in_days` if both are sent. |
-| `uploader` | No | string, up to 128 | Whose file this is, in your own words, for example a user id. Your server can then [list one person's files](list-objects). It is a label the caller writes, not proof of who uploaded. Since backend `2026.12.20.2`. |
+| `uploader` | No | string, up to 128 | Whose file this is, in your own words, for example a user id. Your server can then [list one person's files](./list-objects.md). It is a label the caller writes, not proof of who uploaded. Since backend `2026.12.20.2`. |
 
 ## From a website, app or extension
 
-Use a [client key](security#client-keys): it can upload and do nothing else, so a copied key cannot read or delete your files.
-Upload private files as `private` and open them through a [signed link](get-object#signed-links) your server makes.
+Use a [client key](./security.md#client-keys): it can upload and do nothing else, so a copied key cannot read or delete your files.
+Upload private files as `private` and open them through a [signed link](./get-object.md#signed-links) your server makes.
 
 ## Examples
 
@@ -111,7 +111,7 @@ Persist `url` (and optionally `public_id`) on your own record. `expires_at` is `
 
 - The `public_id` is a [ULID](https://github.com/ulid/spec): time-sortable and URL-safe.
 - The stored file keeps its original filename for downloads (`Content-Disposition`).
-- Set `visibility` deliberately — see [File visibility](../getting-started/file-visibility).
+- Set `visibility` deliberately — see [File visibility](../getting-started/file-visibility.md).
 - **`mime_type` is detected from the file's *contents*, not from any `Content-Type` you set on the
   multipart part.** FilesHub sniffs the bytes (so a mislabelled file can't be served as, say,
   `text/html`) and serves the object with that detected type. A `Content-Type` you declare on the part
@@ -119,4 +119,4 @@ Persist `url` (and optionally `public_id`) on your own record. `expires_at` is `
   authoritative.
 - **Installable packages keep their own type.** Since backend `2026.12.20.2` a real `.apk`, `.xpi` or `.crx` file is stored with
   its package type instead of ZIP, after FilesHub checks what is inside. An older one is corrected with
-  [`PATCH mime_type`](update-object).
+  [`PATCH mime_type`](./update-object.md).

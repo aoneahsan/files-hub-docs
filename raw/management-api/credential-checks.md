@@ -1,7 +1,7 @@
 ---
 sidebar_position: 9
 title: Credential checks ("Test Analytics")
-description: Send a real "Test Analytics" event to a project's Firebase Analytics, GA4, Amplitude and Sentry — or verify the stored credentials read-only — per project and per tool, from the Management API, with an honest verdict for each.
+description: "Send a real test event to a project's Firebase, GA4, Amplitude and Sentry, or check the stored keys without sending, and get a plain answer for each."
 keywords: [test analytics event, verify amplitude api key, verify sentry dsn, test ga4 measurement id, firebase analytics webconfig, clarity project id check, onesignal app id check, credential check api, analytics credentials test]
 last_update:
   date: 2026-11-27

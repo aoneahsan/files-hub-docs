@@ -1,7 +1,7 @@
 ---
 sidebar_position: 10
 title: Google OAuth clients and keep-alive
-description: Import every Google OAuth client a project owns from Firebase, google-services.json and Supabase, and keep each one in use daily so Google never deletes it as unused.
+description: "Google deletes OAuth clients nobody uses. FilesHub imports each client a project owns from Firebase or Supabase and uses it once a day so it stays."
 keywords: [google oauth client deleted unused, keep oauth client active, inactive oauth clients deletion, refresh token keep alive, firebase oauth client id, google-services.json oauth_client, supabase google provider client id, oauth client inventory api]
 last_update:
   date: 2026-09-11

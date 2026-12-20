@@ -1,7 +1,7 @@
 ---
 sidebar_position: 11
 title: Version & health
-description: GET /api/health and GET /api/version are FilesHub's public, no-auth status endpoints — health reports database connectivity, version returns the deployed backend build marker.
+description: "Two status calls that need no key: GET /api/health says whether the database answers, and GET /api/version names the backend release that is running now."
 keywords: [fileshub health, GET /api/health, GET /api/version, backend_version, uptime check, status endpoint]
 last_update:
   date: 2026-07-14

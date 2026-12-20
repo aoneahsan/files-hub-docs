@@ -1,16 +1,21 @@
 ---
 sidebar_position: 4
-title: API key restrictions (ship a key in a frontend)
-description: Restrict a FilesHub API key to your own web origins, browser-extension ids, Android package + signing certificate, or iOS bundle id — so you can embed the key in a React/mobile/extension app without a proxy backend.
+title: "API key restrictions and client keys"
+sidebar_label: "API key restrictions (ship a key in a frontend)"
+description: "Use a FilesHub key inside a website, extension or app: make it a client key, name the origins or app ids it works from, and know what that can't prevent."
 keywords: [fileshub api key restriction, restrict api key origin, allowed origins, android signing certificate, X-App-Id, X-Android-Cert, frontend api key, no backend, sha256 fingerprint, chrome-extension origin, allow_no_origin]
 last_update:
-  date: 2026-09-10
+  date: 2026-12-20
   author: Ahsan Mahmood
 ---
 
 # API key restrictions
 
 **Restrict a key to your own app so you can ship it in the frontend.** A restricted key only works when the request comes from an origin or app you allowlisted — a web origin, a browser-extension id, an Android package (optionally pinned to its signing certificate), or an iOS bundle id. That lets a React, Capacitor, extension, or native app call FilesHub directly, with no proxy backend just to hide the key.
+
+:::note
+In a website, extension or app, use a [client key](../api/security.md#client-keys) and restrict it as described here. A client key can upload and nothing else, so a copy of it cannot list, open or delete your files.
+:::
 
 ## The `restricted` flag
 
@@ -169,4 +174,4 @@ In those cases, route calls through a small backend (a Cloudflare Worker is enou
 | iOS native | `ios` | `com.example.myapp` | `X-App-Id` |
 | Server / CLI / Flutter | — | set **Allow No Origin** on the key | none (`X-App-Id` optional, audit only) |
 
-A rejected request returns `403` with a short reason (`Origin / app not allowed. …`). See [Errors & limits](../api/errors-and-limits).
+A rejected request returns `403` with a short reason (`Origin / app not allowed. …`). See [Errors & limits](../api/errors-and-limits.md).

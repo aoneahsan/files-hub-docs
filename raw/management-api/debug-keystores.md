@@ -1,7 +1,7 @@
 ---
 sidebar_position: 8
 title: Debug keystores
-description: Every build machine's Android debug signing key on one account-level record — SHA-1 and SHA-256 fingerprints readable without a reveal, the keystore file itself backed up, and a derived block on every project's vault payload.
+description: "Keep every build machine's Android debug key on one record: SHA-1 and SHA-256 fingerprints you can read at any time, and a backup of the keystore file."
 keywords: [android debug keystore, debug.keystore backup, sha1 fingerprint api, sha256 fingerprint api, assetlinks json fingerprints, google sign in debug key, firebase debug fingerprint, app links verification, androiddebugkey]
 last_update:
   date: 2026-09-01

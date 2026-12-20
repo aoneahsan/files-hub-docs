@@ -2,7 +2,7 @@
 sidebar_position: 4
 title: Password manager — access and scopes
 sidebar_label: Access and scopes
-description: How FilesHub decides which passwords an API key can reach — own and admin password scopes, every-project reach, the five abilities — and how to grant them in the dashboard or over the Management API with can_manage_passwords.
+description: "Which passwords an API key can reach in FilesHub: own and admin scopes, keys that cover every project, the five abilities, and how to grant each of them."
 keywords: [fileshub password scope, own scope admin scope, api key abilities, can_manage_passwords, password_scope, password_all_projects, password_abilities]
 last_update:
   date: 2026-11-17

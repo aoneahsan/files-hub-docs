@@ -1,7 +1,7 @@
 ---
 sidebar_position: 8
 title: Payment accounts
-description: Keep the API keys, webhook secrets and login details of your payment-provider accounts (Stripe, PayPal, Polar.sh, Creem, Lemon Squeezy, Paddle and more) on one record, and read them back over the FilesHub Management API.
+description: "Keep the keys, webhook secrets and sign-in details of Stripe, PayPal, Polar, Paddle and other payment accounts on one record, and read them by API."
 keywords: [stripe key storage, payment provider api keys, paypal client secret storage, polar.sh access token, lemon squeezy api key, paddle api key, creem api key, webhook secret vault, can_read_payment_accounts, payment credentials vault]
 last_update:
   date: 2026-11-21
