@@ -452,11 +452,8 @@ You send
 
 ```
 curl -X POST https://fileshub.zaions.com/api/v1/objects \
-
 -H "X-API-Key: fh_live_xxx" \
-
 -F "file=@photo.jpg" \
-
 -F "visibility=public"
 ```
 
@@ -464,15 +461,10 @@ You get back (201)
 
 ```
 {
-
 "public_id": "01JDKQ…",
-
 "visibility": "public",
-
 "size_bytes": 524288,
-
 "url": "https://fileshub.zaions.com/api/v1/objects/01JDKQ…"
-
 }
 ```
 
