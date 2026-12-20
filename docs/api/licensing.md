@@ -5,7 +5,7 @@ sidebar_label: Licensing
 description: The public licensing API behind every product's white-label pages — catalogue, quote, the bank-transfer pay page, renewals, requests, and licence verification by key or by domain.
 keywords: [fileshub licensing api, white-label licence api, license verification api, source buyout, white-label pay page, /api/licensing/v1]
 last_update:
-  date: 2026-11-16
+  date: 2026-12-20
   author: FilesHub team
 ---
 
@@ -70,11 +70,13 @@ our account, and only then is the licence issued and the certificate emailed. If
 |---|---|
 | `GET /licenses/verify?key=KEY` | `verdict`: `valid`, `pending_setup`, `revoked`, `not_found` or `invalid_format`, with the public fields of the licence |
 | `GET /licenses/verify?key=KEY&host=HOST` | The same, plus `host_authorized` — the check a white-label build runs once on start |
+| `GET /licenses/verify?key=KEY&app_id=ID` | The same, plus `app_authorized`, for a native Android or iOS build, which has no host. Since backend `2026.12.20.2` |
 | `GET /licenses/verify?domain=HOST&product=SLUG` | FilesHub reads `https://HOST/.well-known/{prefix}-white-label-license.json` and checks the key it names: `authorized`, `domain_mismatch`, `revoked`, `not_a_valid_license`, `no_file` or `unreachable` |
 | `GET /licenses/{key}/certificate.pdf` | The public certificate |
 
 Verification answers never carry an email, a price or the private key. A licence covers each recorded domain
-and its subdomains.
+and its subdomains, and each recorded application id exactly (`com.buyer.app`). Before you hand over a native build, ask
+the seller to add its application id and check it with the `app_id` call above.
 
 ## Management API
 

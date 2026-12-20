@@ -110,6 +110,12 @@
                     "type": "string",
                     "format": "date-time",
                     "description": "Auto-delete at this absolute time (wins over expires_in_days)."
+                  },
+                  "uploader": {
+                    "type": "string",
+                    "maxLength": 128,
+                    "pattern": "^[A-Za-z0-9._:@-]+$",
+                    "description": "Whose file this is, in your own words (a user id), so your server can list one person's files. Sent by the caller, so it is a label, not proof."
                   }
                 }
               }
@@ -158,6 +164,15 @@
                 "private"
               ]
             }
+          },
+          {
+            "name": "uploader",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 128
+            },
+            "description": "Only files uploaded with this uploader value (2026.12.20.2)."
           },
           {
             "name": "per_page",
@@ -313,6 +328,22 @@
                     "type": "integer",
                     "minimum": 1,
                     "maximum": 3650
+                  },
+                  "visibility": {
+                    "type": "string",
+                    "enum": [
+                      "public",
+                      "private"
+                    ]
+                  },
+                  "mime_type": {
+                    "type": "string",
+                    "enum": [
+                      "application/vnd.android.package-archive",
+                      "application/x-xpinstall",
+                      "application/x-chrome-extension"
+                    ],
+                    "description": "Corrects an installable package stored with a ZIP type. Accepted only when the file name and contents prove that type."
                   }
                 }
               }
@@ -1839,6 +1870,15 @@
                   },
                   "is_test": {
                     "type": "boolean"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "server",
+                      "client"
+                    ],
+                    "default": "server",
+                    "description": "client = ships inside a website, app or extension: it can only upload. A client key sent with another permission is refused with 422."
                   }
                 }
               }
@@ -2033,6 +2073,14 @@
                   },
                   "is_active": {
                     "type": "boolean"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "server",
+                      "client"
+                    ],
+                    "description": "client = ships inside a website, app or extension: it can only upload. A client key sent with another permission is refused with 422."
                   }
                 }
               }
@@ -32507,6 +32555,99 @@
           }
         ]
       }
+    },
+    "/objects/{publicId}/signed-url": {
+      "post": {
+        "tags": [
+          "Objects"
+        ],
+        "summary": "Make a link that opens one private file until it expires",
+        "description": "For a browser or app that holds no key. Needs a server key that can read; a client key is refused. The link opens only this file and cannot be extended.",
+        "operationId": "objectControllerSignedUrl",
+        "servers": [
+          {
+            "url": "https://fileshub.zaions.com/api/v1"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "publicId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "expires_in_seconds": {
+                    "type": "integer",
+                    "minimum": 60,
+                    "maximum": 86400,
+                    "default": 600
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "public_id": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "expires_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyHeader": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -32798,6 +32939,12 @@
           "created_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "uploader": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       },
@@ -33802,6 +33949,13 @@
               "null"
             ],
             "format": "date-time"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "server",
+              "client"
+            ]
           }
         }
       },

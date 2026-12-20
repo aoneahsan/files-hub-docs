@@ -18,7 +18,7 @@ restrictions — all over HTTP, no dashboard clicks.
 
 It exists so an AI coding agent (Claude Code, Codex, …) can wire up a local project end-to-end:
 identify which FilesHub project a local `.env` key belongs to, and make sure that key is properly
-origin-restricted before it ships in a frontend bundle.
+a [client key](../api/security.md#client-keys) before it ships in a frontend bundle.
 
 - **Base URL:** `https://fileshub.zaions.com/api/public/v1`
 - **Auth:** `Authorization: Bearer fh_pat_...` (or `X-Access-Token: fh_pat_...`)
@@ -28,7 +28,7 @@ origin-restricted before it ships in a frontend bundle.
 
 | Token | Prefix | Where it goes | What it does |
 | --- | --- | --- | --- |
-| **API key** | `fh_live_` | A project's `.env`; may ship in a browser bundle **only when origin-restricted** | Data plane — upload files, send email, call utilities (`/api/v1/*`) |
+| **API key** | `fh_live_` | Your server. Only a [client key](../api/security.md#client-keys) may ship in a website, app or extension | Data plane — upload files, send email, call utilities (`/api/v1/*`) |
 | **Access token** | `fh_pat_` | A server or CLI secret **only** — never a browser, never a committed file | Management plane — create/rotate/reveal keys, manage origins, manage projects (`/api/public/v1/*`) |
 
 An `fh_live_` API key is rejected by the management plane (`INVALID_ACCESS_TOKEN_FORMAT`), and an

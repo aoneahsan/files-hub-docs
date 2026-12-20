@@ -4,7 +4,7 @@ title: Change an object's expiry or visibility
 description: PATCH /api/v1/objects/{public_id} changes when a FilesHub object expires, or whether it is public or private, after upload. Requires a write-permission API key of the object's project.
 keywords: [fileshub expiry, PATCH object, extend file expiry, expires_at, expires_in_days, object visibility, make file private]
 last_update:
-  date: 2026-10-30
+  date: 2026-12-20
   author: Ahsan Mahmood
 ---
 
@@ -29,6 +29,7 @@ Send at least one field, and at most one of the two expiry fields:
 | `expires_at` | ISO 8601 date or `null` | A date in the future, or `null` to keep the object until it is deleted. |
 | `expires_in_days` | integer, 1–3650 | Counted from now. |
 | `visibility` | `public` or `private` | A private object answers `401` to a read without a `read` key of its project, from the moment it changes. |
+| `mime_type` | string | Corrects a package stored as ZIP: `application/vnd.android.package-archive`, `application/x-xpinstall` or `application/x-chrome-extension`, and only when the file really is one. Since backend `2026.12.20.2`. |
 
 ```bash title="curl"
 curl -X PATCH https://fileshub.zaions.com/api/v1/objects/01JDKQXXXXXXXXXXXXXXXXXXXXX \

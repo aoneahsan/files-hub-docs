@@ -87,7 +87,7 @@ complaint arrives, until an admin clears the pause.
 | Caller | Credential | Gate |
 |---|---|---|
 | Your product's backend | `fh_live_` key | `can_manage_email_marketing` on the key (off by default). Server-side only: a request with a browser `Origin` is refused. |
-| Your public sign-up form | an origin-restricted `fh_live_` key | the same flag; the only marketing endpoint a browser may call |
+| Your public sign-up form | a [client key](../api/security.md#client-keys) | the only marketing endpoint a browser may call |
 | An agent or CLI | `fh_pat_` token | the token's `can_manage_email_marketing` scope; other projects answer 404 |
 
 Next: the [API reference](api.md) and the [product integration recipe](product-integration.md).

@@ -5,7 +5,7 @@ sidebar_label: Security
 description: How FilesHub protects stored credentials, API keys, files and passwords, which URLs it will fetch for you, the browser security headers, and two-step sign-in for the dashboard.
 keywords: [fileshub security, api key security, ssrf protection, encryption at rest, two-step sign-in, 2fa, security headers]
 last_update:
-  date: 2026-10-24
+  date: 2026-12-20
   author: FilesHub team
 ---
 
@@ -30,8 +30,21 @@ protects them and what that means for a caller. Everything here is live from bac
 
 - An address that sends **30 invalid API keys within a minute is refused for 10 minutes** (`429`). A valid key
   is never counted, so many apps behind one shared address are not slowed.
+### Client keys
+
+Since backend `2026.12.20.2` a key has a kind. A **server key** has the permissions you give it and stays on your backend. A
+**client key** is for a website, app or extension, where anyone can read it. It can upload files, read back its own upload
+attempt, ask whether AI is available, check a Turnstile answer and submit a sign-up form. Every other call answers `403`, so a
+copied client key cannot list, open or delete anything.
+
+For everything else, send the request through your own server, and open private files with
+[signed links](get-object#signed-links). Choose the kind when you create the key, or move a key you have with
+`PATCH /projects/{project}/api-keys/{apiKey}` and `{"kind": "client"}`. Move it only after your app has stopped using it to read.
+
+### What an origin list does
+
 - Origin restriction protects a key **shipped in a browser** from being used by other websites. It does not
-  stop a server that copies the key and sets its own `Origin` header, so a key that can delete or reveal
+  stop a server that copies the key and sets its own `Origin` header, so a key that can read, delete or reveal
   anything belongs on a server, never in a browser bundle.
 - Scopes are closed by default for anything that reveals or destroys: the [password manager](passwords/access-and-scopes.md),
   email marketing, and on the Management plane every vault read, reveal and write, backups, other tokens and

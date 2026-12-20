@@ -11,7 +11,7 @@ last_update:
 # Agent workflow
 
 This is the recipe an AI coding agent (Claude Code, Codex, …) follows to make sure a local project's
-FilesHub API key is correct and properly origin-restricted. It needs one `fh_pat_` access token,
+FilesHub API key is correct and the right [kind](../api/security.md#client-keys). It needs one `fh_pat_` access token,
 provided out-of-band as an environment variable (e.g. `FILESHUB_ACCESS_TOKEN`) — **never** hard-coded.
 
 > The access token is a server/CLI secret. Read it from the environment, never write it into a repo,

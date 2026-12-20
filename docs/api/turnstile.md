@@ -25,7 +25,7 @@ browser  ──token──▶  FilesHub  ──token + secret──▶  Cloudfla
                         └──── verdict ────▶  your app
 ```
 
-Your frontend then carries only the site key and an origin-restricted FilesHub key. **A project with no
+Your frontend then carries only the site key and a FilesHub [client key](security#client-keys). **A project with no
 backend of its own — a static or Firebase-hosted app — can use Turnstile without standing up a worker for
 one form.**
 
@@ -72,7 +72,7 @@ curl -X POST https://fileshub.zaions.com/api/v1/turnstile/verify \
 | `action` | optional | Overrides the vault's `expected_action` for this call |
 
 The key needs the `turnstile` permission and `can_read`. It does **not** need write access — the endpoint
-stores nothing, so an origin-restricted read key is enough to put in your page.
+stores nothing, so a [client key](security#client-keys) is enough to put in your page.
 
 ```json
 {
