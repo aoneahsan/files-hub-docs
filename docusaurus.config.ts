@@ -42,6 +42,15 @@ const config: Config = {
       },
     },
     {
+      tagName: 'link',
+      attributes: {
+        rel: 'alternate',
+        type: 'application/rss+xml',
+        title: 'FilesHub Docs feed',
+        href: `${SITE_URL}/feed.xml`,
+      },
+    },
+    {
       tagName: 'meta',
       attributes: { name: 'application-name', content: 'FilesHub Docs' },
     },
@@ -136,7 +145,8 @@ const config: Config = {
 
   // Local plugin: mirror every docs page as raw Markdown under /raw/** +
   // /raw/manifest.json, for AI coding agents (see plugins/raw-docs.js).
-  plugins: ['./plugins/raw-docs.js'],
+  // feed.js writes /feed.xml and /feed, and checks llms.txt.
+  plugins: ['./plugins/raw-docs.js', './plugins/feed.js'],
 
   presets: [
     [
@@ -155,6 +165,7 @@ const config: Config = {
             '**/__tests__/**',
             'MANUAL-TASKS.md',
             'PACKAGES.md',
+            'search-consoles/**',
           ],
           routeBasePath: '/',
           editUrl: 'https://github.com/aoneahsan/files-hub-docs/edit/main/',
@@ -269,6 +280,7 @@ const config: Config = {
             { label: 'Authentication', to: '/getting-started/authentication' },
             { label: 'API Reference', to: '/api/overview' },
             { label: 'Other apps (for people)', to: '/other-apps' },
+            { label: 'Docs feed', to: '/feed' },
           ],
         },
         {

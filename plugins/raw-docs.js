@@ -37,7 +37,7 @@ function extractMeta(content) {
  * the list has to be repeated here.
  */
 const NEVER_PUBLISH = new Set(['MANUAL-TASKS.md', 'PACKAGES.md']);
-const NEVER_PUBLISH_DIRS = new Set(['tracking']);
+const NEVER_PUBLISH_DIRS = new Set(['tracking', 'search-consoles']);
 
 /** Recursively collect every .md / .mdx file under a directory. */
 function collectDocs(dir, acc = []) {

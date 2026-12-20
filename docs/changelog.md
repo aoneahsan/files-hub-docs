@@ -12,6 +12,11 @@ last_update:
 
 Notable changes to this documentation site, latest first. The FilesHub product's own release notes live with the app at [fileshub.zaions.com](https://fileshub.zaions.com).
 
+## 2026-12-20 — A feed for these docs
+
+- [The docs feed](/feed) lists pages in the order they last changed, and `/feed.xml` is the same list for a feed reader.
+- `llms.txt` links every page with a one-line summary.
+
 ## 2026-12-20 — Refused AI accounts and mailbox tests
 
 - For backend `2026.12.20.1`. `POST /projects/{project}/ai/usage` takes the provider's refusal of a call, and the route and lease
