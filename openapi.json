@@ -13620,6 +13620,21 @@
                         "occurred_at": {
                           "type": "string",
                           "format": "date-time"
+                        },
+                        "provider_status": {
+                          "type": "integer",
+                          "minimum": 100,
+                          "maximum": 599,
+                          "description": "HTTP status, when the provider refused this call. The item then counts no tokens, and FilesHub asks the provider itself."
+                        },
+                        "provider_error_type": {
+                          "type": "string",
+                          "maxLength": 100
+                        },
+                        "provider_error_message": {
+                          "type": "string",
+                          "maxLength": 1000,
+                          "description": "The provider's message, word for word. Anthropic reports an empty balance as a plain 400, so only this tells it apart."
                         }
                       }
                     }
@@ -32388,6 +32403,90 @@
               "application/json": {
                 "schema": {
                   "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/email-marketing/mailboxes/{mailbox}/test": {
+      "post": {
+        "tags": [
+          "Management API"
+        ],
+        "summary": "Send one real test email from a mailbox",
+        "description": "Sends one email to the account owner's own address through the normal path, and answers what the provider said. No recipient can be named. 409 MAILBOX_UNAVAILABLE when the mailbox is off or has used its limit today. Needs can_manage_email_marketing for every project.",
+        "operationId": "publicDeliverabilityControllerTestMailbox",
+        "servers": [
+          {
+            "url": "https://fileshub.zaions.com/api/public/v1"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "mailbox",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "The mailbox id from GET /email-marketing/deliverability."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "accepted": {
+                          "type": "boolean"
+                        },
+                        "log_id": {
+                          "type": "string"
+                        },
+                        "error": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "refused_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }

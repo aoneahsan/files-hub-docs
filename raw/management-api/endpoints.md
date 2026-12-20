@@ -559,7 +559,7 @@ itself, then reports what it spent:
 |---|---|---|
 | `GET /projects/{project}/ai/route?capability=chat` | Management, `can_read_ai_accounts` | `available`, `account`, `api_key`, `max_tier`, `tiers` (model + effort per tier), `credits`, `refresh_after` |
 | `POST /projects/{project}/ai/lease?capability=chat` | Management, `can_read_ai_accounts` | This hour's allowance: `lease` (`id`, `allowance_usd`, `reported_usd`, `remaining_usd`, `expires_at`), `account`, `api_key`, `max_tier`, `tiers` with `price_per_mtok_usd`, `credits`, `refresh_after`. Asking again in the same hour returns the same lease; a refusal is `409` with a typed code |
-| `POST /projects/{project}/ai/usage` | Management, `can_read_ai_accounts` | `202 {recorded}`; batches of up to 100 items. With a lease, each item carries `lease_id` and a unique `idempotency_key` (a retry counts once); an unproven cost is sent as `usage_basis: estimated` and corrected later with `corrects_idempotency_key` |
+| `POST /projects/{project}/ai/usage` | Management, `can_read_ai_accounts` | `202 {recorded}`; batches of up to 100 items. With a lease, each item carries `lease_id` and a unique `idempotency_key` (a retry counts once); an unproven cost is sent as `usage_basis: estimated` and corrected later with `corrects_idempotency_key`. From `2026.12.20.1`, report a refused call too, with `provider_status`, `provider_error_type` and `provider_error_message`: it costs nothing, and FilesHub checks the account and stops routing it |
 | `GET /api/v1/ai/status` | data plane, `X-API-Key` | `available`, `max_tier`, `refresh_after` only. Safe in a browser bundle. From `2026.10.25.1` also `reason` and `credits` (`final_expiry_at`, `expiring_soon`, `economy_reason`; never a balance) |
 
 - **Which account.** Projects assigned to an account reserve it. Other projects borrow it only when *Allow
@@ -568,6 +568,9 @@ itself, then reports what it spent:
   marked `paid` are never routed.
 - **Which tier.** `economy` < `standard` < `enhanced`. Use the highest tier at or below **both** `max_tier` and
   the user's own plan. When the balance is low, `max_tier` drops to `economy`.
+- **When the provider refuses the account.** From `2026.12.20.1` the route and the lease answer `reason: provider_refused` while the
+  provider itself turns the account down, for example for an empty balance. Use your fallback and ask again at `refresh_after`:
+  FilesHub rechecks every hour and the account comes back by itself.
 - **Leases (recommended for new consumers).** Ask for a lease once an hour, price each call with
   `tiers.*.price_per_mtok_usd`, spend at most `lease.remaining_usd` before `lease.expires_at`, and report every call.
 - **When to ask again.** The answer changes at most hourly. Cache it until `refresh_after`, which is also sent

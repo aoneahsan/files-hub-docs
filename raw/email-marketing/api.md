@@ -41,7 +41,7 @@ before a double opt-in form can accept sign-ups.
 | Method | Path | Notes |
 |---|---|---|
 | `GET` | `/email-lists/{list}/contacts` | `?status=&tag=&q=` (prefix search on email and names). Each contact carries `person` and `last_campaign_email_at` (any project) |
-| `POST` | `/email-lists/{list}/contacts` | One contact through the pipeline: 201 created · 200 `{duplicate: true}` · 422 with a `code` (`invalid_syntax`, `no_mx`, `missing_consent`, `suppressed`) |
+| `POST` | `/email-lists/{list}/contacts` | One contact through the pipeline: 201 created · 200 `{duplicate: true}` · 422 with a `code` (`invalid_syntax`, `no_mx`, `missing_consent`, `suppressed`, and from `2026.12.20.1` `blocked`) |
 | `GET` · `PATCH` | `/email-contacts/{contact}` | Names, tags, custom fields, source, reason — never `status` |
 | `POST` | `/email-contacts/{contact}/unsubscribe` | Suppress across the project |
 | `POST` | `/email-contacts/{contact}/resubscribe` | `{reason}` (8+ characters: how the person re-consented). An `unsubscribed` contact becomes `active` and the project suppression is lifted, so the address's other unsubscribed contacts in this project come back too. Refused with 409: `contact_complained`, `contact_bounced`, `contact_erased`, `contact_not_unsubscribed`, `suppression_not_liftable`, and `global_stop` for an account-wide stop |
@@ -64,7 +64,7 @@ curl -X POST https://fileshub.zaions.com/api/v1/email-lists/01J9XK…/imports \
 
 ```json
 { "success": true, "data": { "id": "01J9Y…", "status": "completed", "method": "paste", "total_rows": 3,
-  "accepted": 2, "duplicate": 0, "invalid_syntax": 1, "no_mx": 0, "suppressed": 0, "missing_consent": 0,
+  "accepted": 2, "duplicate": 0, "invalid_syntax": 1, "no_mx": 0, "suppressed": 0, "blocked": 0, "missing_consent": 0,
   "updated_existing": 0, "processed_rows": 3 } }
 ```
 

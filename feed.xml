@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>FilesHub Docs</title>
+    <link>https://fileshub-docs.zaions.com/</link>
+    <atom:link href="https://fileshub-docs.zaions.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>New and changed pages in the FilesHub documentation.</description>
+    <language>en</language>
+    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Changelog</title>
+      <link>https://fileshub-docs.zaions.com/changelog</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/changelog</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Notable changes to the FilesHub documentation site, latest first.</description>
+    </item>
+    <item>
+      <title>Developer accounts</title>
+      <link>https://fileshub-docs.zaions.com/management-api/developer-accounts</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/management-api/developer-accounts</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Store the tokens that publish under your name — npm, Hugging Face, Docker Hub, PyPI, the extension stores, Vercel, Sentry — and the API keys of any outside service, by environment, on one account-level record; read them back over the FilesHub Management API as a ready-to-write .npmrc line or a .env block per environment.</description>
+    </item>
+    <item>
+      <title>Credential checks (&quot;Test Analytics&quot;)</title>
+      <link>https://fileshub-docs.zaions.com/management-api/credential-checks</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/management-api/credential-checks</guid>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Send a real &quot;Test Analytics&quot; event to a project&apos;s Firebase Analytics, GA4, Amplitude and Sentry — or verify the stored credentials read-only — per project and per tool, from the Management API, with an honest verdict for each.</description>
+    </item>
+    <item>
+      <title>Project vault</title>
+      <link>https://fileshub-docs.zaions.com/management-api/project-vault</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/management-api/project-vault</guid>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Store every third-party credential, config file and identifier a project needs — Firebase, Google Cloud, Sentry, OneSignal, Cloudflare, store consoles, signing keys and more — and read, reveal AND write them over the FilesHub Management API with a scoped token, including ready-to-paste .env blocks.</description>
+    </item>
+    <item>
+      <title>Sign-in provider apps</title>
+      <link>https://fileshub-docs.zaions.com/management-api/sign-in-provider-apps</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/management-api/sign-in-provider-apps</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Keep every OAuth and OpenID Connect app you register for a project (Google, Apple, Microsoft, GitHub and 13 more) on that project in FilesHub, with the console account you made it under, and read it back over the Management API.</description>
+    </item>
+    <item>
+      <title>Introduction</title>
+      <link>https://fileshub-docs.zaions.com/intro</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/intro</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
+      <description>FilesHub is a file-storage and developer-utility API — upload a file over HTTP with an X-API-Key header, get a stable public URL, then list, download, or delete it.</description>
+    </item>
+    <item>
+      <title>Management API overview</title>
+      <link>https://fileshub-docs.zaions.com/management-api/overview</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/management-api/overview</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
+      <description>The FilesHub Public Management API lets a trusted server or AI coding agent create projects, mint and rotate per-project API keys, configure origin restrictions, and read a project&apos;s stored credentials using one account-wide access token.</description>
+    </item>
+    <item>
+      <title>Other apps — your FilesHub projects in your own tools</title>
+      <link>https://fileshub-docs.zaions.com/other-apps</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/other-apps</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
+      <description>People who belong to FilesHub projects can connect their own scripts with fh_usr_ access keys, AI assistants over MCP, and servers with signed webhooks. What each door reaches, what it never reaches, and who switches it on.</description>
+    </item>
+    <item>
+      <title>Access keys (fh_usr_)</title>
+      <link>https://fileshub-docs.zaions.com/other-apps/access-keys</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/other-apps/access-keys</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Make an fh_usr_ access key for a script or server of yours, scoped to the projects and actions it needs. How long keys last, when FilesHub shows one again, rotating with a 24-hour overlap, and revoking.</description>
+    </item>
+    <item>
+      <title>The person API (/api/account/v1)</title>
+      <link>https://fileshub-docs.zaions.com/other-apps/api</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/other-apps/api</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Every call of the FilesHub person API with curl examples — your account, projects, file metadata, 5-minute download links, deletes that wait for your yes, usage and limits, the email log without bodies, and your webhooks. One envelope, cursor pages, an OpenAPI 3.1 file.</description>
+    </item>
+    <item>
+      <title>Connect an AI assistant (MCP at /mcp/account)</title>
+      <link>https://fileshub-docs.zaions.com/other-apps/assistants</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/other-apps/assistants</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Add FilesHub to Claude, ChatGPT, Claude Code or Cursor with one address, https://fileshub.zaions.com/mcp/account. You approve each assistant on FilesHub, pick its projects and what it may do, and every delete it asks for waits for your yes.</description>
+    </item>
+    <item>
+      <title>Two-step sign-in for people</title>
+      <link>https://fileshub-docs.zaions.com/other-apps/two-step-sign-in</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/other-apps/two-step-sign-in</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Turn on two-step sign-in on FilesHub with an authenticator app and ten recovery codes. Remembered browsers, what a recovery code can and cannot do, moving to a new phone, signing out everywhere else, and a support reset.</description>
+    </item>
+    <item>
+      <title>Webhooks — events, signatures and retries</title>
+      <link>https://fileshub-docs.zaions.com/other-apps/webhooks</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/other-apps/webhooks</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
+      <description>FilesHub sends your server a signed POST when a file is uploaded or deleted, an email is sent or fails, or a service passes 80% of its limit. Sample payloads for every event, Standard Webhooks verification in Node and PHP, retries, pausing and the addresses FilesHub refuses.</description>
+    </item>
+    <item>
+      <title>Agent workflow — auto-configure a project&apos;s API key</title>
+      <link>https://fileshub-docs.zaions.com/management-api/agent-workflow</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/management-api/agent-workflow</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Step-by-step recipe for an AI coding agent to map a local project to its FilesHub project and enforce origin restrictions on its API key using the Management API, checking global origins before adding duplicates.</description>
+    </item>
+    <item>
+      <title>Management API endpoints</title>
+      <link>https://fileshub-docs.zaions.com/management-api/endpoints</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/management-api/endpoints</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Full endpoint reference for the FilesHub Public Management API — access tokens, projects, API keys (create, rotate, reveal), origins, global origins, and reverse key lookup, with request and response examples.</description>
+    </item>
+    <item>
+      <title>Payment accounts</title>
+      <link>https://fileshub-docs.zaions.com/management-api/payment-accounts</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/management-api/payment-accounts</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Keep the API keys, webhook secrets and login details of your payment-provider accounts (Stripe, PayPal, Polar.sh, Creem, Lemon Squeezy, Paddle and more) on one record, and read them back over the FilesHub Management API.</description>
+    </item>
+    <item>
+      <title>Social accounts</title>
+      <link>https://fileshub-docs.zaions.com/management-api/social-accounts</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/management-api/social-accounts</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Record which email holds which social media account (LinkedIn profiles and company pages, X, Instagram, Facebook, YouTube and more) and which project each account belongs to, over the FilesHub Management API.</description>
+    </item>
+    <item>
+      <title>Password manager — access and scopes</title>
+      <link>https://fileshub-docs.zaions.com/api/passwords/access-and-scopes</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/passwords/access-and-scopes</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>How FilesHub decides which passwords an API key can reach — own and admin password scopes, every-project reach, the five abilities — and how to grant them in the dashboard or over the Management API with can_manage_passwords.</description>
+    </item>
+    <item>
+      <title>Licensing — white-label licences, buyouts and verification</title>
+      <link>https://fileshub-docs.zaions.com/api/licensing</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/licensing</guid>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
+      <description>The public licensing API behind every product&apos;s white-label pages — catalogue, quote, the bank-transfer pay page, renewals, requests, and licence verification by key or by domain.</description>
+    </item>
+    <item>
+      <title>Amplitude accounts</title>
+      <link>https://fileshub-docs.zaions.com/management-api/amplitude-accounts</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/management-api/amplitude-accounts</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Record which Amplitude account holds which project, how many projects each account may hold, which FilesHub project each Amplitude project measures, and its API key, over the FilesHub Management API.</description>
+    </item>
+    <item>
+      <title>Change an object&apos;s expiry or visibility</title>
+      <link>https://fileshub-docs.zaions.com/api/update-object</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/update-object</guid>
+      <pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
+      <description>PATCH /api/v1/objects/{public_id} changes when a FilesHub object expires, or whether it is public or private, after upload. Requires a write-permission API key of the object&apos;s project.</description>
+    </item>
+    <item>
+      <title>Security — how FilesHub protects your keys, files and passwords</title>
+      <link>https://fileshub-docs.zaions.com/api/security</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/security</guid>
+      <pubDate>Sat, 24 Oct 2026 00:00:00 GMT</pubDate>
+      <description>How FilesHub protects stored credentials, API keys, files and passwords, which URLs it will fetch for you, the browser security headers, and two-step sign-in for the dashboard.</description>
+    </item>
+    <item>
+      <title>Billing — buy a plan by card, and support FilesHub</title>
+      <link>https://fileshub-docs.zaions.com/api/billing</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/billing</guid>
+      <pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Buy a FilesHub service plan by card through Polar with POST /api/v1/billing/checkout, how the plan switches on, renews, cancels and ends, and how to support FilesHub once or monthly.</description>
+    </item>
+    <item>
+      <title>Errors &amp; limits</title>
+      <link>https://fileshub-docs.zaions.com/api/errors-and-limits</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/errors-and-limits</guid>
+      <pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate>
+      <description>FilesHub returns a consistent JSON error envelope with an HTTP status code, and applies per-key rate limits and an upload size cap. This page lists every status code and limit.</description>
+    </item>
+    <item>
+      <title>Password manager — overview</title>
+      <link>https://fileshub-docs.zaions.com/api/passwords</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/passwords</guid>
+      <pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate>
+      <description>The FilesHub password manager stores logins per project — websites, usernames, encrypted passwords, verification codes, notes and tags — and lets API keys with an own or admin password scope create, read, reveal and manage them.</description>
+    </item>
+    <item>
+      <title>Password manager — using the dashboard</title>
+      <link>https://fileshub-docs.zaions.com/api/passwords/dashboard</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/passwords/dashboard</guid>
+      <pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Manage FilesHub passwords by hand in the admin dashboard — add a login with a suggested strong password, see the password and current verification code, edit, delete and restore.</description>
+    </item>
+    <item>
+      <title>Password manager — endpoint reference</title>
+      <link>https://fileshub-docs.zaions.com/api/passwords/endpoints</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/passwords/endpoints</guid>
+      <pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Every /api/v1/passwords endpoint — list, create, get, update, delete, restore, reveal and generate — with parameters, the ability each needs, request and response examples, and every error.</description>
+    </item>
+    <item>
+      <title>Password manager — quick start</title>
+      <link>https://fileshub-docs.zaions.com/api/passwords/quick-start</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/passwords/quick-start</guid>
+      <pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Give a FilesHub API key a password scope, then create, find, reveal, change and delete a password over the API, with curl and JavaScript examples.</description>
+    </item>
+    <item>
+      <title>Email marketing API</title>
+      <link>https://fileshub-docs.zaions.com/email-marketing/api</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/email-marketing/api</guid>
+      <pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Endpoints for FilesHub email marketing — lists, contacts, paste and CSV imports, suppressions, sequences, enrollment, test sends, product events and the public subscribe form — on the data plane and the management plane.</description>
+    </item>
+    <item>
+      <title>Management API authentication</title>
+      <link>https://fileshub-docs.zaions.com/management-api/authentication</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/management-api/authentication</guid>
+      <pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Authenticate the FilesHub Management API with an fh_pat_ access token via the Authorization Bearer header, and understand token scope, expiry, and revocation.</description>
+    </item>
+    <item>
+      <title>OpenAPI spec (for AI agents &amp; codegen)</title>
+      <link>https://fileshub-docs.zaions.com/api/openapi</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/openapi</guid>
+      <pubDate>Thu, 22 Oct 2026 00:00:00 GMT</pubDate>
+      <description>FilesHub ships a machine-readable OpenAPI 3.1 spec at /openapi.json covering every API route — feed it to Claude Code, Codex, or an OpenAPI generator to integrate without guesswork.</description>
+    </item>
+    <item>
+      <title>Contact cleaning</title>
+      <link>https://fileshub-docs.zaions.com/email-marketing/contact-cleaning</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/email-marketing/contact-cleaning</guid>
+      <pubDate>Thu, 22 Oct 2026 00:00:00 GMT</pubDate>
+      <description>How FilesHub checks every address in the shared contact pool before a campaign mails it — address rules, DNS, an AI review of company domains, bounce history and a mailbox check with the recipient&apos;s own server — and how a project paused for bounces resumes by itself.</description>
+    </item>
+    <item>
+      <title>Mailbox warm-up and deliverability</title>
+      <link>https://fileshub-docs.zaions.com/email-marketing/deliverability</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/email-marketing/deliverability</guid>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 GMT</pubDate>
+      <description>How FilesHub warms up every sending mailbox with persona conversations, measures real replies, tunes each mailbox&apos;s daily limit every night, and exposes the numbers and controls on the Management API.</description>
+    </item>
+    <item>
+      <title>Contact batches</title>
+      <link>https://fileshub-docs.zaions.com/email-marketing/batches</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/email-marketing/batches</guid>
+      <pubDate>Mon, 05 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Each imported CSV becomes one numbered batch in the shared people pool. A batch is given to one product&apos;s campaign at a time, never to the same product twice, and every use is recorded with its results.</description>
+    </item>
+    <item>
+      <title>The gap between campaigns</title>
+      <link>https://fileshub-docs.zaions.com/email-marketing/cross-campaign-gap</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/email-marketing/cross-campaign-gap</guid>
+      <pubDate>Sun, 04 Oct 2026 00:00:00 GMT</pubDate>
+      <description>A person who received a campaign email gets no email from a different campaign for 20 days. Follow-ups of a campaign already running for that person keep their own timing.</description>
+    </item>
+    <item>
+      <title>The shared people pool</title>
+      <link>https://fileshub-docs.zaions.com/email-marketing/people-pool</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/email-marketing/people-pool</guid>
+      <pubDate>Sun, 04 Oct 2026 00:00:00 GMT</pubDate>
+      <description>One pool of people for the whole FilesHub account — a contact imported once can join a list of any project without a second upload, with one history per person across products.</description>
+    </item>
+    <item>
+      <title>Send log and campaign report</title>
+      <link>https://fileshub-docs.zaions.com/email-marketing/send-log</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/email-marketing/send-log</guid>
+      <pubDate>Sun, 04 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Which email went to whom, from which campaign, step and mailbox, and what happened after — plus the stored campaign report with the waiting queue and a forecast date.</description>
+    </item>
+    <item>
+      <title>Email marketing overview</title>
+      <link>https://fileshub-docs.zaions.com/email-marketing/overview</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/email-marketing/overview</guid>
+      <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
+      <description>FilesHub email marketing keeps per-project contact lists, imports contacts by CSV, paste or one at a time, and sends drip sequences that branch on clicks and product events — with consent, suppression and one-click unsubscribe built in.</description>
+    </item>
+    <item>
+      <title>Connect your product to email marketing</title>
+      <link>https://fileshub-docs.zaions.com/email-marketing/product-integration</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/email-marketing/product-integration</guid>
+      <pubDate>Tue, 29 Sep 2026 00:00:00 GMT</pubDate>
+      <description>The recipe every product follows to connect FilesHub email marketing — carry the ?c= contact token through sign-up, report signed_up and activated events from the server, and add a double opt-in form.</description>
+    </item>
+    <item>
+      <title>Google OAuth clients and keep-alive</title>
+      <link>https://fileshub-docs.zaions.com/management-api/google-oauth-keepalive</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/management-api/google-oauth-keepalive</guid>
+      <pubDate>Fri, 11 Sep 2026 00:00:00 GMT</pubDate>
+      <description>Import every Google OAuth client a project owns from Firebase, google-services.json and Supabase, and keep each one in use daily so Google never deletes it as unused.</description>
+    </item>
+    <item>
+      <title>Supabase project vault</title>
+      <link>https://fileshub-docs.zaions.com/management-api/supabase-projects</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/management-api/supabase-projects</guid>
+      <pubDate>Fri, 11 Sep 2026 00:00:00 GMT</pubDate>
+      <description>Read and reveal a Supabase project&apos;s full credential set — API keys, JWT secret, Postgres connection details, and S3 keys — over the FilesHub Management API, plus ready-to-paste React, Node and Laravel .env blocks.</description>
+    </item>
+    <item>
+      <title>API key restrictions (ship a key in a frontend)</title>
+      <link>https://fileshub-docs.zaions.com/getting-started/api-key-restrictions</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/getting-started/api-key-restrictions</guid>
+      <pubDate>Thu, 10 Sep 2026 00:00:00 GMT</pubDate>
+      <description>Restrict a FilesHub API key to your own web origins, browser-extension ids, Android package + signing certificate, or iOS bundle id — so you can embed the key in a React/mobile/extension app without a proxy backend.</description>
+    </item>
+    <item>
+      <title>Debug keystores</title>
+      <link>https://fileshub-docs.zaions.com/management-api/debug-keystores</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/management-api/debug-keystores</guid>
+      <pubDate>Tue, 01 Sep 2026 00:00:00 GMT</pubDate>
+      <description>Every build machine&apos;s Android debug signing key on one account-level record — SHA-1 and SHA-256 fingerprints readable without a reveal, the keystore file itself backed up, and a derived block on every project&apos;s vault payload.</description>
+    </item>
+    <item>
+      <title>Verify a Turnstile token</title>
+      <link>https://fileshub-docs.zaions.com/api/turnstile</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/turnstile</guid>
+      <pubDate>Mon, 24 Aug 2026 00:00:00 GMT</pubDate>
+      <description>POST /api/v1/turnstile/verify checks a Cloudflare Turnstile token using the secret key stored in your project&apos;s vault, so the secret never has to reach your frontend or a Cloudflare Worker.</description>
+    </item>
+    <item>
+      <title>Pagination</title>
+      <link>https://fileshub-docs.zaions.com/api/pagination</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/pagination</guid>
+      <pubDate>Tue, 04 Aug 2026 00:00:00 GMT</pubDate>
+      <description>Every FilesHub list endpoint is paginated the same way — 20 rows by default, 50 maximum — and every response states its page, its total, how much remains, and the exact call to make next.</description>
+    </item>
+    <item>
+      <title>Supabase account tokens</title>
+      <link>https://fileshub-docs.zaions.com/management-api/supabase-accounts</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/management-api/supabase-accounts</guid>
+      <pubDate>Sat, 01 Aug 2026 00:00:00 GMT</pubDate>
+      <description>Read a Supabase account&apos;s personal access token (sbp_…) over the FilesHub Management API, behind its own can_read_supabase_tokens scope, plus the SUPABASE_ACCESS_TOKEN env line the Supabase CLI reads.</description>
+    </item>
+    <item>
+      <title>Recurring email schedules</title>
+      <link>https://fileshub-docs.zaions.com/api/email-schedules</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/email-schedules</guid>
+      <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
+      <description>Define cron-based recurring emails in FilesHub — create, list, update, pause, delete, and run-now — each sending to up to 50 recipients per run from a template or raw content.</description>
+    </item>
+    <item>
+      <title>Email templates</title>
+      <link>https://fileshub-docs.zaions.com/api/email-templates</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/email-templates</guid>
+      <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
+      <description>Manage reusable email templates in FilesHub — list them, and create, update, or delete them over the API — then send with template + variables.</description>
+    </item>
+    <item>
+      <title>Send an email</title>
+      <link>https://fileshub-docs.zaions.com/api/emails-send</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/emails-send</guid>
+      <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
+      <description>POST /api/v1/emails/send sends transactional email through FilesHub — raw HTML/text or a saved template, from one of three verified domains, queued by default with a job to poll.</description>
+    </item>
+    <item>
+      <title>Job status</title>
+      <link>https://fileshub-docs.zaions.com/api/jobs</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/jobs</guid>
+      <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
+      <description>Poll GET /api/v1/jobs/{job_id} to track a queued FilesHub operation (like a queued email send) through queued → completed or failed, with attempts and result.</description>
+    </item>
+  </channel>
+</rss>
