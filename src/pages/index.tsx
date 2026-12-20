@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
-import CodeBlock from '@theme/CodeBlock';
 import Heading from '@theme/Heading';
 import Layout from '@theme/Layout';
 
@@ -69,6 +68,16 @@ function LinkList({ links }: { readonly links: readonly HomeLink[] }): ReactNode
   );
 }
 
+/** A short code sample without the highlighter, which would be the heaviest script on this page. */
+function Sample({ title, code }: { readonly title: string; readonly code: string }): ReactNode {
+  return (
+    <figure className={styles.sample}>
+      <figcaption>{title}</figcaption>
+      <pre tabIndex={0}><code>{code}</code></pre>
+    </figure>
+  );
+}
+
 /** The docs front page: what FilesHub is, the first file, where to read next, and the first questions. */
 export default function Home(): ReactNode {
   return (
@@ -97,8 +106,8 @@ export default function Home(): ReactNode {
               <p className={styles.updated}>Updated <time dateTime={HOME_UPDATED}>{day.format(new Date(HOME_UPDATED))}</time></p>
             </div>
             <div className={styles.exchange}>
-              <CodeBlock language="bash" title="You send">{UPLOAD}</CodeBlock>
-              <CodeBlock language="json" title="You get back (201)">{ANSWER}</CodeBlock>
+              <Sample title="You send" code={UPLOAD} />
+              <Sample title="You get back (201)" code={ANSWER} />
             </div>
           </div>
         </header>
