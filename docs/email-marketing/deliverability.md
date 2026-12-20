@@ -88,6 +88,7 @@ mailboxes serve every product; otherwise they answer 403. An unknown id answers 
 |---|---|
 | `GET /email-marketing/deliverability` | Every mailbox: settings, warm-up state, persona, and `last_7_days` / `last_30_days` numbers. Also capacity, the policy with defaults and bounds, the last 30 tuning events, the last review and, since `2026.10.21.1`, `notices` (the last 10 notices sent to the owner, with status and error). `?dns=1` adds SPF, DKIM and DMARC per domain. |
 | `PATCH /email-marketing/mailboxes/{id}` | Change `daily_limit`, `warmup_enabled`, `warmup_max` (1–100 or null), `marketing_paused_until` (within 30 days, or null) or `is_active`. `reason` is required and stored with each change. A marketing or outreach limit must sit inside the policy's floor and ceiling. |
+| `POST /email-marketing/mailboxes/{id}/test` | From `2026.12.20.1`: send one real email from this mailbox to the account owner, and read the provider's own answer: `accepted`, `error`, `refused_at`. |
 | `GET /email-marketing/deliverability/policy` | The rules in force, the defaults and each rule's bounds. |
 | `PUT /email-marketing/deliverability/policy` | `{"rules": {…}, "notes": "…"}` — change some or all rules. One bad rule refuses the whole request (`INVALID_RULES`, each problem in `error.details.rules`). The version goes up by one. |
 | `POST /email-marketing/deliverability/reviews` | `{"summary": "…", "model": "…", "changes_applied": […]}` records a review → 201 with `next_review_due`. |

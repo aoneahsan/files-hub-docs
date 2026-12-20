@@ -4,13 +4,21 @@ title: Changelog
 description: Notable changes to the FilesHub documentation site, latest first.
 keywords: [fileshub changelog, docs changelog, release notes]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-20
   author: Ahsan Mahmood
 ---
 
 # Changelog
 
 Notable changes to this documentation site, latest first. The FilesHub product's own release notes live with the app at [fileshub.zaions.com](https://fileshub.zaions.com).
+
+## 2026-12-20 — Refused AI accounts and mailbox tests
+
+- For backend `2026.12.20.1`. `POST /projects/{project}/ai/usage` takes the provider's refusal of a call, and the route and lease
+  answer `provider_refused` while the provider turns an account down: [AI endpoints](management-api/endpoints).
+- `POST /email-marketing/mailboxes/{id}/test` sends one real email from a mailbox and answers what the provider said:
+  [Deliverability](email-marketing/deliverability).
+- An import's counters gain `blocked`: addresses on the blocked list, which no import adds again.
 
 ## 2026-12-01 — Keys by environment on developer accounts
 
