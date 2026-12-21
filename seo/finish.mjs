@@ -6,7 +6,7 @@
  *
  * It only adds. A tag, JSON-LD type or file the build already makes is left as it is, except that the app node
  * takes its description and missing fields from the facts file. Visible words are never added here: they belong
- * in the product's own pages. The same file in every Zaions site, version 1.1.1.
+ * in the product's own pages. The same file in every Zaions site, version 1.1.2.
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -61,6 +61,8 @@ for (const name of readdirSync(folder, { recursive: true }).filter((f) => f.ends
   pages.push({ name, html, canonical, path, heading: words((html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) ?? ['', ''])[1]) });
 }
 const byPath = new Map(pages.map((p) => [p.path, p]));
+/** The public home: `/`, or the page the facts name (`pages.home`, e.g. AchatAI's `/about`). 1.1.2 */
+const homePath = (facts.pages?.home ?? '/').replace(/\/$/, '') || '/';
 
 /** Completes the app node and Product images inside an existing JSON-LD value. */
 function complete(node, page) {
@@ -74,7 +76,7 @@ function complete(node, page) {
     if (!node.dateModified || node.dateModified < modified) node.dateModified = modified;
     if (!node.author) node.author = author;
   }
-  if (page.path === '/' && kind === 'product' && types.some((t) => APP.includes(t)) && (node.name === facts.name || facts.alternateNames?.includes(node.name))) {
+  if (page.path === homePath && kind === 'product' && types.some((t) => APP.includes(t)) && (node.name === facts.name || facts.alternateNames?.includes(node.name))) {
     node.name = facts.name;
     node.description = facts.definition;
     const known = {
@@ -191,7 +193,7 @@ function markdown(page) {
   return unescape(text.replace(/<(?!!)[^>]+>/g, ' ')).replace(/[ \t\u200b]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 const prefix = new Set((site.locales ?? facts.locales ?? ['en']).slice(1).map((l) => l.toLowerCase()));
-const own = pages.filter((p) => !prefix.has(p.path.split('/')[1]?.toLowerCase())).sort((a, b) => Number(b.path === '/') - Number(a.path === '/') || a.path.localeCompare(b.path));
+const own = pages.filter((p) => !prefix.has(p.path.split('/')[1]?.toLowerCase())).sort((a, b) => Number(b.path === homePath) - Number(a.path === homePath) || a.path.localeCompare(b.path));
 const pagesText = (list) => list.map((p) => `# ${p.heading}\n\nSource: ${p.canonical}\n\n${markdown(p)}`).join('\n\n---\n\n').slice(0, 900000);
 const readable = own.filter((p) => !/^\/(tags|search|sitemap|feed)/.test(p.path));
 const full = join(folder, 'llms-full.txt');
