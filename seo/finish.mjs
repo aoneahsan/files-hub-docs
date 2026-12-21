@@ -28,7 +28,8 @@ const APP = ['SoftwareApplication', 'WebApplication', 'MobileApplication', 'Vide
 
 const escape = (text) => String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const unescape = (text) => text.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&quot;/g, '"').replace(/&#x27;|&apos;/g, "'").replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-const words = (html) => unescape(html.replace(/<[^>]+>/g, ' ')).replace(/[\u200b\ufeff]/g, '').replace(/[^\S\u00a0\u2009\u202f]+/g, ' ').trim(); // typographic spaces kept (1.1.3)
+const INLINE = /<\/?(?:a|abbr|b|bdi|bdo|cite|code|data|dfn|em|i|kbd|mark|q|s|samp|small|span|strong|sub|sup|time|u|var)\b[^>]*>/gi;
+const words = (html) => unescape(html.replace(INLINE, '').replace(/<[^>]+>/g, ' ')).replace(/[\u200b\ufeff]/g, '').replace(/[^\S\u00a0\u2009\u202f]+/g, ' ').trim(); // typographic spaces kept (1.1.3)
 const script = (node) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...node }).replace(/</g, '\\u003c')}</script>`;
 
 /** Date a docs page was first committed, read from the route list Docusaurus leaves behind. */
