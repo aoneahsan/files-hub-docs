@@ -62,7 +62,7 @@ for (const name of readdirSync(folder, { recursive: true }).filter((f) => f.ends
 }
 const byPath = new Map(pages.map((p) => [p.path, p]));
 /** The public home: `/`, or the page the facts name (`pages.home`, e.g. AchatAI's `/about`). 1.1.2 */
-const homePath = (facts.pages?.home ?? '/').replace(/\/$/, '') || '/';
+const homePath = kind === 'product' ? (facts.pages?.home ?? '/').replace(/\/$/, '') || '/' : '/';
 
 /** Completes the app node and Product images inside an existing JSON-LD value. */
 function complete(node, page) {
