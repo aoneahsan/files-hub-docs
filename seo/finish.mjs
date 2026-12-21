@@ -6,7 +6,7 @@
  *
  * It only adds. A tag, JSON-LD type or file the build already makes is left as it is, except that the app node
  * takes its description and missing fields from the facts file. Visible words are never added here: they belong
- * in the product's own pages. The same file in every Zaions site, version 1.1.0.
+ * in the product's own pages. The same file in every Zaions site, version 1.1.1.
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -100,8 +100,17 @@ const FAQ_HEADING = /^(faq|frequently asked questions|questions)\b|questions peo
 /** Questions and answers a visible questions section already shows, word for word; null when there are none. */
 function questions(html) {
   const flat = html.replace(/<a\b[^>]*hash-link[^>]*>[\s\S]*?<\/a>/gi, '').replace(/<(script|style|svg|nav|footer)\b[\s\S]*?<\/\1>/gi, '');
-  const open = [...flat.matchAll(/<h([1-4])\b[^>]*>([\s\S]*?)<\/h\1>/gi)].find((m) => FAQ_HEADING.test(words(m[2])));
-  if (!open) return null;
+  /* Every heading that reads like a questions section is tried in order; the first that holds questions wins. A page can
+     open a section called "Questions worth asking back." that holds none before its real "Questions." (1.1.1). */
+  for (const open of [...flat.matchAll(/<h([1-4])\b[^>]*>([\s\S]*?)<\/h\1>/gi)].filter((m) => FAQ_HEADING.test(words(m[2])))) {
+    const found = sectionQuestions(flat, open);
+    if (found.length) return { '@type': 'FAQPage', mainEntity: found.map((q) => ({ '@type': 'Question', name: q.name, acceptedAnswer: { '@type': 'Answer', text: q.text } })) };
+  }
+  return null;
+}
+
+/** The questions and answers under one heading, up to the next heading of its level or higher. */
+function sectionQuestions(flat, open) {
   const level = Number(open[1]);
   const rest = flat.slice(open.index + open[0].length);
   const stop = level === 1 ? -1 : rest.search(new RegExp(`<h[1-${level}]\\b|</main>|</article>`, 'i'));
@@ -111,8 +120,7 @@ function questions(html) {
     ...[...section.matchAll(/<h[2-5]\b[^>]*>([\s\S]*?)<\/h[2-5]>([\s\S]*?)(?=<h[1-5]\b|$)/gi)],
     ...[...section.matchAll(/<(?:p|dt)\b[^>]*>\s*(?:<strong>)?([^<]*\?)(?:<\/strong>)?\s*(?:<\/p>|<\/dt>|<br\s*\/?>)([\s\S]*?)(?=<(?:p|dt)\b[^>]*>\s*(?:<strong>)?[^<]*\?|$)/gi)],
   ].map((m) => ({ name: words(m[1]), text: words(m[2]).replace(/\s+([,.?!;:)])/g, '$1') })).filter((q) => q.name.endsWith('?') && q.text);
-  const unique = found.filter((q, i) => found.findIndex((o) => o.name === q.name) === i);
-  return unique.length ? { '@type': 'FAQPage', mainEntity: unique.map((q) => ({ '@type': 'Question', name: q.name, acceptedAnswer: { '@type': 'Answer', text: q.text } })) } : null;
+  return found.filter((q, i) => found.findIndex((o) => o.name === q.name) === i);
 }
 
 const count = { pages: 0, files: 0 };
