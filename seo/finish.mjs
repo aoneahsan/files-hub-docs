@@ -6,7 +6,7 @@
  *
  * It only adds. A tag, JSON-LD type or file the build already makes is left as it is, except that the app node
  * takes its description and missing fields from the facts file. Visible words are never added here: they belong
- * in the product's own pages. The same file in every Zaions site, version 1.1.2.
+ * in the product's own pages. The same file in every Zaions site, version 1.1.3.
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -121,7 +121,7 @@ function sectionQuestions(flat, open) {
     ...[...section.matchAll(/<summary\b[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/gi)],
     ...[...section.matchAll(/<h[2-5]\b[^>]*>([\s\S]*?)<\/h[2-5]>([\s\S]*?)(?=<h[1-5]\b|$)/gi)],
     ...[...section.matchAll(/<(?:p|dt)\b[^>]*>\s*(?:<strong>)?([^<]*\?)(?:<\/strong>)?\s*(?:<\/p>|<\/dt>|<br\s*\/?>)([\s\S]*?)(?=<(?:p|dt)\b[^>]*>\s*(?:<strong>)?[^<]*\?|$)/gi)],
-  ].map((m) => ({ name: words(m[1]), text: words(m[2]).replace(/\s+([,.?!;:)])/g, '$1') })).filter((q) => q.name.endsWith('?') && q.text);
+  ].map((m) => ({ name: words(m[1]), text: words(m[2]).replace(/[ \t\r\n]+([,.?!;:)])/g, '$1') })).filter((q) => q.name.endsWith('?') && q.text);
   return found.filter((q, i) => found.findIndex((o) => o.name === q.name) === i);
 }
 
