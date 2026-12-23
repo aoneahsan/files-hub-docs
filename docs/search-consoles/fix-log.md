@@ -2,6 +2,12 @@
 
 Newest first. Not published: excluded in `docusaurus.config.ts` and `plugins/raw-docs.js`.
 
+## Lighter first load · 2026-12-23
+
+Status: pending deploy.
+
+SEO-33 and SEO-34, the speed checks. The home page's start-up script goes from 503,125 to 398,961 bytes: React sits in its own file, the code highlighter loads with the first code block, and links on screen are fetched one at a time. Long pages lay out their lower blocks as they come near, and a section link lays out the whole page first so it lands on its heading. Text links are underlined and the light code colours reach 4.5:1.
+
 ## Search and answer-engine pass · 2026-12-20
 
 Before: 16 search checks and 5 answer-engine checks open on the build. After: none open on the build; the live result is below.

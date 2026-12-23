@@ -5,6 +5,9 @@ import FACTS from './seo/project.seo.json';
 import { APPS_LASTMOD, OTHER_PLATFORMS } from './src/data/platforms';
 import { ECOSYSTEM_CHECKED } from './src/data/ecosystem';
 import { HOME_UPDATED } from './src/data/home';
+import noGlobalHighlighter from './plugins/no-global-highlighter';
+import reactApart from './plugins/react-apart';
+import {lightCode} from './plugins/light-code';
 
 // ---------------------------------------------------------------------------
 // FilesHub — Documentation site config
@@ -120,7 +123,10 @@ const config: Config = {
   // Local plugin: mirror every docs page as raw Markdown under /raw/** +
   // /raw/manifest.json, for AI coding agents (see plugins/raw-docs.js).
   // feed.js writes /feed.xml and /feed, and checks llms.txt.
+  clientModules: ['./src/clientModules/quietPrefetch.ts', './src/clientModules/wholePageForLinks.ts'],
   plugins: [
+    reactApart,
+    noGlobalHighlighter,
     './plugins/raw-docs.js',
     './plugins/feed.js',
     // The tag pages repeated the sidebar. Their addresses were in the sitemap, so each leads to the section it listed.
@@ -309,7 +315,7 @@ const config: Config = {
       copyright: `Copyright © ${new Date().getFullYear()} Ahsan Mahmood. FilesHub is developed with love by the Zaions team. These docs are MIT-licensed.`,
     },
     prism: {
-      theme: prismThemes.github,
+      theme: lightCode,
       darkTheme: prismThemes.dracula,
       additionalLanguages: ['bash', 'json', 'typescript', 'php', 'dart', 'yaml', 'diff'],
     },
