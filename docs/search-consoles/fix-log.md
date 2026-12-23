@@ -44,3 +44,17 @@ Status: live since 2026-12-20, commit `07cb467`, gh-pages `afa80d2c`. Rendered a
 Also: the build now stops if a browser script carries a folder path from the building machine.
 
 **Retest:** `curl -sI https://fileshub-docs.zaions.com/feed.xml` · `curl -s https://fileshub-docs.zaions.com/llms.txt | grep -c '](https'`
+
+### 2026-12-23 · seo-submit · docs
+
+- IndexNow: 71 new or changed addresses in groups of 100, 200
+- Google sitemap: sc-domain:zaions.com, 204
+- Bing API: not sent, no key (IndexNow covers Bing)
+- Yandex API: not sent, no token (IndexNow covers Yandex)
+
+### 2026-12-23 · seo-submit · docs
+
+- IndexNow: nothing new or changed since the last submission
+- Google sitemap: sc-domain:fileshub-docs.zaions.com, 204
+- Bing API: not sent, no key (IndexNow covers Bing)
+- Yandex API: not sent, no token (IndexNow covers Yandex)
