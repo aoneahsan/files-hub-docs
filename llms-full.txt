@@ -1124,7 +1124,7 @@ const { data } = await res.json();
 
 Poll status_url — see Job status — until the job is completed or failed .
 
-### 201 Created — synchronous ( queue: false ) or scheduled
+### 201 Created — synchronous (queue: false) or scheduled
 
 Same shape; status is the delivered status (e.g. sent ) and sent_at is set. For a scheduled_at send, status_url points at the email log and scheduled_at is echoed back.
 
@@ -3032,7 +3032,7 @@ stores nothing, so a client key is enough to put in your page.
 }
 ```
 
-## 🔴 A failed challenge is 200 , not an error
+## 🔴 A failed challenge is 200, not an error
 
 This is the part to get right in your integration.
 
@@ -9884,7 +9884,7 @@ when the URL has no inferable project ref (a self-hosted or custom-domain projec
 from the URL's host , so it is present for those too and is null only when the URL has no parseable
 host.
 
-### Two switches, not one ( 2026.08.23.1 )
+### Two switches, not one (2026.08.23.1)
 
 is_active and keepalive.enabled answer different questions, and reading them as one thing is the mistake
 this section exists to prevent.
@@ -9898,7 +9898,7 @@ FilesHub never touches its data. 🔴 A keepalive.last_status that never moves i
 project when enabled is false — it is a project deliberately left alone, and a skip writes no run row
 rather than recording a failure. Filter with ?keepalive=false to list them.
 
-### A client's database is never kept alive ( 2026.09.11.3 )
+### A client's database is never kept alive (2026.09.11.3)
 
 keepalive.client_project reports whether the registration is a client's database. It is true when the
 registration is flagged as one itself (a checkbox on the Supabase project in the FilesHub admin panel), or
@@ -9910,7 +9910,7 @@ it.
 ?keepalive= filters on enabled alone, so a client database whose switch is on still appears under
 ?keepalive=true . Read client_project before concluding that FilesHub writes to a database.
 
-### JWT signing keys ( 2026.08.23.1 )
+### JWT signing keys (2026.08.23.1)
 
 Supabase has replaced the single shared jwt_secret with per-project
 asymmetric signing keys . config.jwt records which key
