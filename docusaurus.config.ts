@@ -17,6 +17,14 @@ import {lightCode} from './plugins/light-code';
 
 const SITE_URL = 'https://fileshub-docs.zaions.com';
 
+// Page counting. The ID comes from a git-ignored `.env` (see `.env.example`); without one nothing is counted.
+try {
+  process.loadEnvFile('.env');
+} catch {
+  // no .env: the site builds without page counting
+}
+const gaMeasurementId = process.env.GA_MEASUREMENT_ID?.trim() ?? '';
+
 const config: Config = {
   title: 'FilesHub Docs',
   tagline: 'File storage + utility API for every app, priced per service. Upload, store, and serve files over a simple HTTP API keyed by X-API-Key.',
@@ -123,7 +131,7 @@ const config: Config = {
   // Local plugin: mirror every docs page as raw Markdown under /raw/** +
   // /raw/manifest.json, for AI coding agents (see plugins/raw-docs.js).
   // feed.js writes /feed.xml and /feed, and checks llms.txt.
-  clientModules: ['./src/clientModules/quietPrefetch.ts', './src/clientModules/wholePageForLinks.ts'],
+  clientModules: ['./src/clientModules/pageCount.ts', './src/clientModules/quietPrefetch.ts', './src/clientModules/wholePageForLinks.ts'],
   plugins: [
     reactApart,
     noGlobalHighlighter,
@@ -142,6 +150,8 @@ const config: Config = {
       },
     ],
   ],
+
+  customFields: { pageCount: { id: gaMeasurementId } },
 
   presets: [
     [
@@ -312,7 +322,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Ahsan Mahmood. FilesHub is developed with love by the Zaions team. These docs are MIT-licensed.`,
+      copyright: `Copyright © ${new Date().getFullYear()} Ahsan Mahmood. FilesHub is developed with love by the Zaions team. These docs are MIT-licensed. Google Analytics counts <a href="/privacy/">which pages are read</a>.`,
     },
     prism: {
       theme: lightCode,

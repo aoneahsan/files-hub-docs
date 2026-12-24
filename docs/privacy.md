@@ -5,7 +5,7 @@ sidebar_label: "Privacy"
 description: Privacy notice for the FilesHub documentation site and the FilesHub API — what the docs site collects, what the API stores, and how to get data removed.
 keywords: [fileshub privacy, documentation privacy, api data handling, file deletion, data removal]
 last_update:
-  date: 2026-06-23
+  date: 2026-12-24
   author: Ahsan Mahmood
 ---
 
@@ -17,9 +17,9 @@ This page covers two things: the privacy of **this documentation site**, and a s
 
 This site (`fileshub-docs.zaions.com`) is a static Docusaurus site hosted on GitHub Pages.
 
-- **No accounts, no tracking cookies, no advertising.** The site does not ask you to sign in and sets no marketing cookies.
+- **No accounts, no advertising.** The site does not ask you to sign in and sets no marketing cookies.
 - **Server logs.** The hosting provider (GitHub Pages) keeps standard access logs (IP, user-agent, requested path) for security and operations. These are governed by its own privacy policy.
-- **No analytics SDKs are bundled** in this docs site. If that changes, this page and the site footer will say so.
+- **Page counting, since December 24, 2026.** Google Analytics counts which pages are read. Google's script loads the first time you tap, click, press a key or turn the mouse wheel. It then sets cookies whose names begin with `_ga`, and Google receives the page's address, your browser and device type and your approximate location. What you type into the search box is left out.
 
 ## The FilesHub API (summary)
 
