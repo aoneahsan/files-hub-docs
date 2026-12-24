@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-24T11:08:53.355Z",
+  "generatedAt": "2026-12-24T16:04:46.722Z",
   "site": "https://fileshub-docs.zaions.com",
   "description": "Raw Markdown mirror of every FilesHub documentation page. Each url returns the un-rendered .md (front matter included). Built for AI coding agents. See also /openapi.json.",
-  "count": 67,
+  "count": 68,
   "files": [
     {
       "path": "about-the-author.md",
@@ -309,6 +309,12 @@
       "url": "https://fileshub-docs.zaions.com/raw/management-api/google-oauth-keepalive.md",
       "title": "Google OAuth clients and keep-alive",
       "description": "Google deletes OAuth clients nobody uses. FilesHub imports each client a project owns from Firebase or Supabase and uses it once a day so it stays."
+    },
+    {
+      "path": "management-api/keystores.md",
+      "url": "https://fileshub-docs.zaions.com/raw/management-api/keystores.md",
+      "title": "Release keystores",
+      "description": "Store every Android release keystore with its alias and passwords, see which ones really open, and fetch the current one over the API to sign a build."
     },
     {
       "path": "management-api/overview.md",

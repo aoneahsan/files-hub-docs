@@ -77,7 +77,7 @@ curl -X POST https://fileshub.zaions.com/api/public/v1/access-tokens \
   "all_projects": false, "can_manage_supabase": false, "can_manage_email_marketing": false,
   "can_read_vault": true, "can_reveal_vault": false, "can_write_vault": false,
   "can_read_supabase_tokens": false, "can_read_ai_accounts": false, "can_read_developer_accounts": false,
-  "can_read_payment_accounts": false, "can_read_account_logins": false, "can_read_backups": false, "can_manage_access_tokens": false,
+  "can_read_payment_accounts": false, "can_read_account_logins": false, "can_read_backups": false, "can_read_keystores": false, "can_manage_access_tokens": false,
   "is_active": true, "expires_at": "2027-01-01T00:00:00+00:00", "last_used_at": null,
   "created_at": "2026-10-23T10:00:00+00:00", "updated_at": "2026-10-23T10:00:00+00:00",
   "projects": [{ "id": 24, "public_id": "01J…", "name": "LifeWell", "slug": "lifewell" }],
@@ -649,6 +649,32 @@ the latter would be ambiguous with `vault/{service}/reveal`.
 
 Email accounts, account logins, OAuth clients, licence keys, webhook secrets and vault secrets:
 **[Stored secrets](./stored-secrets.md)**.
+
+## Notes
+
+Since backend `2026.12.24.1`, every record you or an agent adds can carry a note of up to 2,000 characters. It is always optional. Notes
+come back without a reveal, so never put a password in one, and they are never sent to a project's own API key.
+
+API keys, origins, access tokens, licence payment methods and vault files take `notes` on the calls that create or change them. A vault
+value takes it beside the value:
+
+```json
+{ "values": { "dsn": "https://…" }, "notes": { "dsn": "Web app only." } }
+```
+
+For everything else:
+
+| Call | What it does |
+|---|---|
+| `GET /notes` | The record types that take a note |
+| `GET /notes/{type}/{id}` | Read it, with `can_read_vault` |
+| `PUT /notes/{type}/{id}` | Set `{"notes": "…"}`, or `null` to clear it, with `can_write_vault` |
+
+`{id}` is the record's id or public id. The types under `account_records` need a token for all projects.
+
+## Release keystores
+
+`/keystores` and `/keystore-files`, with their own scope: [Release keystores](./keystores.md).
 
 ## Database backups
 

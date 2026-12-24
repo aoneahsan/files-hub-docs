@@ -419,6 +419,22 @@ A blank credential value means LEAVE ALONE. Removing one needs `clear_credential
 `all_projects` on the account is a standing rule covering future projects; `{"all_existing": true}` on the
 projects endpoint is a snapshot of today. Both in one body is a 422.
 
+## Management API — release keystores (backend 2026.12.24.1)
+
+Each Android app's release keystore: the file under its exact name, the alias and both passwords, linked to its project, with history and
+no delete. GET /projects/{project}/keystore returns the newest one that is complete, not forgotten and not failing its test, or
+409 NO_WORKING_KEYSTORE. Lists, status and fingerprints need can_read_vault, writes need can_write_vault; the file, its name and the
+passwords need can_read_keystores, which no other scope includes. File names, aliases and passwords travel as base64 (`filename_base64`,
+`content_base64`, `alias_base64`, `store_password_base64`, `key_password_base64`).
+
+Endpoints: GET|POST /keystores · GET|PATCH /keystores/{id} · POST /keystores/{id}/forgotten · /test-result · /reveal ·
+GET /keystores/{id}/file · GET /projects/{project}/keystores · GET|POST /keystore-files (and PATCH, reveal, file).
+
+## Management API — notes (backend 2026.12.24.1)
+
+An optional note of up to 2,000 characters on every record you or an agent adds: `notes` on API keys, origins, access tokens, licence
+payment methods, vault files and vault values, and GET|PUT /notes/{type}/{id} for the rest (GET /notes lists the types). Never a password.
+
 ## Management API — debug keystores (backend 2026.08.31.2)
 
 Every build machine's Android debug signing key, stored once and keyed by machine id, because a debug
@@ -3537,6 +3553,15 @@ For AI agents: View raw Markdown · Download .md
 
 Notable changes to this documentation site, latest first. The FilesHub product's own release notes live with the app at fileshub.zaions.com .
 
+## 2026-12-24 — Release keystores and notes
+
+- For backend 2026.12.24.1 . New page: Release keystores . Store each Android app's keystore with its alias
+and passwords, and fetch the one that works. It has its own scope, can_read_keystores .
+
+- Notes on every record you or an agent adds.
+
+- The OpenAPI file covers every current route again.
+
 ## 2026-12-20 — A front page that explains FilesHub
 
 - The front page now says what FilesHub is, shows the three steps to a first file, and answers the first questions people ask.
@@ -4049,7 +4074,7 @@ access tokens gain can_manage_passwords .
 - Added SEO/AI-discovery files: robots.txt (AI-bot allowlist), sitemap.xml , llms.txt , llms-full.txt , humans.txt , and /.well-known/security.txt , plus JSON-LD (WebSite, Organization, SoftwareApplication).
 
 Edit this page
-Last updated on Dec 20, 2026 by Ahsan Mahmood
+Last updated on Dec 24, 2026 by Ahsan Mahmood
 
 ---
 
@@ -6532,6 +6557,8 @@ curl https://fileshub.zaions.com/api/public/v1/token -H "Authorization: Bearer $
 
 "can_read_backups": false,
 
+"can_read_keystores": false,
+
 "can_manage_access_tokens": false,
 
 "can_manage_passwords": false,
@@ -6572,6 +6599,7 @@ can_read_payment_accounts | Payment accounts — Stripe, PayPal, Polar.sh and ot
 can_manage_email_marketing | The email-marketing lists, contacts, suppressions and sequences of the projects in scope |
 can_read_account_logins | Account logins : an email account's passwords and API key, an Amplitude or Supabase sign-in. No other flag grants it |
 can_read_backups | The database backups — the whole database. Also needs an all-projects token |
+can_read_keystores | Release keystores : the file, its exact name and its passwords, since 2026.12.24.1 . No other flag grants it |
 can_manage_access_tokens | Other access tokens : list, create, change, rotate, delete — only ever up to the caller's own scopes, projects and expiry. No other flag grants it |
 can_manage_passwords | Since 2026.10.23.5 : setting an API key's password-manager scope ( password_scope , password_all_projects , password_abilities ) on the api-keys endpoints. Every-project reach also needs all_projects . No other flag grants it |
 can_delete_projects | Since 2026.10.24.1 : deleting a project , which removes its whole vault, keys and files. The call also needs {"confirm": "<slug>"} . No other flag grants it |
@@ -6846,13 +6874,13 @@ Mixing them up is the usual cause of a sign-in or App-Links failure that looks l
 
 Key | Where it lives | What signs with it |
 Play App Signing | project vault, play_console.app_signing_sha1 / _sha256 | What users actually install — Google re-signs your upload |
-Upload keystore | project vault, capacitor.upload_sha1 / _sha256 | What you upload to Play |
+Upload keystore | Release keystores , and the project vault as capacitor.upload_sha1 / _sha256 | What you upload to Play |
 Debug keystore | here, per machine | Every debug build on that machine |
 
 All three are non-secret and readable without a reveal. The keystore files and their passwords stay secret.
 
 Edit this page
-Last updated on Sep 1, 2026 by Ahsan Mahmood
+Last updated on Dec 24, 2026 by Ahsan Mahmood
 
 ---
 
@@ -7313,7 +7341,7 @@ curl -X POST https://fileshub.zaions.com/api/public/v1/access-tokens \
 
 "can_read_supabase_tokens": false, "can_read_ai_accounts": false, "can_read_developer_accounts": false,
 
-"can_read_payment_accounts": false, "can_read_account_logins": false, "can_read_backups": false, "can_manage_access_tokens": false,
+"can_read_payment_accounts": false, "can_read_account_logins": false, "can_read_backups": false, "can_read_keystores": false, "can_manage_access_tokens": false,
 
 "is_active": true, "expires_at": "2027-01-01T00:00:00+00:00", "last_used_at": null,
 
@@ -7950,6 +7978,31 @@ the latter would be ambiguous with vault/{service}/reveal .
 Email accounts, account logins, OAuth clients, licence keys, webhook secrets and vault secrets:
 Stored secrets .
 
+## Notes
+
+Since backend 2026.12.24.1 , every record you or an agent adds can carry a note of up to 2,000 characters. It is always optional. Notes
+come back without a reveal, so never put a password in one, and they are never sent to a project's own API key.
+
+API keys, origins, access tokens, licence payment methods and vault files take notes on the calls that create or change them. A vault
+value takes it beside the value:
+
+```
+{ "values": { "dsn": "https://…" }, "notes": { "dsn": "Web app only." } }
+```
+
+For everything else:
+
+Call | What it does |
+GET /notes | The record types that take a note |
+GET /notes/{type}/{id} | Read it, with can_read_vault |
+PUT /notes/{type}/{id} | Set {"notes": "…"} , or null to clear it, with can_write_vault |
+
+{id} is the record's id or public id. The types under account_records need a token for all projects.
+
+## Release keystores
+
+/keystores and /keystore-files , with their own scope: Release keystores .
+
 ## Database backups
 
 GET /backups lists the daily database backups on the server, newest first ( name , size_bytes ,
@@ -8150,6 +8203,135 @@ then registers it.
 
 Edit this page
 Last updated on Sep 11, 2026 by Ahsan Mahmood
+
+---
+
+# Release keystores
+
+Source: https://fileshub-docs.zaions.com/management-api/keystores/
+
+For AI agents: View raw Markdown · Download .md
+
+Since backend 2026.12.24.1 , FilesHub keeps the keystore each Android app is signed with: the file under its exact name, the alias
+and both passwords, linked to the project. A build script asks for the project's keystore and gets the newest one that works.
+
+For the debug key of a build machine, see Debug keystores .
+
+## Which keystore you get
+
+GET /projects/{project}/keystore returns the newest keystore that has its alias and both passwords, was not marked forgotten or
+unused, and did not fail its test. If a newer one still misses a detail, you get the older working one, and newer_waiting_id names
+the newer. If none works, the answer is 409 NO_WORKING_KEYSTORE .
+
+Older keystores stay in the history. There is no delete, in the dashboard or here.
+
+## Scopes
+
+What | Scope |
+Lists, status, fingerprints, notes | can_read_vault |
+Add, change, mark as forgotten, save a test result | can_write_vault |
+The file, its exact name and the passwords | can_read_keystores |
+
+can_read_keystores is off on every token until you turn it on in the dashboard, and no other scope includes it. A keystore without a
+project needs a token for all projects.
+
+File names often contain the password, so the name is treated as a secret. Lists show the folder and the project instead.
+
+## Endpoints
+
+Call | What it does |
+GET /projects/{project}/keystore | The one to sign with |
+GET /projects/{project}/keystores | Every keystore the project ever had, newest first |
+GET /keystores · GET /keystores/{id} | All keystores, or one. ?checksum= finds a file you already have |
+POST /keystores | Add one. The same file sent twice returns the stored record with 200 |
+PATCH /keystores/{id} | Change its project, alias, passwords, folder or note |
+POST /keystores/{id}/forgotten | Keep it, and never hand it out again |
+POST /keystores/{id}/test-result | Save what keytool said on your computer |
+POST /keystores/{id}/reveal | Alias, passwords, exact file name and its path |
+GET /keystores/{id}/file | The raw bytes, with X-Checksum-Sha256 and X-Filename-Base64 |
+
+Files kept beside a keystore, such as a .pepk export, use the same calls under /keystore-files : list, add, change, reveal and file.
+
+## Add a keystore
+
+The file name, the alias and the passwords are sent as base64. That way every character arrives exactly as it is, including spaces
+at either end.
+
+```
+b64() { printf %s "$1" | base64 -w0; }
+
+curl -X POST https://fileshub.zaions.com/api/public/v1/keystores \
+
+-H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+
+-d "{\"project\":\"my-app\",
+
+\"filename_base64\":\"$(b64 release.jks)\",
+
+\"content_base64\":\"$(base64 -w0 release.jks)\",
+
+\"alias_base64\":\"$(b64 upload)\",
+
+\"store_password_base64\":\"$(b64 "$STORE_PASSWORD")\",
+
+\"key_password_base64\":\"$(b64 "$KEY_PASSWORD")\",
+
+\"notes\":\"Release keystore for My App.\"}"
+```
+
+The alias, the passwords, the project and the note can all come later.
+
+```
+{ "data": {
+
+"id": 12, "project": { "id": 7, "slug": "my-app", "name": "My App" },
+
+"source_folder": null, "size_bytes": 2734, "checksum": "9f2c…", "uploaded_from": null,
+
+"notes": "Release keystore for My App.",
+
+"state": "kept", "status": "all_good", "missing": [], "is_current": true, "alias": "upload",
+
+"has": { "store_password": true, "key_password": true },
+
+"store_type": "PKCS12", "sha1": "28:25:…", "sha256": "46:82:…", "valid_until": "2053-05-01T00:00:00+00:00",
+
+"test": { "result": "pass", "reason": null, "alias_checked": false, "tested_by": "FilesHub", "tested_at": "2026-12-24T10:00:00+00:00" }
+
+} }
+```
+
+status is all_good once the alias and both passwords are stored; missing names what is not.
+
+## Does it open?
+
+FilesHub tries the passwords on the file each time you save them. test.result is pass , fail , or null when the server could not
+test it, which happens with JKS files and some older PKCS12 files. The server cannot check an alias, so alias_checked turns true only when you
+test on your own computer and send the result:
+
+```
+curl -X POST https://fileshub.zaions.com/api/public/v1/keystores/12/test-result \
+
+-H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+
+-d '{"result":"pass","tested_by":"my-laptop"}'
+```
+
+For a fail , add reason : alias , store_password or key_password .
+
+## If the password is lost
+
+Mark the keystore as forgotten and add a new one. For an app already on Google Play, the new keystore works only after Google accepts
+it: Play Console, App integrity, Request upload key reset. That needs Play App Signing to be on for the app.
+
+## In a project's vault
+
+The capacitor service still returns keystore_alias , upload_sha1 and upload_sha256 , now read from the current keystore, with a
+keystore block that says where to fetch the rest. keystore_password and key_password are in a reveal only when the token also has
+can_read_keystores . Writing those fields to the vault answers 422 KEYSTORE_FIELD_MOVED .
+
+Edit this page
+Last updated on Dec 24, 2026 by Ahsan Mahmood
 
 ---
 

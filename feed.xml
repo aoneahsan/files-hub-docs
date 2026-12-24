@@ -8,6 +8,27 @@
     <language>en</language>
     <lastBuildDate>Thu, 24 Dec 2026 00:00:00 GMT</lastBuildDate>
     <item>
+      <title>Changelog: what changed</title>
+      <link>https://fileshub-docs.zaions.com/changelog/</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/changelog/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <description>What changed in the FilesHub documentation and when, latest first, with the backend release each new page or corrected instruction belongs to.</description>
+    </item>
+    <item>
+      <title>Debug keystores</title>
+      <link>https://fileshub-docs.zaions.com/management-api/debug-keystores/</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/management-api/debug-keystores/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Keep every build machine&apos;s Android debug key on one record: SHA-1 and SHA-256 fingerprints you can read at any time, and a backup of the keystore file.</description>
+    </item>
+    <item>
+      <title>Release keystores</title>
+      <link>https://fileshub-docs.zaions.com/management-api/keystores/</link>
+      <guid isPermaLink="true">https://fileshub-docs.zaions.com/management-api/keystores/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Store every Android release keystore with its alias and passwords, see which ones really open, and fetch the current one over the API to sign a build.</description>
+    </item>
+    <item>
       <title>Privacy on this docs site</title>
       <link>https://fileshub-docs.zaions.com/privacy/</link>
       <guid isPermaLink="true">https://fileshub-docs.zaions.com/privacy/</guid>
@@ -55,13 +76,6 @@
       <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/upload-object/</guid>
       <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
       <description>Upload a file with POST /api/v1/objects and get a 201 back with its id, its URL and its size. You can set who may open it and the day it deletes itself.</description>
-    </item>
-    <item>
-      <title>Changelog: what changed</title>
-      <link>https://fileshub-docs.zaions.com/changelog/</link>
-      <guid isPermaLink="true">https://fileshub-docs.zaions.com/changelog/</guid>
-      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
-      <description>What changed in the FilesHub documentation and when, latest first, with the backend release each new page or corrected instruction belongs to.</description>
     </item>
     <item>
       <title>Questions people ask</title>
@@ -342,20 +356,6 @@
       <guid isPermaLink="true">https://fileshub-docs.zaions.com/management-api/supabase-projects/</guid>
       <pubDate>Fri, 11 Sep 2026 00:00:00 GMT</pubDate>
       <description>Read a Supabase project&apos;s keys, JWT secret, database connection and S3 keys from FilesHub, with .env blocks to paste into React, Node and Laravel.</description>
-    </item>
-    <item>
-      <title>Debug keystores</title>
-      <link>https://fileshub-docs.zaions.com/management-api/debug-keystores/</link>
-      <guid isPermaLink="true">https://fileshub-docs.zaions.com/management-api/debug-keystores/</guid>
-      <pubDate>Tue, 01 Sep 2026 00:00:00 GMT</pubDate>
-      <description>Keep every build machine&apos;s Android debug key on one record: SHA-1 and SHA-256 fingerprints you can read at any time, and a backup of the keystore file.</description>
-    </item>
-    <item>
-      <title>Verify a Turnstile token</title>
-      <link>https://fileshub-docs.zaions.com/api/turnstile/</link>
-      <guid isPermaLink="true">https://fileshub-docs.zaions.com/api/turnstile/</guid>
-      <pubDate>Mon, 24 Aug 2026 00:00:00 GMT</pubDate>
-      <description>Check a Cloudflare Turnstile token with POST /api/v1/turnstile/verify. The secret stays in your project&apos;s vault and never reaches the page or a Worker.</description>
     </item>
   </channel>
 </rss>
