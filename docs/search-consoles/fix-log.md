@@ -72,3 +72,8 @@ Also: the build now stops if a browser script carries a folder path from the bui
 - Google sitemap: sc-domain:fileshub-docs.zaions.com, 204
 - Bing API: not sent, no key (IndexNow covers Bing)
 - Yandex API: not sent, no token (IndexNow covers Yandex)
+
+### 2026-12-24 · keystores and notes · docs
+
+- gh-pages `1aed049`, live and serving the new bundle
+- IndexNow: 6 changed addresses, 200
