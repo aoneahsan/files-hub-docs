@@ -5,13 +5,20 @@ sidebar_label: "Changelog"
 description: "What changed in the FilesHub documentation and when, latest first, with the backend release each new page or corrected instruction belongs to."
 keywords: [fileshub changelog, docs changelog, release notes]
 last_update:
-  date: 2026-12-20
+  date: 2026-12-24
   author: Ahsan Mahmood
 ---
 
 # Changelog
 
 Notable changes to this documentation site, latest first. The FilesHub product's own release notes live with the app at [fileshub.zaions.com](https://fileshub.zaions.com).
+
+## 2026-12-24 — Release keystores and notes
+
+- For backend `2026.12.24.1`. New page: [Release keystores](./management-api/keystores.md). Store each Android app's keystore with its alias
+  and passwords, and fetch the one that works. It has its own scope, `can_read_keystores`.
+- [Notes](./management-api/endpoints.md#notes) on every record you or an agent adds.
+- The [OpenAPI file](https://fileshub-docs.zaions.com/openapi.json) covers every current route again.
 
 ## 2026-12-20 — A front page that explains FilesHub
 

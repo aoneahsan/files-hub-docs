@@ -419,6 +419,22 @@ A blank credential value means LEAVE ALONE. Removing one needs `clear_credential
 `all_projects` on the account is a standing rule covering future projects; `{"all_existing": true}` on the
 projects endpoint is a snapshot of today. Both in one body is a 422.
 
+## Management API — release keystores (backend 2026.12.24.1)
+
+Each Android app's release keystore: the file under its exact name, the alias and both passwords, linked to its project, with history and
+no delete. GET /projects/{project}/keystore returns the newest one that is complete, not forgotten and not failing its test, or
+409 NO_WORKING_KEYSTORE. Lists, status and fingerprints need can_read_vault, writes need can_write_vault; the file, its name and the
+passwords need can_read_keystores, which no other scope includes. File names, aliases and passwords travel as base64 (`filename_base64`,
+`content_base64`, `alias_base64`, `store_password_base64`, `key_password_base64`).
+
+Endpoints: GET|POST /keystores · GET|PATCH /keystores/{id} · POST /keystores/{id}/forgotten · /test-result · /reveal ·
+GET /keystores/{id}/file · GET /projects/{project}/keystores · GET|POST /keystore-files (and PATCH, reveal, file).
+
+## Management API — notes (backend 2026.12.24.1)
+
+An optional note of up to 2,000 characters on every record you or an agent adds: `notes` on API keys, origins, access tokens, licence
+payment methods, vault files and vault values, and GET|PUT /notes/{type}/{id} for the rest (GET /notes lists the types). Never a password.
+
 ## Management API — debug keystores (backend 2026.08.31.2)
 
 Every build machine's Android debug signing key, stored once and keyed by machine id, because a debug

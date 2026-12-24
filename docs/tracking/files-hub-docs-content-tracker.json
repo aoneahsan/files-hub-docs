@@ -208,6 +208,12 @@
       "seoFloor": true
     },
     {
+      "id": "management-api/keystores",
+      "path": "docs/management-api/keystores.md",
+      "status": "complete",
+      "seoFloor": true
+    },
+    {
       "id": "management-api/developer-accounts",
       "path": "docs/management-api/developer-accounts.md",
       "status": "complete",

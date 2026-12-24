@@ -114,6 +114,7 @@ const sidebars: SidebarsConfig = {
         'management-api/social-accounts',
         'management-api/amplitude-accounts',
         'management-api/stored-secrets',
+        'management-api/keystores',
         'management-api/debug-keystores',
         'management-api/credential-checks',
         'management-api/google-oauth-keepalive',

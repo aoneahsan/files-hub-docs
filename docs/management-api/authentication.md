@@ -55,6 +55,7 @@ curl https://fileshub.zaions.com/api/public/v1/token -H "Authorization: Bearer $
     "can_read_payment_accounts": false,
     "can_read_account_logins": false,
     "can_read_backups": false,
+    "can_read_keystores": false,
     "can_manage_access_tokens": false,
     "can_manage_passwords": false,
     "can_delete_projects": false,
@@ -90,6 +91,7 @@ These booleans are **separate, off-by-default axes**, independent of the project
 | `can_manage_email_marketing` | The [email-marketing](../email-marketing/api.md) lists, contacts, suppressions and sequences of the projects in scope |
 | `can_read_account_logins` | [Account logins](./stored-secrets.md): an email account's passwords and API key, an Amplitude or Supabase sign-in. **No other flag grants it** |
 | `can_read_backups` | The [database backups](./endpoints.md#database-backups) — the whole database. Also needs an all-projects token |
+| `can_read_keystores` | [Release keystores](./keystores.md): the file, its exact name and its passwords, since `2026.12.24.1`. **No other flag grants it** |
 | `can_manage_access_tokens` | [Other access tokens](./endpoints.md#access-tokens): list, create, change, rotate, delete — only ever up to the caller's own scopes, projects and expiry. **No other flag grants it** |
 | `can_manage_passwords` | Since `2026.10.23.5`: setting an API key's [password-manager scope](../api/passwords/access-and-scopes.md) (`password_scope`, `password_all_projects`, `password_abilities`) on the api-keys endpoints. Every-project reach also needs `all_projects`. **No other flag grants it** |
 | `can_delete_projects` | Since `2026.10.24.1`: [deleting a project](./endpoints.md#delete-projectsproject), which removes its whole vault, keys and files. The call also needs `{"confirm": "<slug>"}`. **No other flag grants it** |
