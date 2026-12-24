@@ -11463,11 +11463,11 @@ This page covers two things: the privacy of this documentation site , and a shor
 
 This site ( fileshub-docs.zaions.com ) is a static Docusaurus site hosted on GitHub Pages.
 
-- No accounts, no tracking cookies, no advertising. The site does not ask you to sign in and sets no marketing cookies.
+- No accounts, no advertising. The site does not ask you to sign in and sets no marketing cookies.
 
 - Server logs. The hosting provider (GitHub Pages) keeps standard access logs (IP, user-agent, requested path) for security and operations. These are governed by its own privacy policy.
 
-- No analytics SDKs are bundled in this docs site. If that changes, this page and the site footer will say so.
+- Page counting, since December 24, 2026. Google Analytics counts which pages are read. Google's script loads the first time you tap, click, press a key or turn the mouse wheel. It then sets cookies whose names begin with _ga , and Google receives the page's address, your browser and device type and your approximate location. What you type into the search box is left out.
 
 ## The FilesHub API (summary)
 
@@ -11496,4 +11496,4 @@ You are the controller of the files your app uploads; FilesHub is the processor 
 Questions about privacy: aoneahsan@gmail.com · aoneahsan.com . Security disclosures: /.well-known/security.txt .
 
 Edit this page
-Last updated on Jun 23, 2026 by Ahsan Mahmood
+Last updated on Dec 24, 2026 by Ahsan Mahmood
