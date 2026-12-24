@@ -123,3 +123,9 @@ main p > a:not([class*='button'], [class*='card']) {
   text-decoration-thickness: 0.06em;
   text-underline-offset: 0.2em;
 }
+
+/* The footer is dark in both themes, so its links take the light indigo; the underline tells them from the text. */
+.footer__copyright a {
+  color: #a5b4fc;
+  text-decoration: underline;
+}
