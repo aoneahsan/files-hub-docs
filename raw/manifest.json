@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T10:59:54.125Z",
+  "generatedAt": "2026-12-25T14:55:44.367Z",
   "site": "https://fileshub-docs.zaions.com",
   "description": "Raw Markdown mirror of every FilesHub documentation page. Each url returns the un-rendered .md (front matter included). Built for AI coding agents. See also /openapi.json.",
   "count": 68,
