@@ -21,8 +21,8 @@
     {
       "id": "native-update",
       "name": "Native Update",
-      "url": "https://nativeupdate.aoneahsan.com",
-      "docs": "https://nativeupdate-docs.aoneahsan.com",
+      "url": "https://nativeupdate.com",
+      "docs": "https://docs.nativeupdate.com",
       "group": "build",
       "line": "Ship a signed fix to the web part of a Capacitor app without waiting for store review."
     },
@@ -101,8 +101,8 @@
     {
       "id": "empora",
       "name": "Empora",
-      "url": "https://empora.aoneahsan.com",
-      "docs": "https://empora-docs.aoneahsan.com",
+      "url": "https://emporacommerce.com",
+      "docs": "https://docs.emporacommerce.com",
       "group": "build",
       "line": "One WordPress plugin for the features a WooCommerce shop collects from a dozen. Switch on what you need."
     },
