@@ -4,7 +4,7 @@ title: Debug keystores
 description: "Keep every build machine's Android debug key on one record: SHA-1 and SHA-256 fingerprints you can read at any time, and a backup of the keystore file."
 keywords: [android debug keystore, debug.keystore backup, sha1 fingerprint api, sha256 fingerprint api, assetlinks json fingerprints, google sign in debug key, firebase debug fingerprint, app links verification, androiddebugkey]
 last_update:
-  date: 2026-12-24
+  date: 2026-12-29
   author: Ahsan Mahmood
 ---
 
@@ -109,7 +109,7 @@ Mixing them up is the usual cause of a sign-in or App-Links failure that looks l
 
 | Key | Where it lives | What signs with it |
 |---|---|---|
-| **Play App Signing** | project vault, `play_console.app_signing_sha1` / `_sha256` | What users actually install — Google re-signs your upload |
+| **Play App Signing** | project vault, `play_console.app_signing_sha1` / `_sha256` | What users actually install — Google re-signs your upload. An app can have [several of these keys](./project-vault.md#put-projectsprojectplay-signing-keys) |
 | **Upload keystore** | [Release keystores](./keystores.md), and the project vault as `capacitor.upload_sha1` / `_sha256` | What you upload to Play |
 | **Debug keystore** | here, per machine | Every debug build on that machine |
 

@@ -5,13 +5,22 @@ sidebar_label: "Changelog"
 description: "What changed in the FilesHub documentation and when, latest first, with the backend release each new page or corrected instruction belongs to."
 keywords: [fileshub changelog, docs changelog, release notes]
 last_update:
-  date: 2026-12-24
+  date: 2026-12-29
   author: Ahsan Mahmood
 ---
 
 # Changelog
 
 Notable changes to this documentation site, latest first. The FilesHub product's own release notes live with the app at [fileshub.zaions.com](https://fileshub.zaions.com).
+
+## 2026-12-29 — Google Play uploads, and every Play signing key
+
+- For backend `2026.12.29.1`. [Developer accounts](./management-api/developer-accounts.md#a-field-may-be-a-file) hold the Google service
+  account that uploads your apps. Its key goes in as a file and comes back byte for byte.
+- Google can sign one app with several keys. The [project vault](./management-api/project-vault.md#put-projectsprojectplay-signing-keys)
+  holds them all, and the [Google sign-in import](./management-api/google-oauth-keepalive.md#an-android-client-for-every-signing-key)
+  says which of them has no Android client yet.
+- The bulk vault write honours `secrets`: [Project vault](./management-api/project-vault.md#post-projectsprojectvault--bulk-atomic).
 
 ## 2026-12-24 — Release keystores and notes
 

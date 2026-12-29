@@ -285,7 +285,8 @@ Endpoints:
 - Project vault WRITES — `PUT|DELETE /projects/{project}/vault/{service}`, `POST /projects/{project}/vault`
   (many services in one atomic call), `POST /projects/{project}/vault-move` (retire a service whose name the
   registry never declared onto declared fields), `POST|DELETE /projects/{project}/vault-files/{service}.{key}`
-  (multipart or base64), `PUT /projects/{project}/links`. Added in backend `2026.08.20.1`; the vault was
+  (multipart or base64), `PUT /projects/{project}/links`, and `PUT /projects/{project}/play-signing-keys` (backend
+  `2026.12.29.1`: every key Google signs an app with, as one set). Added in backend `2026.08.20.1`; the vault was
   read-only before that and older documents say so. An absent key is left alone, an explicit `null` deletes
   that field's row, and every response returns the full read payload plus a `changes` block naming created,
   updated and deleted FIELD NAMES — never a value. For a field the registry declares, the registry decides
@@ -394,8 +395,10 @@ sets the identity's `next_linkedin_page_on` (`now` or the date the wait ends).
 
 The account-wide PUBLISHING credentials: npm, Hugging Face, GitHub, Docker Hub, PyPI, crates.io, RubyGems,
 Packagist, NuGet, Maven Central, Homebrew, Chrome Web Store, VS Code Marketplace, Firefox AMO, Edge Add-ons,
-JetBrains Marketplace, Cloudflare, Vercel, Netlify, Expo, Sentry. 21 providers; `GET /developer-accounts/providers`
-returns the live list.
+JetBrains Marketplace, Google Play, Cloudflare, Vercel, Netlify, Expo, Sentry, and the consoles and third-party APIs an
+account can hold keys for. 53 providers; `GET /developer-accounts/providers` returns the live list.
+A field of type `file` (`google_play.service_account_json`) goes in as base64 of the file's bytes, in
+`credentials_base64`, and a reveal returns the file byte for byte (backend `2026.12.29.1`).
 
 A publish token authorises an ACCOUNT, not a project — one npm token publishes every package the owner has —
 so it lives on one record and projects point at it, rather than being copied into every project vault.

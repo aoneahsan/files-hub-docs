@@ -3,9 +3,9 @@ sidebar_position: 6
 title: "Project vault for credentials"
 sidebar_label: "Project vault"
 description: "One place for every credential a project needs: Firebase, Sentry, Cloudflare, store consoles and signing keys. Read and write them, or copy a .env block."
-keywords: [project credential vault, store api keys per project, write credentials via api, firebase config api, google services json api, android keystore storage, env file generator api, can_read_vault, can_reveal_vault, can_write_vault, secrets vault for developers, bootstrap project credentials cli, seed project secrets programmatically]
+keywords: [project credential vault, store api keys per project, write credentials via api, firebase config api, google services json api, android keystore storage, env file generator api, can_read_vault, can_reveal_vault, can_write_vault, secrets vault for developers, bootstrap project credentials cli, seed project secrets programmatically, play app signing key sha1, google play signing keys api]
 last_update:
-  date: 2026-11-27
+  date: 2026-12-29
   author: Ahsan Mahmood
 ---
 
@@ -305,6 +305,27 @@ guess, so a read-only token is not shown it. Note
 `google_cloud.values` is empty while `has.oauth_web_client_secret` is `true` — that is the contract
 working.
 
+### `signing_keys`: every key Google signs the app with
+
+Google can sign one Android app with several keys: the one in use, a post-quantum one beside it, and the previous one
+after a change of key. Google sign-in and App Links need all of them, and missing one looks like a bug in the app. When a
+project has more than one on record (backend `2026.12.29.1`), `play_console` lists them, the one in use first:
+
+```json
+"play_console": {
+  "values": { "app_signing_sha1": "3A:1F:…", "app_signing_sha256": "B7:04:…" },
+  "signing_keys": [
+    { "role": "in_use",       "sha1": "3A:1F:…", "sha256": "B7:04:…", "read_on": "2026-12-28", "notes": null },
+    { "role": "post_quantum", "sha1": "91:C2:…", "sha256": "0D:5E:…", "read_on": "2026-12-28", "notes": null },
+    { "role": "previous",     "sha1": "E8:66:…", "sha256": "42:AB:…", "read_on": "2026-12-28", "notes": "Until November" }
+  ]
+}
+```
+
+No reveal is needed: fingerprints are public, they stand in your `assetlinks.json`. `app_signing_sha1` and
+`app_signing_sha256` are always the key in use, so a client that reads that pair needs no change. An app with one key has
+no `signing_keys`. To store them: [`PUT /projects/{project}/play-signing-keys`](#put-projectsprojectplay-signing-keys).
+
 ## `GET /projects/{project}/vault/{service}`
 
 The same, narrowed to one service. An unknown service name returns `404` and lists the valid ones.
@@ -369,7 +390,7 @@ A file that is stored but undecryptable returns `409 PLAINTEXT_UNAVAILABLE` with
 
 ## Writing to the vault
 
-Seven routes, all behind **`can_write_vault`**. Every one of them answers with the **same payload
+Eight routes, all behind **`can_write_vault`**. Every one of them answers with the **same payload
 `GET /projects/{project}/vault` returns** — so you confirm what actually landed without a second call, and
 without needing `can_reveal_vault` — plus a `changes` block naming what moved:
 
@@ -418,6 +439,10 @@ If any part is invalid, **nothing** is written.
 
 `links` is a **full replace** when present and untouched when absent — a link has no stable id you could
 address, so `[]` means you deliberately cleared the list.
+
+`secrets` works here too, one level deeper: `{"secrets": {"general": {"algolia_app_id": false}}}`. Before backend
+`2026.12.29.1` this call accepted it and stored every freeform value as secret, so send such a value once more if you set
+it this way earlier.
 
 ### `DELETE /projects/{project}/vault/{service}` — clear a service
 
@@ -485,6 +510,30 @@ the **plaintext**, so you can prove a restored file is byte-identical to what yo
 
 Replaces the link list. `type` must be one of the known kinds (`website`, `web_app`, `repo`, `docs`,
 `play_store`, `app_store`, `chrome_web_store`, `npm`, `api`, `admin`, `other`).
+
+### `PUT /projects/{project}/play-signing-keys`
+
+Since backend `2026.12.29.1`. Read every key Play Console shows for the app (Test and release → App integrity) and send
+them together. The set you send replaces the stored one:
+
+```json
+{ "read_on": "2026-12-28",
+  "keys": [
+    { "role": "in_use",       "sha1": "3A:1F:…", "sha256": "B7:04:…" },
+    { "role": "post_quantum", "sha1": "91:C2:…", "sha256": "0D:5E:…" },
+    { "role": "previous",     "sha1": "E8:66:…", "sha256": "42:AB:…", "notes": "Until November" }
+  ] }
+```
+
+- Exactly one key is `in_use`, at most one is `post_quantum`, ten at most in all, and no fingerprint twice. Anything else is
+  `422 VALIDATION_FAILED`, and nothing changes.
+- `read_on` is the day you read them.
+- The key in use is written to `app_signing_sha1` and `app_signing_sha256` as well. If somebody changes that pair later, the
+  pair wins, and the key it replaced is listed as a previous one.
+- A key you send without `notes` keeps the note it has; `null` clears it.
+
+The [Google sign-in import](./google-oauth-keepalive.md#an-android-client-for-every-signing-key) then tells you which of
+these keys still has no Android client.
 
 ### What the write plane refuses
 

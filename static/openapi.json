@@ -4461,6 +4461,80 @@
         }
       }
     },
+    "/projects/{project}/play-signing-keys": {
+      "put": {
+        "tags": [
+          "Management API"
+        ],
+        "summary": "Replace a project's Play signing keys",
+        "description": "Google can sign one app with several keys: the one in use, a post-quantum one and the previous one. Send every key App integrity shows, together; the set replaces the stored one. The key in use is also written to `play_console.app_signing_sha1` and `app_signing_sha256`. Requires `can_write_vault`. A missing scope is 403 `TOKEN_PERMISSION_DENIED`; an out-of-scope project is 404. Added in backend 2026.12.29.1.",
+        "operationId": "replacePlaySigningKeys",
+        "servers": [
+          {
+            "url": "https://fileshub.zaions.com/api/public/v1",
+            "description": "Public Management API (fh_pat_ access token)"
+          }
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Numeric id, ULID public_id, or slug."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlaySigningKeysWrite"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The full vault detail payload plus a `changes` block",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ProjectVaultWriteResult"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/ManagementError"
+          },
+          "403": {
+            "$ref": "#/components/responses/ManagementError"
+          },
+          "404": {
+            "$ref": "#/components/responses/ManagementError"
+          },
+          "422": {
+            "$ref": "#/components/responses/ManagementError"
+          },
+          "429": {
+            "$ref": "#/components/responses/ManagementError"
+          }
+        }
+      }
+    },
     "/ai-accounts": {
       "get": {
         "tags": [
@@ -5144,6 +5218,14 @@
                     },
                     "description": "key => value, validated against the provider's declared fields."
                   },
+                  "credentials_base64": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "contentEncoding": "base64"
+                    },
+                    "description": "Field key -> the file's bytes as base64, for a field of type `file` (backend 2026.12.29.1). Only `google_play.service_account_json` today. At most 20,000 bytes. A reveal returns the file byte for byte. The same field in `credentials` is a 422 INVALID_DEVELOPER_ACCOUNT_CREDENTIAL, because text loses a line break on the way."
+                  },
                   "keys": {
                     "type": "array",
                     "maxItems": 200,
@@ -5317,6 +5399,14 @@
                     "additionalProperties": {
                       "type": "string"
                     }
+                  },
+                  "credentials_base64": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "contentEncoding": "base64"
+                    },
+                    "description": "Field key -> the file's bytes as base64, for a field of type `file` (backend 2026.12.29.1). Only `google_play.service_account_json` today. At most 20,000 bytes. A reveal returns the file byte for byte. The same field in `credentials` is a 422 INVALID_DEVELOPER_ACCOUNT_CREDENTIAL, because text loses a line break on the way. Blank or absent keeps the stored file; `clear_credentials` removes it."
                   },
                   "clear_credentials": {
                     "type": "array",
@@ -36729,6 +36819,50 @@
             },
             "description": "Non-secret values only, unless this came from a reveal. An UNDECLARED field has no registry entry marking it safe, so it is treated as secret and withheld here. Empty encodes as {}."
           },
+          "signing_keys": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "role",
+                "sha1",
+                "sha256"
+              ],
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "in_use",
+                    "post_quantum",
+                    "previous"
+                  ]
+                },
+                "sha1": {
+                  "type": "string",
+                  "description": "20 pairs with colons between them. Small letters and missing colons are put right."
+                },
+                "sha256": {
+                  "type": "string",
+                  "description": "32 pairs with colons between them."
+                },
+                "read_on": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date",
+                  "description": "The day it was read in Play Console. Null when the pair was changed by hand afterwards."
+                },
+                "notes": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "description": "On `play_console` only, and only when the project has more than one Play signing key on record. The key in use comes first and is also `app_signing_sha1` / `app_signing_sha256`. Not secret. Added 2026.12.29.1."
+          },
           "derived": {
             "type": "boolean",
             "description": "True when the block is COMPUTED by FilesHub from records it already holds rather than stored. Only `fileshub` today. A derived service refuses writes. Added 2026.08.20.1."
@@ -37299,7 +37433,7 @@
           },
           "secrets": {
             "type": "object",
-            "description": "Service key -> (field key -> secret). Freeform rows only.",
+            "description": "Service key -> (field key -> secret). Freeform rows only. Honoured since backend 2026.12.29.1; before that every freeform value sent here was stored as secret.",
             "additionalProperties": {
               "type": "object",
               "additionalProperties": {
@@ -37452,6 +37586,61 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ProjectLinkWrite"
+            }
+          }
+        }
+      },
+      "PlaySigningKeysWrite": {
+        "type": "object",
+        "required": [
+          "read_on",
+          "keys"
+        ],
+        "description": "Every key App integrity in Play Console shows for the app. The set replaces the stored one.",
+        "properties": {
+          "read_on": {
+            "type": "string",
+            "format": "date",
+            "description": "The day the keys were read."
+          },
+          "keys": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10,
+            "description": "Exactly one `in_use`, at most one `post_quantum`, no fingerprint twice.",
+            "items": {
+              "type": "object",
+              "required": [
+                "role",
+                "sha1",
+                "sha256"
+              ],
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "in_use",
+                    "post_quantum",
+                    "previous"
+                  ]
+                },
+                "sha1": {
+                  "type": "string",
+                  "description": "20 pairs with colons between them. Small letters and missing colons are put right."
+                },
+                "sha256": {
+                  "type": "string",
+                  "description": "32 pairs with colons between them."
+                },
+                "notes": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 2000,
+                  "description": "Absent keeps the note this key has; null clears it. Never a secret."
+                }
+              }
             }
           }
         }
@@ -38240,6 +38429,40 @@
               "type": "string"
             },
             "description": "Stored values that differ from what was found — never overwritten."
+          },
+          "android_clients": {
+            "type": "array",
+            "description": "The Android client of every key the app is signed with, the Play key in use first. Added 2026.12.29.1.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "enum": [
+                    "in_use",
+                    "post_quantum",
+                    "previous",
+                    "upload"
+                  ]
+                },
+                "sha1": {
+                  "type": "string"
+                },
+                "package_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "client_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Null when no client was found for this key. The import creates nothing at Google."
+                }
+              }
+            }
           },
           "notes": {
             "type": "array",
