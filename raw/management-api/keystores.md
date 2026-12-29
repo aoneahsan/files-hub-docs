@@ -4,7 +4,7 @@ title: Release keystores
 description: "Store every Android release keystore with its alias and passwords, see which ones really open, and fetch the current one over the API to sign a build."
 keywords: [android keystore backup, release keystore api, upload keystore, keystore alias password, sign android app bundle, jks pkcs12, lost keystore password, play upload key reset]
 last_update:
-  date: 2026-12-24
+  date: 2026-12-29
   author: Ahsan Mahmood
 ---
 
@@ -104,7 +104,8 @@ For a `fail`, add `reason`: `alias`, `store_password` or `key_password`.
 ## If the password is lost
 
 Mark the keystore as forgotten and add a new one. For an app already on Google Play, the new keystore works only after Google accepts
-it: Play Console, App integrity, Request upload key reset. That needs Play App Signing to be on for the app.
+it: Play Console → Protected with Play → Play Store protection → Manage Play app signing → Upload key → **Request reset**. That needs
+Play App Signing to be on for the app.
 
 ## In a project's vault
 

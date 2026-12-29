@@ -2,9 +2,9 @@
 sidebar_position: 10
 title: Google OAuth clients and keep-alive
 description: "Google deletes OAuth clients nobody uses. FilesHub imports each client a project owns from Firebase or Supabase and uses it once a day so it stays."
-keywords: [google oauth client deleted unused, keep oauth client active, inactive oauth clients deletion, refresh token keep alive, firebase oauth client id, google-services.json oauth_client, supabase google provider client id, oauth client inventory api]
+keywords: [google oauth client deleted unused, keep oauth client active, inactive oauth clients deletion, refresh token keep alive, firebase oauth client id, google-services.json oauth_client, supabase google provider client id, oauth client inventory api, android sign in code 10, play app signing sha1 oauth client]
 last_update:
-  date: 2026-09-11
+  date: 2026-12-29
   author: Ahsan Mahmood
 ---
 
@@ -76,8 +76,8 @@ Finds every client, **read-only** towards Google and Supabase, from:
 | `vault` | Client ids already stored on the `google_cloud` vault service — `oauth_web_client_id`, `oauth_android_client_id` and `oauth_ios_client_id` — registered as web, Android and iOS clients. Since backend `2026.09.11.2` |
 
 The first two authenticate with the project's stored Firebase service account. Blank `google_cloud` vault
-fields are filled: `oauth_web_client_id`, `oauth_web_client_secret`, `oauth_android_client_id` (the client
-bound to the Play app-signing SHA-1, else the upload key's), and `project_number`. **A field that already
+fields are filled: `oauth_web_client_id`, `oauth_web_client_secret`, `oauth_android_client_id` (the client of
+the Play key in use, else of another key the app is signed with), and `project_number`. **A field that already
 holds a different value is reported under `conflicts` and never overwritten.**
 
 The **primary web client** is the one written into a blank `oauth_web_client_id`. It is the web client
@@ -101,6 +101,24 @@ The report:
 ```
 
 `sources.vault` is `ok (N client id(s))`, or `skipped: no OAuth client id stored on google_cloud`.
+
+#### An Android client for every signing key
+
+Google refuses the sign-in from an Android app signed with a key it has no client for (error code 10). Since backend
+`2026.12.29.1` the report goes through every key on record: each
+[Play signing key](./project-vault.md#put-projectsprojectplay-signing-keys), the one in use first, then the upload key.
+
+```json
+"android_clients": [
+  { "key": "in_use",   "sha1": "3A:1F:…", "package_name": "com.example.inventory",
+    "client_id": "1234567890-abc….apps.googleusercontent.com" },
+  { "key": "previous", "sha1": "E8:66:…", "package_name": "com.example.inventory", "client_id": null }
+]
+```
+
+`key` is `in_use`, `post_quantum`, `previous` or `upload`. A `client_id` of `null` means that key has no client yet: create
+an Android client in Google Cloud Console with the `package_name` and the `sha1` beside it. The import itself creates
+nothing at Google.
 
 :::note A client created by hand needs its id recorded
 No Google API lists OAuth clients created by hand in Cloud Console, so no discovery source can find one.

@@ -285,7 +285,8 @@ Endpoints:
 - Project vault WRITES — `PUT|DELETE /projects/{project}/vault/{service}`, `POST /projects/{project}/vault`
   (many services in one atomic call), `POST /projects/{project}/vault-move` (retire a service whose name the
   registry never declared onto declared fields), `POST|DELETE /projects/{project}/vault-files/{service}.{key}`
-  (multipart or base64), `PUT /projects/{project}/links`. Added in backend `2026.08.20.1`; the vault was
+  (multipart or base64), `PUT /projects/{project}/links`, and `PUT /projects/{project}/play-signing-keys` (backend
+  `2026.12.29.1`: every key Google signs an app with, as one set). Added in backend `2026.08.20.1`; the vault was
   read-only before that and older documents say so. An absent key is left alone, an explicit `null` deletes
   that field's row, and every response returns the full read payload plus a `changes` block naming created,
   updated and deleted FIELD NAMES — never a value. For a field the registry declares, the registry decides
@@ -394,8 +395,10 @@ sets the identity's `next_linkedin_page_on` (`now` or the date the wait ends).
 
 The account-wide PUBLISHING credentials: npm, Hugging Face, GitHub, Docker Hub, PyPI, crates.io, RubyGems,
 Packagist, NuGet, Maven Central, Homebrew, Chrome Web Store, VS Code Marketplace, Firefox AMO, Edge Add-ons,
-JetBrains Marketplace, Cloudflare, Vercel, Netlify, Expo, Sentry. 21 providers; `GET /developer-accounts/providers`
-returns the live list.
+JetBrains Marketplace, Google Play, Cloudflare, Vercel, Netlify, Expo, Sentry, and the consoles and third-party APIs an
+account can hold keys for. 53 providers; `GET /developer-accounts/providers` returns the live list.
+A field of type `file` (`google_play.service_account_json`) goes in as base64 of the file's bytes, in
+`credentials_base64`, and a reveal returns the file byte for byte (backend `2026.12.29.1`).
 
 A publish token authorises an ACCOUNT, not a project — one npm token publishes every package the owner has —
 so it lives on one record and projects point at it, rather than being copied into every project vault.
@@ -3553,6 +3556,17 @@ For AI agents: View raw Markdown · Download .md
 
 Notable changes to this documentation site, latest first. The FilesHub product's own release notes live with the app at fileshub.zaions.com .
 
+## 2026-12-29 — Google Play uploads, and every Play signing key
+
+- For backend 2026.12.29.1 . Developer accounts hold the Google service
+account that uploads your apps. Its key goes in as a file and comes back byte for byte.
+
+- Google can sign one app with several keys. The project vault
+holds them all, and the Google sign-in import
+says which of them has no Android client yet.
+
+- The bulk vault write honours secrets : Project vault .
+
 ## 2026-12-24 — Release keystores and notes
 
 - For backend 2026.12.24.1 . New page: Release keystores . Store each Android app's keystore with its alias
@@ -4074,7 +4088,7 @@ access tokens gain can_manage_passwords .
 - Added SEO/AI-discovery files: robots.txt (AI-bot allowlist), sitemap.xml , llms.txt , llms-full.txt , humans.txt , and /.well-known/security.txt , plus JSON-LD (WebSite, Organization, SoftwareApplication).
 
 Edit this page
-Last updated on Dec 24, 2026 by Ahsan Mahmood
+Last updated on Dec 29, 2026 by Ahsan Mahmood
 
 ---
 
@@ -5449,7 +5463,7 @@ keytool -list -v -keystore your-release.jks -alias your-alias
 # copy the "SHA256:" (or "SHA1:") line
 ```
 
-Or in Play Console → your app → Test and release → App integrity → App signing , copy the App signing key SHA-256 (and, if you also allow direct-installed builds, the Upload key SHA-256). Add every fingerprint you ship under.
+Or open Play Console → your app → Protected with Play → Play Store protection → Manage Play app signing . Google can sign one app with several keys, so take them all: Copy all certificate fingerprints . If you also allow direct-installed builds, add the Upload key SHA-256. Add every fingerprint you ship under.
 
 Paste fingerprints into the origin's SHA-256 Fingerprints box (one per line; colons are optional — AB:CD:… and abcd… both work).
 
@@ -5557,7 +5571,7 @@ Server / CLI / Flutter | — | set Allow No Origin on the key | none ( X-App-Id 
 A rejected request returns 403 with a short reason ( Origin / app not allowed. … ). See Errors & limits .
 
 Edit this page
-Last updated on Dec 20, 2026 by Ahsan Mahmood
+Last updated on Dec 29, 2026 by Ahsan Mahmood
 
 ---
 
@@ -6873,14 +6887,14 @@ there is nothing to keep in sync.
 Mixing them up is the usual cause of a sign-in or App-Links failure that looks like an app bug:
 
 Key | Where it lives | What signs with it |
-Play App Signing | project vault, play_console.app_signing_sha1 / _sha256 | What users actually install — Google re-signs your upload |
+Play App Signing | project vault, play_console.app_signing_sha1 / _sha256 | What users actually install — Google re-signs your upload. An app can have several of these keys |
 Upload keystore | Release keystores , and the project vault as capacitor.upload_sha1 / _sha256 | What you upload to Play |
 Debug keystore | here, per machine | Every debug build on that machine |
 
 All three are non-secret and readable without a reveal. The keystore files and their passwords stay secret.
 
 Edit this page
-Last updated on Dec 24, 2026 by Ahsan Mahmood
+Last updated on Dec 29, 2026 by Ahsan Mahmood
 
 ---
 
@@ -6902,14 +6916,14 @@ Available since backend 2026.09.01.1 .
 
 ## What it holds
 
-Fifty-two providers ship declared. GET /developer-accounts/providers returns the live list — call that
+Fifty-three providers ship declared. GET /developer-accounts/providers returns the live list — call that
 rather than trusting this paragraph, because adding a provider is a config entry and does not need a release
 note.
 
 Group | Providers |
 Package registries | npm , pypi , crates_io , rubygems , packagist , nuget , maven_central , homebrew_tap |
 Developer platforms | huggingface , github , docker_hub |
-Extension & plugin stores | chrome_web_store , vscode_marketplace , firefox_addons , edge_addons , jetbrains_marketplace |
+App, extension & plugin stores | google_play , chrome_web_store , vscode_marketplace , firefox_addons , edge_addons , jetbrains_marketplace |
 Hosting & infrastructure | cloudflare , vercel , netlify , expo , sentry |
 Own products | native_update |
 Third-party APIs | nylas , unipile , enrichlayer , surfe , fullenrich , exa , rapidapi , idibu , granola , openai , google_gemini , deepgram , meeting_baas , pdf_co , resend , twilio , ringcentral , customer_io , slack , linear |
@@ -6962,11 +6976,42 @@ match is refused on write with 422 INVALID_DEVELOPER_ACCOUNT_CREDENTIAL :
 details names the provider and the field and never the value — a validation error that echoes what was
 sent puts a credential into the response body, your log and your CI transcript.
 
-Two fields declare one today. sentry.auth_token must start with sntrys_ (organization token) or
+Three fields declare one today. sentry.auth_token must start with sntrys_ (organization token) or
 sntryu_ (personal token), so a DSN or a legacy API key pasted into the wrong box is refused on entry.
 native_update.token exists because that platform mints two token families whose
 names differ by four characters, one of which is meant to ship inside an app; sending the wrong one fails on
 format at your first publish, months later, with an error that reads like a revoked token.
+google_play.service_account_json has to be the key of a Google service account, so google-services.json or a sign-in
+client in its place is refused.
+
+### A field may be a file
+
+Since 2026.12.29.1 , a field can have the type file . google_play.service_account_json is the first: the key file of
+the Google service account that uploads your apps. FilesHub returns it byte for byte , so you can prove that the
+stored copy is the file you have.
+
+That is why a file has a place of its own in the request. credentials_base64 takes the file's bytes as base64, beside
+the typed fields in credentials :
+
+```
+KEY=$(base64 Then compare what a reveal returns with the file on your disk. Both lines print the same digest:
+
+```
+curl -s -X POST "$FH/developer-accounts/google_play:play-uploads/reveal" -H "Authorization: Bearer $FH_PAT" \
+
+| jq -j '.data.credentials.service_account_json' | sha256sum
+
+sha256sum PATCH takes credentials_base64 too. A blank or missing file keeps the stored one, and
+"clear_credentials": ["service_account_json"] removes it. These are refused with the same 422, and details names the
+field:
+
+- a file field in credentials . Text loses a line break on the way, and the file you get back would be a different one;
+
+- a typed field in credentials_base64 ;
+
+- a file that is not text, is larger than 20,000 bytes, or is not what the field is for.
+
+In the dashboard the field is an upload, and the account's page shows the file's size and SHA-256.
 
 ## The scope
 
@@ -7049,7 +7094,7 @@ keys with a copy button and one copyable .env line per environment.
 Call | Scope | Notes |
 GET /developer-accounts/providers | any valid token | The registry: every provider, its fields, which are secret, the env var each maps to. Describes the schema, never a record |
 GET /developer-accounts | read | ?q= · ?provider= · ?active= . Paginated, default 20, max 50 |
-POST /developer-accounts | write | provider is required and must be one the registry declares. Optional keys[] |
+POST /developer-accounts | write | provider is required and must be one the registry declares. Optional credentials , credentials_base64 , keys[] |
 GET /developer-accounts/{account} | read | {account} = numeric id, the identifier, or provider:identifier |
 PATCH /developer-accounts/{account} | write | Answers with the whole record plus changes (field names only). keys[] , delete_keys[] |
 POST /developer-accounts/{account}/reveal | read | The values, the env block, the config files, every key row with its value and one .env block per environment. ?environment= narrows the key rows |
@@ -7248,9 +7293,12 @@ over the API. Until it is deleted, such a row is listed in shadowed_stored_field
 and payment accounts . openai , google_gemini and stripe here are for an account
 that is not yours, such as a client's: a key stored here is never routed to another project.
 
-- Play Console and App Store Connect are deliberately absent. Their signing material is genuinely
-per-app and lives in the project vault ; an upload needs an artefact you sign
-yourself, so there is no unattended publish for a stored credential to serve.
+- An app's signing keys belong to that app, so they live in its project vault . google_play
+here is the one Google service account that uploads every app. An app with a service account of its own keeps that
+one in its vault, as play_console.service_account_json .
+
+- App Store Connect is deliberately absent. An upload needs an artefact you sign yourself, so there is no
+unattended publish for a stored credential to serve.
 
 - Six provider names also exist as project-vault services — github , cloudflare , sentry ,
 chrome_web_store , firefox_addons , edge_addons . They are not duplicates. The vault row is that
@@ -7260,7 +7308,7 @@ delete a project. For Sentry the token is not stored on a project at all; it is
 inherited from the account .
 
 Edit this page
-Last updated on Dec 1, 2026 by Ahsan Mahmood
+Last updated on Dec 29, 2026 by Ahsan Mahmood
 
 ---
 
@@ -8135,8 +8183,8 @@ supabase_auth | A linked Supabase project's Google provider — client ids only.
 vault | Client ids already stored on the google_cloud vault service — oauth_web_client_id , oauth_android_client_id and oauth_ios_client_id — registered as web, Android and iOS clients. Since backend 2026.09.11.2 |
 
 The first two authenticate with the project's stored Firebase service account. Blank google_cloud vault
-fields are filled: oauth_web_client_id , oauth_web_client_secret , oauth_android_client_id (the client
-bound to the Play app-signing SHA-1, else the upload key's), and project_number . A field that already
+fields are filled: oauth_web_client_id , oauth_web_client_secret , oauth_android_client_id (the client of
+the Play key in use, else of another key the app is signed with), and project_number . A field that already
 holds a different value is reported under conflicts and never overwritten.
 
 The primary web client is the one written into a blank oauth_web_client_id . It is the web client
@@ -8170,6 +8218,28 @@ The report:
 
 sources.vault is ok (N client id(s)) , or skipped: no OAuth client id stored on google_cloud .
 
+#### An Android client for every signing key
+
+Google refuses the sign-in from an Android app signed with a key it has no client for (error code 10). Since backend
+2026.12.29.1 the report goes through every key on record: each
+Play signing key , the one in use first, then the upload key.
+
+```
+"android_clients": [
+
+{ "key": "in_use", "sha1": "3A:1F:…", "package_name": "com.example.inventory",
+
+"client_id": "1234567890-abc….apps.googleusercontent.com" },
+
+{ "key": "previous", "sha1": "E8:66:…", "package_name": "com.example.inventory", "client_id": null }
+
+]
+```
+
+key is in_use , post_quantum , previous or upload . A client_id of null means that key has no client yet: create
+an Android client in Google Cloud Console with the package_name and the sha1 beside it. The import itself creates
+nothing at Google.
+
 A client created by hand needs its id recorded
 No Google API lists OAuth clients created by hand in Cloud Console, so no discovery source can find one.
 Add it in the admin panel, or store its id on google_cloud and re-run the import: the vault source then
@@ -8202,7 +8272,7 @@ To keep that Android client alive, store its id on google_cloud.oauth_android_cl
 then registers it.
 
 Edit this page
-Last updated on Sep 11, 2026 by Ahsan Mahmood
+Last updated on Dec 29, 2026 by Ahsan Mahmood
 
 ---
 
@@ -8322,7 +8392,8 @@ For a fail , add reason : alias , store_password or key_password .
 ## If the password is lost
 
 Mark the keystore as forgotten and add a new one. For an app already on Google Play, the new keystore works only after Google accepts
-it: Play Console, App integrity, Request upload key reset. That needs Play App Signing to be on for the app.
+it: Play Console → Protected with Play → Play Store protection → Manage Play app signing → Upload key → Request reset . That needs
+Play App Signing to be on for the app.
 
 ## In a project's vault
 
@@ -8331,7 +8402,7 @@ keystore block that says where to fetch the rest. keystore_password and key_pass
 can_read_keystores . Writing those fields to the vault answers 422 KEYSTORE_FIELD_MOVED .
 
 Edit this page
-Last updated on Dec 24, 2026 by Ahsan Mahmood
+Last updated on Dec 29, 2026 by Ahsan Mahmood
 
 ---
 
@@ -8849,6 +8920,34 @@ guess, so a read-only token is not shown it. Note
 google_cloud.values is empty while has.oauth_web_client_secret is true — that is the contract
 working.
 
+### signing_keys: every key Google signs the app with
+
+Google can sign one Android app with several keys: the one in use, a post-quantum one beside it, and the previous one
+after a change of key. Google sign-in and App Links need all of them, and missing one looks like a bug in the app. When a
+project has more than one on record (backend 2026.12.29.1 ), play_console lists them, the one in use first:
+
+```
+"play_console": {
+
+"values": { "app_signing_sha1": "3A:1F:…", "app_signing_sha256": "B7:04:…" },
+
+"signing_keys": [
+
+{ "role": "in_use", "sha1": "3A:1F:…", "sha256": "B7:04:…", "read_on": "2026-12-28", "notes": null },
+
+{ "role": "post_quantum", "sha1": "91:C2:…", "sha256": "0D:5E:…", "read_on": "2026-12-28", "notes": null },
+
+{ "role": "previous", "sha1": "E8:66:…", "sha256": "42:AB:…", "read_on": "2026-12-28", "notes": "Until November" }
+
+]
+
+}
+```
+
+No reveal is needed: fingerprints are public, they stand in your assetlinks.json . app_signing_sha1 and
+app_signing_sha256 are always the key in use, so a client that reads that pair needs no change. An app with one key has
+no signing_keys . To store them: PUT /projects/{project}/play-signing-keys .
+
 ## GET /projects/{project}/vault/{service}
 
 The same, narrowed to one service. An unknown service name returns 404 and lists the valid ones.
@@ -8928,7 +9027,7 @@ details.reason: "undecryptable" — a different answer from missing, because the
 
 ## Writing to the vault
 
-Seven routes, all behind can_write_vault . Every one of them answers with the same payload
+Eight routes, all behind can_write_vault . Every one of them answers with the same payload
 GET /projects/{project}/vault returns — so you confirm what actually landed without a second call, and
 without needing can_reveal_vault — plus a changes block naming what moved:
 
@@ -8983,6 +9082,10 @@ If any part is invalid, nothing is written.
 
 links is a full replace when present and untouched when absent — a link has no stable id you could
 address, so [] means you deliberately cleared the list.
+
+secrets works here too, one level deeper: {"secrets": {"general": {"algolia_app_id": false}}} . Before backend
+2026.12.29.1 this call accepted it and stored every freeform value as secret, so send such a value once more if you set
+it this way earlier.
 
 ### DELETE /projects/{project}/vault/{service} — clear a service
 
@@ -9055,6 +9158,38 @@ can_reveal_vault ; uploading and deleting need can_write_vault .
 
 Replaces the link list. type must be one of the known kinds ( website , web_app , repo , docs ,
 play_store , app_store , chrome_web_store , npm , api , admin , other ).
+
+### PUT /projects/{project}/play-signing-keys
+
+Since backend 2026.12.29.1 . Read every key Play Console shows for the app (Protected with Play → Play Store protection → Manage Play app signing)
+and send them together. The set you send replaces the stored one:
+
+```
+{ "read_on": "2026-12-28",
+
+"keys": [
+
+{ "role": "in_use", "sha1": "3A:1F:…", "sha256": "B7:04:…" },
+
+{ "role": "post_quantum", "sha1": "91:C2:…", "sha256": "0D:5E:…" },
+
+{ "role": "previous", "sha1": "E8:66:…", "sha256": "42:AB:…", "notes": "Until November" }
+
+] }
+```
+
+- Exactly one key is in_use , at most one is post_quantum , ten at most in all, and no fingerprint twice. Anything else is
+422 VALIDATION_FAILED , and nothing changes.
+
+- read_on is the day you read them.
+
+- The key in use is written to app_signing_sha1 and app_signing_sha256 as well. If somebody changes that pair later, the
+pair wins, and the key it replaced is listed as a previous one.
+
+- A key you send without notes keeps the note it has; null clears it.
+
+The Google sign-in import then tells you which of
+these keys still has no Android client.
 
 ### What the write plane refuses
 
@@ -9267,7 +9402,7 @@ An fh_pat_ token is an account-wide secret and this plane sends no CORS headers 
 from a browser, by design. Never commit one, never ship one in an app.
 
 Edit this page
-Last updated on Nov 27, 2026 by Ahsan Mahmood
+Last updated on Dec 29, 2026 by Ahsan Mahmood
 
 ---
 

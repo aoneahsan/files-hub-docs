@@ -2,9 +2,9 @@
 sidebar_position: 7
 title: Developer accounts
 description: "Store the tokens you publish with (npm, Docker Hub, PyPI, extension stores, Vercel, Sentry) on one record, and read them back as .npmrc or .env lines."
-keywords: [api keys by environment, dev staging production secrets, store third party api keys, env file per environment from api, sentry auth token for all projects, sentry organization token storage, npm token storage, store npm publish token, huggingface token api, docker hub pat storage, pypi token vault, ci publishing credentials, npmrc from api, can_read_developer_accounts, package publishing secrets, store marketplace credentials, developer account vault]
+keywords: [api keys by environment, dev staging production secrets, store third party api keys, env file per environment from api, sentry auth token for all projects, sentry organization token storage, npm token storage, store npm publish token, huggingface token api, docker hub pat storage, pypi token vault, ci publishing credentials, npmrc from api, can_read_developer_accounts, package publishing secrets, store marketplace credentials, google play service account key, play console upload credential, developer account vault]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-29
   author: Ahsan Mahmood
 ---
 
@@ -22,7 +22,7 @@ Available since backend **`2026.09.01.1`**.
 
 ## What it holds
 
-Fifty-two providers ship declared. `GET /developer-accounts/providers` returns the live list — call that
+Fifty-three providers ship declared. `GET /developer-accounts/providers` returns the live list — call that
 rather than trusting this paragraph, because adding a provider is a config entry and does not need a release
 note.
 
@@ -30,7 +30,7 @@ note.
 |---|---|
 | Package registries | `npm`, `pypi`, `crates_io`, `rubygems`, `packagist`, `nuget`, `maven_central`, `homebrew_tap` |
 | Developer platforms | `huggingface`, `github`, `docker_hub` |
-| Extension & plugin stores | `chrome_web_store`, `vscode_marketplace`, `firefox_addons`, `edge_addons`, `jetbrains_marketplace` |
+| App, extension & plugin stores | `google_play`, `chrome_web_store`, `vscode_marketplace`, `firefox_addons`, `edge_addons`, `jetbrains_marketplace` |
 | Hosting & infrastructure | `cloudflare`, `vercel`, `netlify`, `expo`, `sentry` |
 | Own products | `native_update` |
 | Third-party APIs | `nylas`, `unipile`, `enrichlayer`, `surfe`, `fullenrich`, `exa`, `rapidapi`, `idibu`, `granola`, `openai`, `google_gemini`, `deepgram`, `meeting_baas`, `pdf_co`, `resend`, `twilio`, `ringcentral`, `customer_io`, `slack`, `linear` |
@@ -76,11 +76,51 @@ match is refused on write with **422 `INVALID_DEVELOPER_ACCOUNT_CREDENTIAL`**:
 `details` names the provider and the field and **never the value** — a validation error that echoes what was
 sent puts a credential into the response body, your log and your CI transcript.
 
-Two fields declare one today. `sentry.auth_token` must start with `sntrys_` (organization token) or
+Three fields declare one today. `sentry.auth_token` must start with `sntrys_` (organization token) or
 `sntryu_` (personal token), so a DSN or a legacy API key pasted into the wrong box is refused on entry.
 `native_update.token` exists because that platform mints two token families whose
 names differ by four characters, one of which is meant to ship inside an app; sending the wrong one fails on
 *format* at your first publish, months later, with an error that reads like a revoked token.
+`google_play.service_account_json` has to be the key of a Google service account, so `google-services.json` or a sign-in
+client in its place is refused.
+
+### A field may be a file
+
+Since `2026.12.29.1`, a field can have the type `file`. `google_play.service_account_json` is the first: the key file of
+the Google service account that uploads your apps. FilesHub returns it **byte for byte**, so you can prove that the
+stored copy is the file you have.
+
+That is why a file has a place of its own in the request. `credentials_base64` takes the file's bytes as base64, beside
+the typed fields in `credentials`:
+
+```bash
+KEY=$(base64 < play-uploads.json | tr -d '\n')
+
+curl -X POST "$FH/developer-accounts" -H "Authorization: Bearer $FH_PAT" -H "Content-Type: application/json" \
+  -d '{"provider": "google_play", "account_identifier": "play-uploads",
+       "credentials": {"client_email": "uploads@my-project.iam.gserviceaccount.com",
+                       "play_accounts": "My Studio, 1234567890123456789",
+                       "rights": "See app information, release to testing tracks"},
+       "credentials_base64": {"service_account_json": "'"$KEY"'"}}'
+```
+
+Then compare what a reveal returns with the file on your disk. Both lines print the same digest:
+
+```bash
+curl -s -X POST "$FH/developer-accounts/google_play:play-uploads/reveal" -H "Authorization: Bearer $FH_PAT" \
+  | jq -j '.data.credentials.service_account_json' | sha256sum
+sha256sum < play-uploads.json
+```
+
+`PATCH` takes `credentials_base64` too. A blank or missing file keeps the stored one, and
+`"clear_credentials": ["service_account_json"]` removes it. These are refused with the same 422, and `details` names the
+field:
+
+- a file field in `credentials`. Text loses a line break on the way, and the file you get back would be a different one;
+- a typed field in `credentials_base64`;
+- a file that is not text, is larger than 20,000 bytes, or is not what the field is for.
+
+In the dashboard the field is an upload, and the account's page shows the file's size and SHA-256.
 
 ## The scope
 
@@ -159,7 +199,7 @@ keys with a copy button and one copyable `.env` line per environment.
 |---|---|---|
 | `GET /developer-accounts/providers` | any valid token | The registry: every provider, its fields, which are secret, the env var each maps to. Describes the schema, never a record |
 | `GET /developer-accounts` | read | `?q=` · `?provider=` · `?active=`. Paginated, default 20, max 50 |
-| `POST /developer-accounts` | write | `provider` is required and must be one the registry declares. Optional `keys[]` |
+| `POST /developer-accounts` | write | `provider` is required and must be one the registry declares. Optional `credentials`, `credentials_base64`, `keys[]` |
 | `GET /developer-accounts/{account}` | read | `{account}` = numeric id, the identifier, or `provider:identifier` |
 | `PATCH /developer-accounts/{account}` | write | Answers with the whole record **plus `changes`** (field names only). `keys[]`, `delete_keys[]` |
 | `POST /developer-accounts/{account}/reveal` | read | The values, the env block, the config files, every key row with its value and one `.env` block per environment. `?environment=` narrows the key rows |
@@ -321,9 +361,11 @@ over the API. Until it is deleted, such a row is listed in `shadowed_stored_fiel
 - **Your own AI and payment keys** belong in [AI provider accounts](./project-vault.md#ai-provider-accounts-are-linked-not-copied)
   and [payment accounts](./payment-accounts.md). `openai`, `google_gemini` and `stripe` here are for an account
   that is not yours, such as a client's: a key stored here is never routed to another project.
-- **Play Console and App Store Connect** are deliberately absent. Their signing material is genuinely
-  per-app and lives in the [project vault](./project-vault.md); an upload needs an artefact you sign
-  yourself, so there is no unattended publish for a stored credential to serve.
+- **An app's signing keys** belong to that app, so they live in its [project vault](./project-vault.md). `google_play`
+  here is the one Google service account that uploads every app. An app with a service account of its own keeps that
+  one in its vault, as `play_console.service_account_json`.
+- **App Store Connect** is deliberately absent. An upload needs an artefact you sign yourself, so there is no
+  unattended publish for a stored credential to serve.
 - **Six provider names also exist as project-vault services** — `github`, `cloudflare`, `sentry`,
   `chrome_web_store`, `firefox_addons`, `edge_addons`. They are not duplicates. The vault row is *that
   project's* configuration: a Sentry DSN, an extension id, a repo name. The developer account is the

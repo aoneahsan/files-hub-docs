@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T14:55:44.367Z",
+  "generatedAt": "2026-12-29T12:32:41.355Z",
   "site": "https://fileshub-docs.zaions.com",
   "description": "Raw Markdown mirror of every FilesHub documentation page. Each url returns the un-rendered .md (front matter included). Built for AI coding agents. See also /openapi.json.",
   "count": 68,
@@ -11,146 +11,146 @@
       "description": "Who writes FilesHub and these docs: Ahsan Mahmood, a full-stack engineer who built it because each of his own apps needed a place to put a file."
     },
     {
-      "path": "api/billing.md",
-      "url": "https://fileshub-docs.zaions.com/raw/api/billing.md",
+      "path": "api\\billing.md",
+      "url": "https://fileshub-docs.zaions.com/raw/api\\billing.md",
       "title": "Billing: pay by card and support",
       "description": "Buy a FilesHub service plan by card with POST /api/v1/billing/checkout: how a plan switches on, renews, cancels and ends, and how to support the project."
     },
     {
-      "path": "api/delete-object.md",
-      "url": "https://fileshub-docs.zaions.com/raw/api/delete-object.md",
+      "path": "api\\delete-object.md",
+      "url": "https://fileshub-docs.zaions.com/raw/api\\delete-object.md",
       "title": "Delete an object",
       "description": "DELETE /api/v1/objects/{public_id} permanently removes a FilesHub object — both the database record and the stored file. Requires a write-permission API key."
     },
     {
-      "path": "api/email-schedules.md",
-      "url": "https://fileshub-docs.zaions.com/raw/api/email-schedules.md",
+      "path": "api\\email-schedules.md",
+      "url": "https://fileshub-docs.zaions.com/raw/api\\email-schedules.md",
       "title": "Recurring email schedules",
       "description": "Send the same email on a cron schedule. Create, list, update, pause, delete or run a schedule now, with up to 50 recipients per run, from a template or HTML."
     },
     {
-      "path": "api/email-templates.md",
-      "url": "https://fileshub-docs.zaions.com/raw/api/email-templates.md",
+      "path": "api\\email-templates.md",
+      "url": "https://fileshub-docs.zaions.com/raw/api\\email-templates.md",
       "title": "Email templates",
       "description": "Manage reusable email templates in FilesHub — list them, and create, update, or delete them over the API — then send with template + variables."
     },
     {
-      "path": "api/emails-send.md",
-      "url": "https://fileshub-docs.zaions.com/raw/api/emails-send.md",
+      "path": "api\\emails-send.md",
+      "url": "https://fileshub-docs.zaions.com/raw/api\\emails-send.md",
       "title": "Send an email with the API",
       "description": "Send one transactional email with POST /api/v1/emails/send: raw HTML or a saved template, three verified sender domains, and a queued job you can look up."
     },
     {
-      "path": "api/errors-and-limits.md",
-      "url": "https://fileshub-docs.zaions.com/raw/api/errors-and-limits.md",
+      "path": "api\\errors-and-limits.md",
+      "url": "https://fileshub-docs.zaions.com/raw/api\\errors-and-limits.md",
       "title": "Errors & limits",
       "description": "Every status code FilesHub returns, the one JSON error shape they share, the rate limit on each key and the upload size cap, with what to do about each."
     },
     {
-      "path": "api/get-object.md",
-      "url": "https://fileshub-docs.zaions.com/raw/api/get-object.md",
+      "path": "api\\get-object.md",
+      "url": "https://fileshub-docs.zaions.com/raw/api\\get-object.md",
       "title": "Get / download an object",
       "description": "Download a stored file with GET /api/v1/objects/{public_id}. Public files need no key; private ones need a read key from the same project or a signed link."
     },
     {
-      "path": "api/jobs.md",
-      "url": "https://fileshub-docs.zaions.com/raw/api/jobs.md",
+      "path": "api\\jobs.md",
+      "url": "https://fileshub-docs.zaions.com/raw/api\\jobs.md",
       "title": "Job status and queued work",
       "description": "Poll GET /api/v1/jobs/{job_id} to track a queued FilesHub operation (like a queued email send) through queued → completed or failed, with attempts and result."
     },
     {
-      "path": "api/licensing.md",
-      "url": "https://fileshub-docs.zaions.com/raw/api/licensing.md",
+      "path": "api\\licensing.md",
+      "url": "https://fileshub-docs.zaions.com/raw/api\\licensing.md",
       "title": "Licensing API for white-label sales",
       "description": "The public API behind each product's white-label pages: catalogue, quote, bank-transfer pay page, renewals, and checking a licence by key or by domain."
     },
     {
-      "path": "api/list-objects.md",
-      "url": "https://fileshub-docs.zaions.com/raw/api/list-objects.md",
+      "path": "api\\list-objects.md",
+      "url": "https://fileshub-docs.zaions.com/raw/api\\list-objects.md",
       "title": "List stored files (objects)",
       "description": "List a project's stored files with GET /api/v1/objects: newest first, page by page, filtered by visibility or uploader. It needs a key that can read."
     },
     {
-      "path": "api/openapi.md",
-      "url": "https://fileshub-docs.zaions.com/raw/api/openapi.md",
+      "path": "api\\openapi.md",
+      "url": "https://fileshub-docs.zaions.com/raw/api\\openapi.md",
       "title": "OpenAPI spec (for AI agents & codegen)",
       "description": "The OpenAPI 3.1 file for every FilesHub route lives at /openapi.json. Give it to a coding agent or a client generator instead of describing the API by hand."
     },
     {
-      "path": "api/overview.md",
-      "url": "https://fileshub-docs.zaions.com/raw/api/overview.md",
+      "path": "api\\overview.md",
+      "url": "https://fileshub-docs.zaions.com/raw/api\\overview.md",
       "title": "API overview and base URL",
       "description": "A map of the FilesHub API under /api/v1: stored files, email, background jobs and the developer utilities, with the one header that signs every request."
     },
     {
-      "path": "api/pagination.md",
-      "url": "https://fileshub-docs.zaions.com/raw/api/pagination.md",
+      "path": "api\\pagination.md",
+      "url": "https://fileshub-docs.zaions.com/raw/api\\pagination.md",
       "title": "Pagination on every list",
       "description": "Every FilesHub list works the same way: 20 rows by default, 50 at most, and each answer gives the page, the total and the exact next call to make after it."
     },
     {
-      "path": "api/passwords/access-and-scopes.md",
-      "url": "https://fileshub-docs.zaions.com/raw/api/passwords/access-and-scopes.md",
+      "path": "api\\passwords\\access-and-scopes.md",
+      "url": "https://fileshub-docs.zaions.com/raw/api\\passwords\\access-and-scopes.md",
       "title": "Password manager — access and scopes",
       "description": "Which passwords an API key can reach in FilesHub: own and admin scopes, keys that cover every project, the five abilities, and how to grant each of them."
     },
     {
-      "path": "api/passwords/dashboard.md",
-      "url": "https://fileshub-docs.zaions.com/raw/api/passwords/dashboard.md",
+      "path": "api\\passwords\\dashboard.md",
+      "url": "https://fileshub-docs.zaions.com/raw/api\\passwords\\dashboard.md",
       "title": "Password manager — using the dashboard",
       "description": "Keep passwords by hand in the FilesHub dashboard: add a login with a strong suggested password, read its current code, edit it, delete it and restore it."
     },
     {
-      "path": "api/passwords/endpoints.md",
-      "url": "https://fileshub-docs.zaions.com/raw/api/passwords/endpoints.md",
+      "path": "api\\passwords\\endpoints.md",
+      "url": "https://fileshub-docs.zaions.com/raw/api\\passwords\\endpoints.md",
       "title": "Password manager — endpoint reference",
       "description": "Reference for /api/v1/passwords: list, create, read, update, delete, restore, reveal and generate, with the ability each call needs and every error."
     },
     {
-      "path": "api/passwords/overview.md",
-      "url": "https://fileshub-docs.zaions.com/raw/api/passwords/overview.md",
+      "path": "api\\passwords\\overview.md",
+      "url": "https://fileshub-docs.zaions.com/raw/api\\passwords\\overview.md",
       "title": "Password manager — overview",
       "description": "The FilesHub password manager keeps each project's logins: website, username, encrypted password, verification code, notes and tags, reached by scoped keys."
     },
     {
-      "path": "api/passwords/quick-start.md",
-      "url": "https://fileshub-docs.zaions.com/raw/api/passwords/quick-start.md",
+      "path": "api\\passwords\\quick-start.md",
+      "url": "https://fileshub-docs.zaions.com/raw/api\\passwords\\quick-start.md",
       "title": "Password manager — quick start",
       "description": "Give a FilesHub API key a password scope, then create, find, reveal, change and delete a password over the API, with curl and JavaScript examples."
     },
     {
-      "path": "api/security.md",
-      "url": "https://fileshub-docs.zaions.com/raw/api/security.md",
+      "path": "api\\security.md",
+      "url": "https://fileshub-docs.zaions.com/raw/api\\security.md",
       "title": "Security: keys, files and passwords",
       "description": "How FilesHub keeps keys, files and passwords safe, which addresses it refuses to fetch for you, the headers it sends browsers, and two-step sign-in."
     },
     {
-      "path": "api/turnstile.md",
-      "url": "https://fileshub-docs.zaions.com/raw/api/turnstile.md",
+      "path": "api\\turnstile.md",
+      "url": "https://fileshub-docs.zaions.com/raw/api\\turnstile.md",
       "title": "Verify a Turnstile token",
       "description": "Check a Cloudflare Turnstile token with POST /api/v1/turnstile/verify. The secret stays in your project's vault and never reaches the page or a Worker."
     },
     {
-      "path": "api/update-object.md",
-      "url": "https://fileshub-docs.zaions.com/raw/api/update-object.md",
+      "path": "api\\update-object.md",
+      "url": "https://fileshub-docs.zaions.com/raw/api\\update-object.md",
       "title": "Change an object's expiry or visibility",
       "description": "Change when a stored file expires, or switch it between public and private, with PATCH /api/v1/objects/{public_id}. It needs a key that can write."
     },
     {
-      "path": "api/upload-object.md",
-      "url": "https://fileshub-docs.zaions.com/raw/api/upload-object.md",
+      "path": "api\\upload-object.md",
+      "url": "https://fileshub-docs.zaions.com/raw/api\\upload-object.md",
       "title": "Upload an object",
       "description": "Upload a file with POST /api/v1/objects and get a 201 back with its id, its URL and its size. You can set who may open it and the day it deletes itself."
     },
     {
-      "path": "api/utilities-index.md",
-      "url": "https://fileshub-docs.zaions.com/raw/api/utilities-index.md",
+      "path": "api\\utilities-index.md",
+      "url": "https://fileshub-docs.zaions.com/raw/api\\utilities-index.md",
       "title": "Developer utilities index",
       "description": "The FilesHub developer utilities in one list: converters, hashing, encoding, generators, QR codes and more, all under /api/v1 with the same API key."
     },
     {
-      "path": "api/version-health.md",
-      "url": "https://fileshub-docs.zaions.com/raw/api/version-health.md",
+      "path": "api\\version-health.md",
+      "url": "https://fileshub-docs.zaions.com/raw/api\\version-health.md",
       "title": "Version & health",
       "description": "Two status calls that need no key: GET /api/health says whether the database answers, and GET /api/version names the backend release that is running now."
     },
@@ -161,56 +161,56 @@
       "description": "What changed in the FilesHub documentation and when, latest first, with the backend release each new page or corrected instruction belongs to."
     },
     {
-      "path": "email-marketing/api.md",
-      "url": "https://fileshub-docs.zaions.com/raw/email-marketing/api.md",
+      "path": "email-marketing\\api.md",
+      "url": "https://fileshub-docs.zaions.com/raw/email-marketing\\api.md",
       "title": "Email marketing API",
       "description": "Email marketing calls in FilesHub: lists, contacts, CSV and pasted imports, suppressions, sequences, enrolment, test sends and the public subscribe form."
     },
     {
-      "path": "email-marketing/batches.md",
-      "url": "https://fileshub-docs.zaions.com/raw/email-marketing/batches.md",
+      "path": "email-marketing\\batches.md",
+      "url": "https://fileshub-docs.zaions.com/raw/email-marketing\\batches.md",
       "title": "Contact batches",
       "description": "Each contact file you import becomes a numbered batch. One product's campaign uses it at a time, never the same product twice, and each use is recorded."
     },
     {
-      "path": "email-marketing/contact-cleaning.md",
-      "url": "https://fileshub-docs.zaions.com/raw/email-marketing/contact-cleaning.md",
+      "path": "email-marketing\\contact-cleaning.md",
+      "url": "https://fileshub-docs.zaions.com/raw/email-marketing\\contact-cleaning.md",
       "title": "Contact cleaning",
       "description": "What FilesHub checks before a campaign mails anyone: address rules, DNS, company domains, past bounces and the recipient's own mail server. And what pauses it."
     },
     {
-      "path": "email-marketing/cross-campaign-gap.md",
-      "url": "https://fileshub-docs.zaions.com/raw/email-marketing/cross-campaign-gap.md",
+      "path": "email-marketing\\cross-campaign-gap.md",
+      "url": "https://fileshub-docs.zaions.com/raw/email-marketing\\cross-campaign-gap.md",
       "title": "The gap between campaigns",
       "description": "Someone who got one campaign's email hears from no other campaign for 20 days. Follow-ups from the campaign they are already in keep their own timing."
     },
     {
-      "path": "email-marketing/deliverability.md",
-      "url": "https://fileshub-docs.zaions.com/raw/email-marketing/deliverability.md",
+      "path": "email-marketing\\deliverability.md",
+      "url": "https://fileshub-docs.zaions.com/raw/email-marketing\\deliverability.md",
       "title": "Mailbox warm-up and deliverability",
       "description": "How FilesHub warms up a sending mailbox, counts real replies, sets each mailbox's daily limit every night, and where to read or change those numbers."
     },
     {
-      "path": "email-marketing/overview.md",
-      "url": "https://fileshub-docs.zaions.com/raw/email-marketing/overview.md",
+      "path": "email-marketing\\overview.md",
+      "url": "https://fileshub-docs.zaions.com/raw/email-marketing\\overview.md",
       "title": "Email marketing overview",
       "description": "Email marketing in FilesHub: contact lists per project, CSV imports, and sequences that branch on clicks and product events, with one-click unsubscribe."
     },
     {
-      "path": "email-marketing/people-pool.md",
-      "url": "https://fileshub-docs.zaions.com/raw/email-marketing/people-pool.md",
+      "path": "email-marketing\\people-pool.md",
+      "url": "https://fileshub-docs.zaions.com/raw/email-marketing\\people-pool.md",
       "title": "The shared people pool",
       "description": "Import a contact once and use it in any project's list. The FilesHub people pool keeps one history for each person across all of your own products."
     },
     {
-      "path": "email-marketing/product-integration.md",
-      "url": "https://fileshub-docs.zaions.com/raw/email-marketing/product-integration.md",
+      "path": "email-marketing\\product-integration.md",
+      "url": "https://fileshub-docs.zaions.com/raw/email-marketing\\product-integration.md",
       "title": "Connect your product to email marketing",
       "description": "Connect a product to FilesHub email marketing: carry the ?c= token through sign-up, report two events from your server, and add a double opt-in form."
     },
     {
-      "path": "email-marketing/send-log.md",
-      "url": "https://fileshub-docs.zaions.com/raw/email-marketing/send-log.md",
+      "path": "email-marketing\\send-log.md",
+      "url": "https://fileshub-docs.zaions.com/raw/email-marketing\\send-log.md",
       "title": "Send log and campaign report",
       "description": "Who got which email, from which campaign, step and mailbox, and what they did next. Plus the campaign report, its waiting queue and a finish date."
     },
@@ -221,38 +221,38 @@
       "description": "Answers about FilesHub: keys in a browser, public and private files, the upload size limit, SDKs, deleting files, the price, and how it differs from S3."
     },
     {
-      "path": "getting-started/api-key-restrictions.md",
-      "url": "https://fileshub-docs.zaions.com/raw/getting-started/api-key-restrictions.md",
+      "path": "getting-started\\api-key-restrictions.md",
+      "url": "https://fileshub-docs.zaions.com/raw/getting-started\\api-key-restrictions.md",
       "title": "API key restrictions and client keys",
       "description": "Use a FilesHub key inside a website, extension or app: make it a client key, name the origins or app ids it works from, and know what that can't prevent."
     },
     {
-      "path": "getting-started/authentication.md",
-      "url": "https://fileshub-docs.zaions.com/raw/getting-started/authentication.md",
+      "path": "getting-started\\authentication.md",
+      "url": "https://fileshub-docs.zaions.com/raw/getting-started\\authentication.md",
       "title": "Authentication",
       "description": "Every FilesHub request carries an X-API-Key header. A key belongs to one project, says whether it may read or write, and can be tied to a site or an app."
     },
     {
-      "path": "getting-started/file-visibility.md",
-      "url": "https://fileshub-docs.zaions.com/raw/getting-started/file-visibility.md",
+      "path": "getting-started\\file-visibility.md",
+      "url": "https://fileshub-docs.zaions.com/raw/getting-started\\file-visibility.md",
       "title": "File visibility (public vs private)",
       "description": "A FilesHub file is public or private. Anyone with the URL can open a public one; a private one needs a read key from its project. When to choose which."
     },
     {
-      "path": "getting-started/quick-start.md",
-      "url": "https://fileshub-docs.zaions.com/raw/getting-started/quick-start.md",
+      "path": "getting-started\\quick-start.md",
+      "url": "https://fileshub-docs.zaions.com/raw/getting-started\\quick-start.md",
       "title": "Quick start: upload a file",
       "description": "Upload your first file to FilesHub in about five minutes — get an API key, POST a multipart file with your X-API-Key, and use the returned public URL."
     },
     {
-      "path": "guides/browser-and-mobile-uploads.md",
-      "url": "https://fileshub-docs.zaions.com/raw/guides/browser-and-mobile-uploads.md",
+      "path": "guides\\browser-and-mobile-uploads.md",
+      "url": "https://fileshub-docs.zaions.com/raw/guides\\browser-and-mobile-uploads.md",
       "title": "Browser & mobile uploads",
       "description": "Upload from a browser or a phone without leaking a key: the form data to send, a key tied to your domain or bundle id, or a small proxy on your backend."
     },
     {
-      "path": "guides/integrate-from-any-app.md",
-      "url": "https://fileshub-docs.zaions.com/raw/guides/integrate-from-any-app.md",
+      "path": "guides\\integrate-from-any-app.md",
+      "url": "https://fileshub-docs.zaions.com/raw/guides\\integrate-from-any-app.md",
       "title": "Integrate from any app",
       "description": "Working FilesHub code for TypeScript, React, Laravel and mobile: upload a file, keep the URL it returns, show the file, and delete it with its record."
     },
@@ -263,140 +263,140 @@
       "description": "FilesHub stores your app's files, sends its email and runs 50+ small utilities behind one API key. What it does, who it suits and where it is the wrong choice."
     },
     {
-      "path": "management-api/agent-workflow.md",
-      "url": "https://fileshub-docs.zaions.com/raw/management-api/agent-workflow.md",
+      "path": "management-api\\agent-workflow.md",
+      "url": "https://fileshub-docs.zaions.com/raw/management-api\\agent-workflow.md",
       "title": "Set up a key with a coding agent",
       "description": "Steps for a coding agent: find which FilesHub project a local folder belongs to, then tie its API key to the right origins without adding the same one twice."
     },
     {
-      "path": "management-api/amplitude-accounts.md",
-      "url": "https://fileshub-docs.zaions.com/raw/management-api/amplitude-accounts.md",
+      "path": "management-api\\amplitude-accounts.md",
+      "url": "https://fileshub-docs.zaions.com/raw/management-api\\amplitude-accounts.md",
       "title": "Amplitude accounts",
       "description": "Record which Amplitude account holds which project, how many more it can take, and the key each FilesHub project sends to, through the Management API."
     },
     {
-      "path": "management-api/authentication.md",
-      "url": "https://fileshub-docs.zaions.com/raw/management-api/authentication.md",
+      "path": "management-api\\authentication.md",
+      "url": "https://fileshub-docs.zaions.com/raw/management-api\\authentication.md",
       "title": "Management API authentication",
       "description": "Authenticate the FilesHub Management API with an fh_pat_ access token via the Authorization Bearer header, and understand token scope, expiry, and revocation."
     },
     {
-      "path": "management-api/credential-checks.md",
-      "url": "https://fileshub-docs.zaions.com/raw/management-api/credential-checks.md",
+      "path": "management-api\\credential-checks.md",
+      "url": "https://fileshub-docs.zaions.com/raw/management-api\\credential-checks.md",
       "title": "Credential checks (\"Test Analytics\")",
       "description": "Send a real test event to a project's Firebase, GA4, Amplitude and Sentry, or check the stored keys without sending, and get a plain answer for each."
     },
     {
-      "path": "management-api/debug-keystores.md",
-      "url": "https://fileshub-docs.zaions.com/raw/management-api/debug-keystores.md",
+      "path": "management-api\\debug-keystores.md",
+      "url": "https://fileshub-docs.zaions.com/raw/management-api\\debug-keystores.md",
       "title": "Debug keystores",
       "description": "Keep every build machine's Android debug key on one record: SHA-1 and SHA-256 fingerprints you can read at any time, and a backup of the keystore file."
     },
     {
-      "path": "management-api/developer-accounts.md",
-      "url": "https://fileshub-docs.zaions.com/raw/management-api/developer-accounts.md",
+      "path": "management-api\\developer-accounts.md",
+      "url": "https://fileshub-docs.zaions.com/raw/management-api\\developer-accounts.md",
       "title": "Developer accounts",
       "description": "Store the tokens you publish with (npm, Docker Hub, PyPI, extension stores, Vercel, Sentry) on one record, and read them back as .npmrc or .env lines."
     },
     {
-      "path": "management-api/endpoints.md",
-      "url": "https://fileshub-docs.zaions.com/raw/management-api/endpoints.md",
+      "path": "management-api\\endpoints.md",
+      "url": "https://fileshub-docs.zaions.com/raw/management-api\\endpoints.md",
       "title": "Management API endpoints",
       "description": "Every Management API call in FilesHub: access tokens, projects, API keys, origins and finding a project from its key, with example requests and answers."
     },
     {
-      "path": "management-api/google-oauth-keepalive.md",
-      "url": "https://fileshub-docs.zaions.com/raw/management-api/google-oauth-keepalive.md",
+      "path": "management-api\\google-oauth-keepalive.md",
+      "url": "https://fileshub-docs.zaions.com/raw/management-api\\google-oauth-keepalive.md",
       "title": "Google OAuth clients and keep-alive",
       "description": "Google deletes OAuth clients nobody uses. FilesHub imports each client a project owns from Firebase or Supabase and uses it once a day so it stays."
     },
     {
-      "path": "management-api/keystores.md",
-      "url": "https://fileshub-docs.zaions.com/raw/management-api/keystores.md",
+      "path": "management-api\\keystores.md",
+      "url": "https://fileshub-docs.zaions.com/raw/management-api\\keystores.md",
       "title": "Release keystores",
       "description": "Store every Android release keystore with its alias and passwords, see which ones really open, and fetch the current one over the API to sign a build."
     },
     {
-      "path": "management-api/overview.md",
-      "url": "https://fileshub-docs.zaions.com/raw/management-api/overview.md",
+      "path": "management-api\\overview.md",
+      "url": "https://fileshub-docs.zaions.com/raw/management-api\\overview.md",
       "title": "Management API overview",
       "description": "The Management API lets a trusted server or coding agent create FilesHub projects, issue and rotate their keys, set origins and read stored credentials."
     },
     {
-      "path": "management-api/payment-accounts.md",
-      "url": "https://fileshub-docs.zaions.com/raw/management-api/payment-accounts.md",
+      "path": "management-api\\payment-accounts.md",
+      "url": "https://fileshub-docs.zaions.com/raw/management-api\\payment-accounts.md",
       "title": "Payment accounts",
       "description": "Keep the keys, webhook secrets and sign-in details of Stripe, PayPal, Polar, Paddle and other payment accounts on one record, and read them by API."
     },
     {
-      "path": "management-api/project-vault.md",
-      "url": "https://fileshub-docs.zaions.com/raw/management-api/project-vault.md",
+      "path": "management-api\\project-vault.md",
+      "url": "https://fileshub-docs.zaions.com/raw/management-api\\project-vault.md",
       "title": "Project vault for credentials",
       "description": "One place for every credential a project needs: Firebase, Sentry, Cloudflare, store consoles and signing keys. Read and write them, or copy a .env block."
     },
     {
-      "path": "management-api/sign-in-provider-apps.md",
-      "url": "https://fileshub-docs.zaions.com/raw/management-api/sign-in-provider-apps.md",
+      "path": "management-api\\sign-in-provider-apps.md",
+      "url": "https://fileshub-docs.zaions.com/raw/management-api\\sign-in-provider-apps.md",
       "title": "Sign-in provider apps",
       "description": "Keep each Google, Apple, Microsoft or GitHub sign-in app with the FilesHub project it belongs to, and the console account you registered it under."
     },
     {
-      "path": "management-api/social-accounts.md",
-      "url": "https://fileshub-docs.zaions.com/raw/management-api/social-accounts.md",
+      "path": "management-api\\social-accounts.md",
+      "url": "https://fileshub-docs.zaions.com/raw/management-api\\social-accounts.md",
       "title": "Social accounts",
       "description": "Record which email address holds which LinkedIn, X, Instagram, Facebook or YouTube account and which project it speaks for, through the Management API."
     },
     {
-      "path": "management-api/stored-secrets.md",
-      "url": "https://fileshub-docs.zaions.com/raw/management-api/stored-secrets.md",
+      "path": "management-api\\stored-secrets.md",
+      "url": "https://fileshub-docs.zaions.com/raw/management-api\\stored-secrets.md",
       "title": "Stored secrets",
       "description": "Read back email account passwords, account logins, OAuth client secrets, licence keys, webhook secrets and vault secrets over the FilesHub Management API."
     },
     {
-      "path": "management-api/supabase-accounts.md",
-      "url": "https://fileshub-docs.zaions.com/raw/management-api/supabase-accounts.md",
+      "path": "management-api\\supabase-accounts.md",
+      "url": "https://fileshub-docs.zaions.com/raw/management-api\\supabase-accounts.md",
       "title": "Supabase account tokens",
       "description": "Read a Supabase account's personal access token through the Management API, the separate permission it needs, and the .env line the Supabase CLI reads."
     },
     {
-      "path": "management-api/supabase-projects.md",
-      "url": "https://fileshub-docs.zaions.com/raw/management-api/supabase-projects.md",
+      "path": "management-api\\supabase-projects.md",
+      "url": "https://fileshub-docs.zaions.com/raw/management-api\\supabase-projects.md",
       "title": "Supabase project vault",
       "description": "Read a Supabase project's keys, JWT secret, database connection and S3 keys from FilesHub, with .env blocks to paste into React, Node and Laravel."
     },
     {
-      "path": "other-apps/access-keys.md",
-      "url": "https://fileshub-docs.zaions.com/raw/other-apps/access-keys.md",
+      "path": "other-apps\\access-keys.md",
+      "url": "https://fileshub-docs.zaions.com/raw/other-apps\\access-keys.md",
       "title": "Access keys (fh_usr_)",
       "description": "Make an access key for your own script or server: choose its projects and actions, how long it lasts, when you can see it again, and how to replace it."
     },
     {
-      "path": "other-apps/api.md",
-      "url": "https://fileshub-docs.zaions.com/raw/other-apps/api.md",
+      "path": "other-apps\\api.md",
+      "url": "https://fileshub-docs.zaions.com/raw/other-apps\\api.md",
       "title": "The person API (/api/account/v1)",
       "description": "The FilesHub person API with curl examples: your projects, file details, five-minute download links, deletes that wait for your yes, usage and webhooks."
     },
     {
-      "path": "other-apps/assistants.md",
-      "url": "https://fileshub-docs.zaions.com/raw/other-apps/assistants.md",
+      "path": "other-apps\\assistants.md",
+      "url": "https://fileshub-docs.zaions.com/raw/other-apps\\assistants.md",
       "title": "Connect an AI assistant over MCP",
       "description": "Connect Claude, ChatGPT, Claude Code or Cursor to FilesHub with one address. You pick its projects and what it may do, and each delete waits for your yes."
     },
     {
-      "path": "other-apps/index.md",
-      "url": "https://fileshub-docs.zaions.com/raw/other-apps/index.md",
+      "path": "other-apps\\index.md",
+      "url": "https://fileshub-docs.zaions.com/raw/other-apps\\index.md",
       "title": "Other apps: connect your own tools",
       "description": "Belong to a FilesHub project? Connect your own script with an access key, an AI assistant over MCP, or a server with signed webhooks. What each can reach."
     },
     {
-      "path": "other-apps/two-step-sign-in.md",
-      "url": "https://fileshub-docs.zaions.com/raw/other-apps/two-step-sign-in.md",
+      "path": "other-apps\\two-step-sign-in.md",
+      "url": "https://fileshub-docs.zaions.com/raw/other-apps\\two-step-sign-in.md",
       "title": "Two-step sign-in for people",
       "description": "Turn on two-step sign-in for FilesHub with an authenticator app and ten recovery codes, and what to do with a new phone, a lost one or an old browser."
     },
     {
-      "path": "other-apps/webhooks.md",
-      "url": "https://fileshub-docs.zaions.com/raw/other-apps/webhooks.md",
+      "path": "other-apps\\webhooks.md",
+      "url": "https://fileshub-docs.zaions.com/raw/other-apps\\webhooks.md",
       "title": "Webhooks — events, signatures and retries",
       "description": "FilesHub posts to your server when a file arrives or goes, an email is sent or fails, or a limit is near. Sample events, signature checks and retries."
     },
