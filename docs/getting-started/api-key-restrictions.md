@@ -5,7 +5,7 @@ sidebar_label: "API key restrictions (ship a key in a frontend)"
 description: "Use a FilesHub key inside a website, extension or app: make it a client key, name the origins or app ids it works from, and know what that can't prevent."
 keywords: [fileshub api key restriction, restrict api key origin, allowed origins, android signing certificate, X-App-Id, X-Android-Cert, frontend api key, no backend, sha256 fingerprint, chrome-extension origin, allow_no_origin]
 last_update:
-  date: 2026-12-20
+  date: 2026-12-29
   author: Ahsan Mahmood
 ---
 
@@ -86,7 +86,7 @@ keytool -list -v -keystore your-release.jks -alias your-alias
 # copy the "SHA256:" (or "SHA1:") line
 ```
 
-Or in **Play Console → your app → Test and release → App integrity → App signing**, copy the **App signing key** SHA-256 (and, if you also allow direct-installed builds, the **Upload key** SHA-256). Add every fingerprint you ship under.
+Or open **Play Console → your app → Protected with Play → Play Store protection → Manage Play app signing**. Google can sign one app with several keys, so take them all: **Copy all certificate fingerprints**. If you also allow direct-installed builds, add the **Upload key** SHA-256. Add every fingerprint you ship under.
 
 Paste fingerprints into the origin's **SHA-256 Fingerprints** box (one per line; colons are optional — `AB:CD:…` and `abcd…` both work).
 

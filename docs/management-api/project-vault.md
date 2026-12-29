@@ -513,8 +513,8 @@ Replaces the link list. `type` must be one of the known kinds (`website`, `web_a
 
 ### `PUT /projects/{project}/play-signing-keys`
 
-Since backend `2026.12.29.1`. Read every key Play Console shows for the app (Test and release → App integrity) and send
-them together. The set you send replaces the stored one:
+Since backend `2026.12.29.1`. Read every key Play Console shows for the app (Protected with Play → Play Store protection → Manage Play app signing)
+and send them together. The set you send replaces the stored one:
 
 ```json
 { "read_on": "2026-12-28",
