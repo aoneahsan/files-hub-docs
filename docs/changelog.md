@@ -13,6 +13,11 @@ last_update:
 
 Notable changes to this documentation site, latest first. The FilesHub product's own release notes live with the app at [fileshub.zaions.com](https://fileshub.zaions.com).
 
+## 2026-12-29 — Taking out a keystore's password
+
+- For backend `2026.12.29.2`. [Release keystores](./management-api/keystores.md#remove-a-stored-password): how to remove a stored
+  password, and what happens to a wrong one when you mark a keystore as forgotten.
+
 ## 2026-12-29 — Google Play uploads, and every Play signing key
 
 - For backend `2026.12.29.1`. [Developer accounts](./management-api/developer-accounts.md#a-field-may-be-a-file) hold the Google service

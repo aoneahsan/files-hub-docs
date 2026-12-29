@@ -2,7 +2,7 @@
 sidebar_position: 9
 title: Release keystores
 description: "Store every Android release keystore with its alias and passwords, see which ones really open, and fetch the current one over the API to sign a build."
-keywords: [android keystore backup, release keystore api, upload keystore, keystore alias password, sign android app bundle, jks pkcs12, lost keystore password, play upload key reset]
+keywords: [android keystore backup, release keystore api, upload keystore, keystore alias password, sign android app bundle, jks pkcs12, lost keystore password, reset keystore password, play upload key reset]
 last_update:
   date: 2026-12-29
   author: Ahsan Mahmood
@@ -44,8 +44,8 @@ File names often contain the password, so the name is treated as a secret. Lists
 | `GET /projects/{project}/keystores` | Every keystore the project ever had, newest first |
 | `GET /keystores` · `GET /keystores/{id}` | All keystores, or one. `?checksum=` finds a file you already have |
 | `POST /keystores` | Add one. The same file sent twice returns the stored record with `200` |
-| `PATCH /keystores/{id}` | Change its project, alias, passwords, folder or note |
-| `POST /keystores/{id}/forgotten` | Keep it, and never hand it out again |
+| `PATCH /keystores/{id}` | Change its project, alias, passwords, folder or note. `null` [removes a password](#remove-a-stored-password) |
+| `POST /keystores/{id}/forgotten` | Keep it, and never hand it out again. A password that failed its test is removed |
 | `POST /keystores/{id}/test-result` | Save what `keytool` said on your computer |
 | `POST /keystores/{id}/reveal` | Alias, passwords, exact file name and its path |
 | `GET /keystores/{id}/file` | The raw bytes, with `X-Checksum-Sha256` and `X-Filename-Base64` |
@@ -103,9 +103,25 @@ For a `fail`, add `reason`: `alias`, `store_password` or `key_password`.
 
 ## If the password is lost
 
-Mark the keystore as forgotten and add a new one. For an app already on Google Play, the new keystore works only after Google accepts
-it: Play Console → Protected with Play → Play Store protection → Manage Play app signing → Upload key → **Request reset**. That needs
-Play App Signing to be on for the app.
+Mark the keystore as forgotten and add a new one. Since backend `2026.12.29.2`, marking it also removes a stored password that failed
+its test. One that passed, or that couldn't be tested, stays: it may be the one you are looking for.
+
+For an app already on Google Play, the new keystore works only after Google accepts it: Play Console → Protected with Play → Play Store
+protection → Manage Play app signing → Upload key → **Request reset**. That needs Play App Signing to be on for the app.
+
+### Remove a stored password
+
+Send it as `null`:
+
+```bash
+curl -X PATCH https://fileshub.zaions.com/api/public/v1/keystores/12 \
+  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"store_password_base64":null,"key_password_base64":null}'
+```
+
+It is gone at once, so make sure FilesHub doesn't hold the only copy. The file stays, and still opens only with the password it was made
+with: nobody can put a new one on it without the old. In the dashboard, **Reset Password** in a keystore's menu does the same. It says
+first whether the stored password opens the file, and asks for an extra tick if it does.
 
 ## In a project's vault
 

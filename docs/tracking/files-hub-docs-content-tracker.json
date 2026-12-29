@@ -356,7 +356,11 @@
     },
     {
       "date": "2026-12-29",
-      "summary": "Backend 2026.12.29.1: developer-accounts (Google Play, file fields, credentials_base64), project-vault (signing_keys, PUT play-signing-keys, secrets on the bulk write), google-oauth-keepalive (android_clients), debug-keystores, api-key-restrictions and keystores (where Play Console shows the signing keys now), changelog, llms.txt, llms-full.txt, openapi.json. Publish after the backend is live."
+      "summary": "Backend 2026.12.29.1: developer-accounts (Google Play, file fields, credentials_base64), project-vault (signing_keys, PUT play-signing-keys, secrets on the bulk write), google-oauth-keepalive (android_clients), debug-keystores, api-key-restrictions and keystores (where Play Console shows the signing keys now), changelog, llms.txt, llms-full.txt, openapi.json. Published the same day, gh-pages b77ea01."
+    },
+    {
+      "date": "2026-12-29",
+      "summary": "Backend 2026.12.29.2: keystores (removing a stored password, and what 'forgotten' does with a wrong one), changelog, two texts in openapi.json. Publish after the backend is live."
     }
   ]
 }

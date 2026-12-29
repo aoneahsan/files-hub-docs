@@ -428,7 +428,8 @@ Each Android app's release keystore: the file under its exact name, the alias an
 no delete. GET /projects/{project}/keystore returns the newest one that is complete, not forgotten and not failing its test, or
 409 NO_WORKING_KEYSTORE. Lists, status and fingerprints need can_read_vault, writes need can_write_vault; the file, its name and the
 passwords need can_read_keystores, which no other scope includes. File names, aliases and passwords travel as base64 (`filename_base64`,
-`content_base64`, `alias_base64`, `store_password_base64`, `key_password_base64`).
+`content_base64`, `alias_base64`, `store_password_base64`, `key_password_base64`). A null on PATCH removes a password; the file still needs the one it
+was made with. Marking a keystore as forgotten also removes a password that failed its test (since 2026.12.29.2).
 
 Endpoints: GET|POST /keystores · GET|PATCH /keystores/{id} · POST /keystores/{id}/forgotten · /test-result · /reveal ·
 GET /keystores/{id}/file · GET /projects/{project}/keystores · GET|POST /keystore-files (and PATCH, reveal, file).

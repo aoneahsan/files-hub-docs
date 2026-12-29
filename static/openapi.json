@@ -33221,7 +33221,7 @@
           "Management API"
         ],
         "summary": "Change a keystore",
-        "description": "Project, alias, passwords, folder or note. New passwords are tried on the file. Needs can_write_vault. Added in backend 2026.12.24.1.",
+        "description": "Project, alias, passwords, folder or note. New passwords are tried on the file; null removes one. Needs can_write_vault. Added in backend 2026.12.24.1.",
         "operationId": "publicKeystoreControllerUpdate",
         "servers": [
           {
@@ -34083,7 +34083,7 @@
           "Management API"
         ],
         "summary": "Mark a keystore as forgotten",
-        "description": "Kept with its file, never handed out again. Needs can_write_vault. Added in backend 2026.12.24.1.",
+        "description": "Kept with its file, never handed out again. Since backend 2026.12.29.2, a password that failed its test is removed. Needs can_write_vault. Added in backend 2026.12.24.1.",
         "operationId": "publicKeystoreControllerForgotten",
         "servers": [
           {
