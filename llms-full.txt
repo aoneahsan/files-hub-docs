@@ -428,7 +428,8 @@ Each Android app's release keystore: the file under its exact name, the alias an
 no delete. GET /projects/{project}/keystore returns the newest one that is complete, not forgotten and not failing its test, or
 409 NO_WORKING_KEYSTORE. Lists, status and fingerprints need can_read_vault, writes need can_write_vault; the file, its name and the
 passwords need can_read_keystores, which no other scope includes. File names, aliases and passwords travel as base64 (`filename_base64`,
-`content_base64`, `alias_base64`, `store_password_base64`, `key_password_base64`).
+`content_base64`, `alias_base64`, `store_password_base64`, `key_password_base64`). A null on PATCH removes a password; the file still needs the one it
+was made with. Marking a keystore as forgotten also removes a password that failed its test (since 2026.12.29.2).
 
 Endpoints: GET|POST /keystores · GET|PATCH /keystores/{id} · POST /keystores/{id}/forgotten · /test-result · /reveal ·
 GET /keystores/{id}/file · GET /projects/{project}/keystores · GET|POST /keystore-files (and PATCH, reveal, file).
@@ -3555,6 +3556,11 @@ Source: https://fileshub-docs.zaions.com/changelog/
 For AI agents: View raw Markdown · Download .md
 
 Notable changes to this documentation site, latest first. The FilesHub product's own release notes live with the app at fileshub.zaions.com .
+
+## 2026-12-29 — Taking out a keystore's password
+
+- For backend 2026.12.29.2 . Release keystores : how to remove a stored
+password, and what happens to a wrong one when you mark a keystore as forgotten.
 
 ## 2026-12-29 — Google Play uploads, and every Play signing key
 
@@ -8314,8 +8320,8 @@ GET /projects/{project}/keystore | The one to sign with |
 GET /projects/{project}/keystores | Every keystore the project ever had, newest first |
 GET /keystores · GET /keystores/{id} | All keystores, or one. ?checksum= finds a file you already have |
 POST /keystores | Add one. The same file sent twice returns the stored record with 200 |
-PATCH /keystores/{id} | Change its project, alias, passwords, folder or note |
-POST /keystores/{id}/forgotten | Keep it, and never hand it out again |
+PATCH /keystores/{id} | Change its project, alias, passwords, folder or note. null removes a password |
+POST /keystores/{id}/forgotten | Keep it, and never hand it out again. A password that failed its test is removed |
 POST /keystores/{id}/test-result | Save what keytool said on your computer |
 POST /keystores/{id}/reveal | Alias, passwords, exact file name and its path |
 GET /keystores/{id}/file | The raw bytes, with X-Checksum-Sha256 and X-Filename-Base64 |
@@ -8391,9 +8397,27 @@ For a fail , add reason : alias , store_password or key_password .
 
 ## If the password is lost
 
-Mark the keystore as forgotten and add a new one. For an app already on Google Play, the new keystore works only after Google accepts
-it: Play Console → Protected with Play → Play Store protection → Manage Play app signing → Upload key → Request reset . That needs
-Play App Signing to be on for the app.
+Mark the keystore as forgotten and add a new one. Since backend 2026.12.29.2 , marking it also removes a stored password that failed
+its test. One that passed, or that couldn't be tested, stays: it may be the one you are looking for.
+
+For an app already on Google Play, the new keystore works only after Google accepts it: Play Console → Protected with Play → Play Store
+protection → Manage Play app signing → Upload key → Request reset . That needs Play App Signing to be on for the app.
+
+### Remove a stored password
+
+Send it as null :
+
+```
+curl -X PATCH https://fileshub.zaions.com/api/public/v1/keystores/12 \
+
+-H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+
+-d '{"store_password_base64":null,"key_password_base64":null}'
+```
+
+It is gone at once, so make sure FilesHub doesn't hold the only copy. The file stays, and still opens only with the password it was made
+with: nobody can put a new one on it without the old. In the dashboard, Reset Password in a keystore's menu does the same. It says
+first whether the stored password opens the file, and asks for an extra tick if it does.
 
 ## In a project's vault
 
